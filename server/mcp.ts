@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
-import type { FaultConfig, MCPToolSchema, ToolCallTrace } from '../src/types';
+import type { FaultConfig, MCPToolSchema, TriageAssessment, ToolCallTrace } from '../src/types';
 import { ClinicDatabase } from './db';
 import { maskPhone } from './metrics';
+import { assessClinicalSymptoms } from './triage';
 
 export interface MCPExecutionContext {
   callId: string;
@@ -21,6 +22,7 @@ export interface MCPCallResult {
     name: string;
     phoneMasked: string;
   };
+  triageAssessment?: TriageAssessment;
 }
 
 export const MCP_TOOLS: MCPToolSchema[] = [
@@ -137,6 +139,36 @@ export const MCP_TOOLS: MCPToolSchema[] = [
       required: ['reason', 'summary'],
     },
   },
+  {
+    name: 'triage_symptoms',
+    description: 'Classify caller symptoms (English or Hinglish) for emergency red flags, match specialist doctor & earliest open slot, and return pre-visit preparation checklist.',
+    requiresVerification: false,
+    requiresConfirmation: false,
+    inputSchema: {
+      type: 'object',
+      properties: {
+        symptoms: { type: 'string', description: 'Caller reported symptoms or visit complaint' },
+      },
+      required: ['symptoms'],
+    },
+  },
+  {
+    name: 'join_priority_waitlist',
+    description: 'Place a caller onto the Smart Priority Waitlist for automatic notification when a matching doctor or specialty slot opens via cancellation.',
+    requiresVerification: false,
+    requiresConfirmation: false,
+    inputSchema: {
+      type: 'object',
+      properties: {
+        patient_name: { type: 'string', description: 'Patient full name' },
+        phone: { type: 'string', description: 'Patient phone number (masked in logs)' },
+        preferred_specialty: { type: 'string', description: 'General Medicine, Cardiology, or Dermatology' },
+        urgency: { type: 'string', description: 'priority or routine' },
+        reason: { type: 'string', description: 'Clinical reason for waitlist request' },
+      },
+      required: ['patient_name', 'preferred_specialty'],
+    },
+  },
 ];
 
 function sanitizeArgsForTrace(toolName: string, args: Record<string, unknown>): Record<string, unknown> {
@@ -222,7 +254,8 @@ export class ClinicMCPServer {
       status: ToolCallTrace['status'],
       summary: string,
       committedRecordId?: string,
-      verifiedCustomer?: MCPCallResult['verifiedCustomer']
+      verifiedCustomer?: MCPCallResult['verifiedCustomer'],
+      triageAssessment?: TriageAssessment
     ): MCPCallResult => {
       const durationMs = Math.max(2, Math.round(performance.now() - start));
       return {
@@ -230,6 +263,7 @@ export class ClinicMCPServer {
         structuredContent: structured,
         isError: status !== 'success',
         verifiedCustomer,
+        triageAssessment,
         trace: {
           id: traceId,
           toolName,
@@ -459,6 +493,43 @@ export class ClinicMCPServer {
             ? `Transferred to operator desk (${handoff.id})`
             : `Desk unavailable — queued callback ${handoff.id} (${handoff.callbackWindow})`,
           handoff.id
+        );
+      }
+
+      case 'triage_symptoms': {
+        const symptoms = String(rawArgs.symptoms ?? '');
+        const availableSlots = this.db.listSlots({ onlyAvailable: true });
+        const assessment = assessClinicalSymptoms(symptoms, availableSlots);
+        return buildResult(
+          { ok: true, triage: assessment },
+          'success',
+          `Triage: ${assessment.acuity.toUpperCase()} · ${assessment.specialty}${assessment.matchingSlotId ? ` · ${assessment.matchingSlotId}` : ''}`,
+          undefined,
+          undefined,
+          assessment
+        );
+      }
+
+      case 'join_priority_waitlist': {
+        const patientName = String(rawArgs.patient_name ?? ctx.verifiedCustomerName ?? 'Walk-in Caller');
+        const phone = String(rawArgs.phone ?? ctx.verifiedCustomerPhoneMasked ?? '0000');
+        const preferredSpecialty = String(rawArgs.preferred_specialty ?? 'General Medicine');
+        const urgency = rawArgs.urgency === 'priority' ? 'priority' : 'routine';
+        const reason = String(rawArgs.reason ?? 'Requested earliest slot notification');
+        const entry = this.db.joinWaitlist({
+          customerId: ctx.verifiedCustomerId,
+          patientName,
+          phone,
+          preferredSpecialty,
+          urgency,
+          reason,
+          callId: ctx.callId,
+        });
+        return buildResult(
+          { ok: true, committedRecordId: entry.id, waitlistEntry: entry },
+          'success',
+          `Added ${entry.patientName} to ${entry.urgency} waitlist (${entry.id})`,
+          entry.id
         );
       }
 

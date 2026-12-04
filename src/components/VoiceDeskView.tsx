@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Check,
+  Clock,
+  Copy,
   Mic,
   MicOff,
   Phone,
@@ -8,10 +11,18 @@ import {
   ShieldCheck,
   ShieldAlert,
   Square,
+  Stethoscope,
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import type { FaultConfig, ProviderConfig, ToolCallTrace, VoiceSessionState } from '../types';
+import type {
+  CallScribeSummary,
+  FaultConfig,
+  ProviderConfig,
+  ToolCallTrace,
+  TriageAssessment,
+  VoiceSessionState,
+} from '../types';
 import { api } from '../api';
 import { bytesToBase64, detectSpeechActivity, encodeWavPcm16 } from '../utils/audioWav';
 
@@ -56,6 +67,7 @@ function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
 interface VoiceDeskViewProps {
   providerConfig: ProviderConfig | null;
   onDataChanged: () => void;
+  onCallActiveChange?: (active: boolean) => void;
 }
 
 const QUICK_CALLER_PROMPTS = [
@@ -87,11 +99,21 @@ const QUICK_CALLER_PROMPTS = [
     label: 'Test Unauthorized Access',
     text: 'Please cancel appointment APT-2002 belonging to Arjun Mehta.',
   },
+  {
+    label: 'Test Symptom Triage',
+    text: 'I have had a skin rash and itching for 3 days, which doctor should I see and what slots are open?',
+  },
 ];
 
-export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, onDataChanged }) => {
+export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
+  providerConfig,
+  onDataChanged,
+  onCallActiveChange,
+}) => {
   const [session, setSession] = useState<VoiceSessionState | null>(null);
   const [inputText, setInputText] = useState('');
+  const [isStartingCall, setIsStartingCall] = useState(false);
+  const [isEndingCall, setIsEndingCall] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -103,6 +125,12 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
   const [liveCaption, setLiveCaption] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusNote, setStatusNote] = useState<string | null>(null);
+  const [manualTriage, setManualTriage] = useState<TriageAssessment | null>(null);
+  const [triageQuery, setTriageQuery] = useState('');
+  const [assessingTriage, setAssessingTriage] = useState(false);
+  const [holdingSlotId, setHoldingSlotId] = useState<string | null>(null);
+  const [lastCallScribe, setLastCallScribe] = useState<CallScribeSummary | null>(null);
+  const [copiedScribe, setCopiedScribe] = useState(false);
   const [faults, setFaults] = useState<FaultConfig>({
     simulateSlotContention: false,
     simulateApiTimeout: false,
@@ -147,7 +175,8 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
 
   useEffect(() => {
     sessionRef.current = session;
-  }, [session]);
+    onCallActiveChange?.(Boolean(session));
+  }, [session, onCallActiveChange]);
 
   useEffect(() => {
     isSendingRef.current = isSending;
@@ -175,7 +204,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
 
   useEffect(() => {
     transcriptEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [session?.turns.length]);
+  }, [session?.turns.length, isSending]);
 
   const clearPendingTimers = useCallback(() => {
     if (playbackTimerRef.current) {
@@ -608,6 +637,8 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
   }, [stopAudioPlayback, scheduleAutoListenAfterReply]);
 
   const handleStartCall = async () => {
+    if (isStartingCall) return;
+    setIsStartingCall(true);
     setErrorMsg(null);
     setStatusNote(null);
     clearPendingTimers();
@@ -624,6 +655,8 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
     }
 
     try {
+      setLastCallScribe(null);
+      setManualTriage(null);
       const { session: created } = await api.startVoiceSession(faults);
       sessionRef.current = created;
       setSession(created);
@@ -652,23 +685,82 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
       }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Unable to start voice session.');
+    } finally {
+      setIsStartingCall(false);
     }
   };
 
   const handleEndCall = async () => {
+    if (isEndingCall) return;
+    setIsEndingCall(true);
     clearPendingTimers();
     stopAudioPlayback();
     cleanupMicResources(true);
     const activeSession = sessionRef.current;
     sessionRef.current = null;
     setSession(null);
-    if (!activeSession) return;
+    if (!activeSession) {
+      setIsEndingCall(false);
+      return;
+    }
     try {
-      await api.endVoiceSession(activeSession.callId);
+      const { callLog } = await api.endVoiceSession(activeSession.callId);
+      setLastCallScribe(callLog.scribeSummary ?? null);
+      setCopiedScribe(false);
       setStatusNote('Call ended and persisted to Call Logs & Cost/Latency Analytics.');
       onDataChanged();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to end call.');
+    } finally {
+      setIsEndingCall(false);
+    }
+  };
+
+  const handleRunManualTriage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!triageQuery.trim() || assessingTriage) return;
+    setAssessingTriage(true);
+    setErrorMsg(null);
+    try {
+      const { assessment } = await api.assessTriage(triageQuery.trim());
+      setManualTriage(assessment);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to evaluate symptom triage.');
+    } finally {
+      setAssessingTriage(false);
+    }
+  };
+
+  const handleHoldSuggestedSlot = async (slotId: string) => {
+    if (holdingSlotId) return;
+    setHoldingSlotId(slotId);
+    setErrorMsg(null);
+    try {
+      await api.holdSlot(slotId, sessionRef.current?.callId ?? 'OPERATOR-DESK', 120);
+      setStatusNote(`Placed 120s atomic soft lock on ${slotId} while caller confirms.`);
+      onDataChanged();
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : `Could not hold ${slotId}.`);
+    } finally {
+      setHoldingSlotId(null);
+    }
+  };
+
+  const handleCopyScribe = async (scribe: CallScribeSummary) => {
+    const text = [
+      `Call ${scribe.callId} · ${scribe.verificationLabel}`,
+      `Intent: ${scribe.primaryIntent}`,
+      scribe.triageAcuity ? `Triage: ${scribe.triageAcuity.toUpperCase()} (${scribe.recommendedSpecialty})` : null,
+      `Actions: ${scribe.actionsTaken.join(', ')}`,
+      `Next Step: ${scribe.nextStep}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedScribe(true);
+    } catch {
+      setStatusNote('Copied scribe text unavailable in this browser context.');
     }
   };
 
@@ -1028,24 +1120,25 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
   const latestAgentTurn = [...(session?.turns ?? [])]
     .reverse()
     .find((t) => t.role === 'agent' && t.latency);
+  const activeTriage = session?.triageBrief ?? manualTriage;
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
       {/* Left / Main Call Console (8 cols) */}
       <section className="xl:col-span-8 bg-white border border-slate-200 rounded-xl overflow-hidden">
         {/* Call Control Strip */}
-        <div className="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
-          <div>
+        <div className="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+          <div className="min-w-0">
             <h2 className="text-lg font-semibold text-slate-900">Live Voice Reception Console</h2>
-            <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+            <p className="text-xs text-slate-500 mt-0.5 tabular-nums flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
               {session ? (
                 <>
                   <span>Session {session.callId}</span>
-                  <span className="mx-1.5" aria-hidden="true">·</span>
+                  <span aria-hidden="true">·</span>
                   <span>{session.verified ? `Verified: ${session.customerName} (${session.customerPhoneMasked})` : 'Unverified Caller'}</span>
-                  <span className="mx-1.5" aria-hidden="true">·</span>
+                  <span aria-hidden="true">·</span>
                   <span>Barge-ins: {session.bargeInCount}</span>
-                  <span className="mx-1.5" aria-hidden="true">·</span>
+                  <span aria-hidden="true">·</span>
                   <span>Cost: ${session.totalCostUsd.toFixed(5)}</span>
                 </>
               ) : (
@@ -1054,7 +1147,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
             <button
               type="button"
               onClick={() => {
@@ -1105,11 +1198,12 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
             {session && (
               <button
                 type="button"
+                disabled={isEndingCall}
                 onClick={handleEndCall}
-                className="px-4 py-2 text-xs font-semibold bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-60 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               >
                 <PhoneOff className="w-3.5 h-3.5" />
-                <span>End Call</span>
+                <span>{isEndingCall ? 'Ending...' : 'End Call'}</span>
               </button>
             )}
           </div>
@@ -1186,19 +1280,49 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
           className="px-6 py-5 h-[400px] overflow-y-auto space-y-5 bg-white"
         >
           {!session ? (
-            <div className="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto">
+            <div className="h-full flex flex-col items-center justify-center text-center max-w-lg mx-auto">
               <h3 className="text-base font-semibold text-slate-900">Ready for an incoming clinic call</h3>
               <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
                 Start a call to speak via microphone or use the quick caller scenarios below. Every clinic answer is grounded in the approved Knowledge Base, and every booking writes atomically to the database.
               </p>
               <button
                 type="button"
+                disabled={isStartingCall}
                 onClick={handleStartCall}
-                className="mt-5 px-4 py-2.5 text-sm font-semibold bg-teal-700 text-white rounded-lg hover:bg-teal-800 transition-colors inline-flex items-center gap-2"
+                className="mt-5 px-5 py-2.5 text-sm font-semibold bg-teal-700 text-white rounded-lg hover:bg-teal-800 disabled:opacity-60 transition-colors inline-flex items-center gap-2 whitespace-nowrap"
               >
                 <Phone className="w-4 h-4" />
-                <span>Start Voice Call</span>
+                <span>{isStartingCall ? 'Connecting Call...' : 'Start Voice Call'}</span>
               </button>
+
+              {lastCallScribe && (
+                <div
+                  data-testid="post-call-scribe"
+                  className="mt-6 w-full text-left bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-slate-900">
+                      Post-Call Scribe · {lastCallScribe.callId}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyScribe(lastCallScribe)}
+                      className="px-2.5 py-1 font-medium bg-white border border-slate-200 rounded-md text-slate-700 hover:bg-slate-100 inline-flex items-center gap-1 whitespace-nowrap"
+                    >
+                      {copiedScribe ? <Check className="w-3 h-3 text-emerald-700" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedScribe ? 'Copied' : 'Copy Brief'}</span>
+                    </button>
+                  </div>
+                  <p className="text-slate-600">
+                    <span className="font-medium text-slate-800">Intent:</span> {lastCallScribe.primaryIntent}
+                  </p>
+                  <p className="text-slate-600">
+                    <span className="font-medium text-slate-800">Verification &amp; Actions:</span>{' '}
+                    {lastCallScribe.verificationLabel} · {lastCallScribe.actionsTaken.join(', ')}
+                  </p>
+                  <p className="text-teal-800 font-medium">{lastCallScribe.nextStep}</p>
+                </div>
+              )}
             </div>
           ) : (
             <>
@@ -1209,7 +1333,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
                     key={turn.id}
                     className={`flex flex-col ${isCaller ? 'items-end' : 'items-start'}`}
                   >
-                    <div className="flex items-center gap-2 text-xs text-slate-500 mb-1 tabular-nums">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1 tabular-nums">
                       <span className="font-medium text-slate-700">
                         {isCaller ? (session.customerName ?? 'Caller') : 'VeriVoice Agent'}
                       </span>
@@ -1242,7 +1366,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
                     </div>
 
                     <div
-                      className={`max-w-[82%] px-4 py-3 rounded-xl text-sm leading-relaxed ${
+                      className={`max-w-[85%] px-4 py-3 rounded-xl text-sm leading-relaxed ${
                         isCaller
                           ? 'bg-slate-900 text-white'
                           : 'bg-slate-50 text-slate-900 border border-slate-200'
@@ -1274,20 +1398,20 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
         </div>
 
         {/* Caller Input & Mic Bar */}
-        <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 space-y-3">
+        <div className="px-5 sm:px-6 py-4 bg-slate-50 border-t border-slate-200 space-y-3">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               submitCallerText(inputText);
             }}
-            className="flex items-center gap-2.5"
+            className="flex flex-wrap sm:flex-nowrap items-center gap-2.5"
           >
             <button
               type="button"
               onClick={handleToggleMicrophone}
-              disabled={isSending}
+              disabled={isSending || isStartingCall}
               aria-label={isRecording ? 'Stop microphone and send speech' : 'Speak using microphone'}
-              className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                 isRecording
                   ? 'bg-red-600 text-white hover:bg-red-700'
                   : 'bg-white border border-slate-300 text-slate-800 hover:bg-slate-100'
@@ -1305,16 +1429,16 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              disabled={isSending}
+              disabled={isSending || isStartingCall}
               placeholder="Speak with mic or type caller utterance (English or Hinglish)..."
-              className="flex-1 min-w-0 px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400"
+              className="order-first sm:order-none w-full sm:w-auto sm:flex-1 min-w-0 min-h-[40px] px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400"
             />
 
             <button
               type="submit"
-              disabled={isSending || !inputText.trim()}
+              disabled={isSending || isStartingCall || !inputText.trim()}
               aria-label="Send caller message"
-              className="px-4 py-2.5 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-50 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-50 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Send Turn</span>
@@ -1328,9 +1452,9 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
               <button
                 key={preset.label}
                 type="button"
-                disabled={isSending}
+                disabled={isSending || isStartingCall}
                 onClick={() => submitCallerText(preset.text)}
-                className="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:border-teal-600 hover:text-teal-800 transition-colors whitespace-nowrap"
+                className="px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:border-teal-600 hover:text-teal-800 disabled:opacity-50 transition-colors whitespace-nowrap"
               >
                 {preset.label}
               </button>
@@ -1404,6 +1528,109 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({ providerConfig, on
               </label>
             </div>
           </div>
+        </div>
+
+        {/* Live Clinical Triage & Prep Brief */}
+        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3" data-testid="triage-brief-card">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900">Clinical Triage &amp; Prep Brief</h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Auto-classifies symptoms, red flags &amp; specialist match
+              </p>
+            </div>
+            <Stethoscope className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" aria-hidden="true" />
+          </div>
+
+          <form onSubmit={handleRunManualTriage} className="flex items-center gap-2">
+            <label htmlFor="manual-triage-input" className="sr-only">
+              Check symptoms for specialist routing
+            </label>
+            <input
+              id="manual-triage-input"
+              type="text"
+              value={triageQuery}
+              onChange={(e) => setTriageQuery(e.target.value)}
+              placeholder="Check symptoms (e.g. fever, rash, palpitations)..."
+              className="flex-1 min-w-0 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400"
+            />
+            <button
+              type="submit"
+              disabled={assessingTriage || !triageQuery.trim()}
+              className="px-3 py-1.5 text-xs font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap shrink-0"
+            >
+              {assessingTriage ? 'Checking...' : 'Assess'}
+            </button>
+          </form>
+
+          {activeTriage ? (
+            <div className="pt-3 border-t border-slate-100 space-y-2 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-slate-900">
+                  {activeTriage.specialty} · {activeTriage.recommendedDoctor}
+                </span>
+                <span
+                  className={`font-semibold whitespace-nowrap ${
+                    activeTriage.acuity === 'emergency'
+                      ? 'text-red-700'
+                      : activeTriage.acuity === 'priority'
+                        ? 'text-amber-700'
+                        : 'text-emerald-700'
+                  }`}
+                >
+                  {activeTriage.acuity === 'emergency'
+                    ? 'Emergency Alert (108)'
+                    : activeTriage.acuity === 'priority'
+                      ? 'Priority Review'
+                      : 'Routine Care'}
+                </span>
+              </div>
+              <p className="text-slate-600 leading-relaxed">{activeTriage.rationale}</p>
+
+              {activeTriage.matchingSlotId && (
+                <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-teal-800 font-medium">
+                    Match: {activeTriage.matchingSlotLabel}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={holdingSlotId === activeTriage.matchingSlotId}
+                      onClick={() => handleHoldSuggestedSlot(activeTriage.matchingSlotId!)}
+                      className="px-2.5 py-1 text-[11px] font-medium border border-slate-200 rounded-md text-slate-700 hover:border-teal-600 hover:text-teal-800 inline-flex items-center gap-1 whitespace-nowrap"
+                    >
+                      <Clock className="w-3 h-3" />
+                      <span>{holdingSlotId === activeTriage.matchingSlotId ? 'Holding...' : 'Hold 2m'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isSending || isStartingCall}
+                      onClick={() =>
+                        submitCallerText(
+                          `Please propose or book ${activeTriage.matchingSlotId} with ${activeTriage.recommendedDoctor}.`
+                        )
+                      }
+                      className="px-2.5 py-1 text-[11px] font-semibold bg-teal-700 text-white rounded-md hover:bg-teal-800 disabled:opacity-50 whitespace-nowrap"
+                    >
+                      Propose Slot
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {activeTriage.prepChecklist.length > 0 && (
+                <ul className="pt-2 border-t border-slate-100 space-y-1 text-slate-600 list-disc pl-4">
+                  {activeTriage.prepChecklist.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ) : (
+            <p className="text-xs text-slate-500">
+              Updates automatically when a caller mentions symptoms during a live call.
+            </p>
+          )}
         </div>
 
         {/* Turn Latency Breakdown */}

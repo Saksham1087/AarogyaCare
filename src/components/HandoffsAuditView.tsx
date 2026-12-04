@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
 import type { AuditLogRecord, HandoffRecord } from '../types';
 import { api } from '../api';
 
@@ -15,23 +16,46 @@ export const HandoffsAuditView: React.FC<HandoffsAuditViewProps> = ({
 }) => {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [severityFilter, setSeverityFilter] = useState<'all' | 'info' | 'warning' | 'critical'>('all');
+  const [auditSearch, setAuditSearch] = useState('');
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleStatusChange = async (id: string, status: HandoffRecord['status']) => {
+    setErrorMsg(null);
     setUpdatingId(id);
     try {
       await api.updateHandoffStatus(id, status);
       onRefresh();
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to update handoff status.');
     } finally {
       setUpdatingId(null);
     }
   };
 
-  const filteredAudits = auditLogs.filter(
-    (log) => severityFilter === 'all' || log.severity === severityFilter
-  );
+  const filteredAudits = useMemo(() => {
+    const q = auditSearch.trim().toLowerCase();
+    return auditLogs.filter((log) => {
+      if (severityFilter !== 'all' && log.severity !== severityFilter) return false;
+      if (!q) return true;
+      return (
+        log.eventType.toLowerCase().includes(q) ||
+        log.actor.toLowerCase().includes(q) ||
+        log.details.toLowerCase().includes(q)
+      );
+    });
+  }, [auditLogs, severityFilter, auditSearch]);
 
   return (
     <div className="space-y-6">
+      {errorMsg && (
+        <div role="alert" className="px-5 py-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 flex items-center justify-between gap-3">
+          <span>{errorMsg}</span>
+          <button type="button" onClick={() => setErrorMsg(null)} className="font-medium underline shrink-0">
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {/* Human Operator Escalation Queue */}
       <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200">
@@ -88,9 +112,9 @@ export const HandoffsAuditView: React.FC<HandoffsAuditViewProps> = ({
                       type="button"
                       disabled={updatingId === h.id}
                       onClick={() => handleStatusChange(h.id, 'connected')}
-                      className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:border-teal-600 hover:text-teal-800 whitespace-nowrap"
+                      className="px-3.5 py-2 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:border-teal-600 hover:text-teal-800 disabled:opacity-50 transition-colors whitespace-nowrap"
                     >
-                      Pick Up
+                      {updatingId === h.id ? 'Updating...' : 'Pick Up'}
                     </button>
                   )}
                   {h.status !== 'resolved' && (
@@ -98,9 +122,9 @@ export const HandoffsAuditView: React.FC<HandoffsAuditViewProps> = ({
                       type="button"
                       disabled={updatingId === h.id}
                       onClick={() => handleStatusChange(h.id, 'resolved')}
-                      className="px-3 py-1.5 text-xs font-semibold bg-teal-700 text-white rounded-lg hover:bg-teal-800 whitespace-nowrap"
+                      className="px-3.5 py-2 text-xs font-semibold bg-teal-700 text-white rounded-lg hover:bg-teal-800 disabled:opacity-50 transition-colors whitespace-nowrap"
                     >
-                      Mark Resolved
+                      {updatingId === h.id ? 'Updating...' : 'Mark Resolved'}
                     </button>
                   )}
                 </div>
@@ -119,27 +143,44 @@ export const HandoffsAuditView: React.FC<HandoffsAuditViewProps> = ({
               Masked caller identities, PIN checks, idempotent retries, and blocked unauthorized attempts.
             </p>
           </div>
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
-            {(['all', 'info', 'warning', 'critical'] as const).map((sev) => (
-              <button
-                key={sev}
-                type="button"
-                onClick={() => setSeverityFilter(sev)}
-                className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  severityFilter === sev
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {sev === 'all'
-                  ? 'All Events'
-                  : sev === 'info'
-                    ? 'Info'
-                    : sev === 'warning'
-                      ? 'Warning'
-                      : 'Critical'}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <label htmlFor="audit-search" className="sr-only">
+                Search audit log
+              </label>
+              <input
+                id="audit-search"
+                type="text"
+                value={auditSearch}
+                onChange={(e) => setAuditSearch(e.target.value)}
+                placeholder="Filter event or actor..."
+                className="pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 w-44"
+              />
+            </div>
+
+            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+              {(['all', 'info', 'warning', 'critical'] as const).map((sev) => (
+                <button
+                  key={sev}
+                  type="button"
+                  onClick={() => setSeverityFilter(sev)}
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                    severityFilter === sev
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {sev === 'all'
+                    ? 'All Events'
+                    : sev === 'info'
+                      ? 'Info'
+                      : sev === 'warning'
+                        ? 'Warning'
+                        : 'Critical'}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -158,7 +199,19 @@ export const HandoffsAuditView: React.FC<HandoffsAuditViewProps> = ({
               {filteredAudits.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-8 px-6 text-center text-slate-500">
-                    No audit events match this filter.
+                    <p>No audit events match this filter.</p>
+                    {(severityFilter !== 'all' || auditSearch.trim()) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSeverityFilter('all');
+                          setAuditSearch('');
+                        }}
+                        className="mt-2 px-3 py-1.5 font-medium text-teal-800 border border-slate-200 rounded-lg hover:bg-slate-50"
+                      >
+                        Reset filter
+                      </button>
+                    )}
                   </td>
                 </tr>
               ) : (

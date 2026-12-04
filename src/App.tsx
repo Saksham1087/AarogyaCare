@@ -6,6 +6,7 @@ import {
   Headphones,
   Menu,
   PhoneCall,
+  Search,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -24,6 +25,7 @@ import type {
   PublicCustomer,
   SlotRecord,
   TestScenarioResult,
+  WaitlistEntry,
 } from './types';
 import { api } from './api';
 import { VoiceDeskView } from './components/VoiceDeskView';
@@ -32,6 +34,7 @@ import { TestSuiteView } from './components/TestSuiteView';
 import { HandoffsAuditView } from './components/HandoffsAuditView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { SelfImproveMcpView } from './components/SelfImproveMcpView';
+import { CommandPalette } from './components/CommandPalette';
 
 type NavTab = 'voice' | 'appointments' | 'tests' | 'handoffs' | 'analytics' | 'improve';
 
@@ -52,6 +55,7 @@ export default function App() {
   const [slots, setSlots] = useState<SlotRecord[]>([]);
   const [appointments, setAppointments] = useState<AppointmentRecord[]>([]);
   const [messages, setMessages] = useState<MessageReceiptRecord[]>([]);
+  const [waitlist, setWaitlist] = useState<WaitlistEntry[]>([]);
   const [providerConfig, setProviderConfig] = useState<ProviderConfig | null>(null);
   const [handoffs, setHandoffs] = useState<HandoffRecord[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogRecord[]>([]);
@@ -66,8 +70,12 @@ export default function App() {
   >([]);
   const [testResults, setTestResults] = useState<Record<string, TestScenarioResult>>({});
   const [loadingClinic, setLoadingClinic] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [hasActiveCall, setHasActiveCall] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
 
   const refreshAll = useCallback(async () => {
+    setLoadError(null);
     try {
       const [clinic, ho, an, kb, mcp, cat, prov] = await Promise.all([
         api.getClinicState(),
@@ -82,6 +90,7 @@ export default function App() {
       setSlots(clinic.slots);
       setAppointments(clinic.appointments);
       setMessages(clinic.messages ?? []);
+      setWaitlist(clinic.waitlist ?? []);
       setProviderConfig(prov.config);
       setHandoffs(ho.handoffs);
       setAuditLogs(ho.auditLogs);
@@ -92,8 +101,8 @@ export default function App() {
       setProposals(kb.proposals);
       setMcpTools(mcp.tools);
       setTestCatalog(cat.scenarios);
-    } catch {
-      // Errors handled per-view on interaction
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : 'Unable to reach clinic backend.');
     } finally {
       setLoadingClinic(false);
     }
@@ -102,6 +111,17 @@ export default function App() {
   useEffect(() => {
     refreshAll();
   }, [refreshAll]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const handleTestResultsUpdated = (list: TestScenarioResult[]) => {
     setTestResults((prev) => {
@@ -127,6 +147,20 @@ export default function App() {
           </span>
         </div>
 
+        <div className="px-3 pt-3">
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            className="w-full px-3 py-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg hover:border-teal-600 hover:text-slate-900 flex items-center justify-between gap-2 transition-colors whitespace-nowrap"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Search className="w-3.5 h-3.5 text-slate-400" />
+              <span>Quick Jump</span>
+            </span>
+            <kbd className="font-mono text-[10px] text-slate-400">Ctrl+K</kbd>
+          </button>
+        </div>
+
         <nav aria-label="Workspace navigation" className="flex-1 p-3 space-y-1 overflow-y-auto">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -146,8 +180,13 @@ export default function App() {
                   <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-700' : 'text-slate-400'}`} />
                   <span className="truncate">{item.label}</span>
                 </span>
+                {item.id === 'voice' && hasActiveCall && (
+                  <span className="text-[11px] font-mono text-teal-700 font-semibold shrink-0">
+                    Live
+                  </span>
+                )}
                 {item.id === 'handoffs' && pendingHandoffs > 0 && (
-                  <span className="text-xs font-mono text-amber-700 font-semibold tabular-nums">
+                  <span className="text-xs font-mono text-amber-700 font-semibold tabular-nums shrink-0">
                     {pendingHandoffs}
                   </span>
                 )}
@@ -222,13 +261,13 @@ export default function App() {
       {/* Main Content Shell */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar Contract: Breadcrumb on left, 1 primary action on right */}
-        <header className="sticky top-0 z-20 h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between gap-8 shrink-0">
+        <header className="sticky top-0 z-20 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-8 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               aria-label="Open navigation menu"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900"
+              className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 rounded-lg"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -257,16 +296,38 @@ export default function App() {
         </header>
 
         {/* Active Workspace Viewport */}
-        <main className="flex-1 p-6 max-w-[1440px] w-full mx-auto">
-          {activeTab === 'voice' && (
-            <VoiceDeskView providerConfig={providerConfig} onDataChanged={refreshAll} />
+        <main className="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
+          {loadError && (
+            <div
+              role="alert"
+              className="mb-5 px-5 py-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 flex items-center justify-between gap-3"
+            >
+              <span>{loadError}</span>
+              <button
+                type="button"
+                onClick={refreshAll}
+                className="px-3 py-1.5 font-semibold bg-white border border-red-200 text-red-800 rounded-lg hover:bg-red-100 shrink-0"
+              >
+                Retry
+              </button>
+            </div>
           )}
+
+          {/* Keep VoiceDeskView mounted so live calls persist smoothly across tab switches */}
+          <div className={activeTab === 'voice' ? 'block' : 'hidden'}>
+            <VoiceDeskView
+              providerConfig={providerConfig}
+              onDataChanged={refreshAll}
+              onCallActiveChange={setHasActiveCall}
+            />
+          </div>
           {activeTab === 'appointments' && (
             <AppointmentsView
               customers={customers}
               slots={slots}
               appointments={appointments}
               messages={messages}
+              waitlist={waitlist}
               loading={loadingClinic}
               onRefresh={refreshAll}
             />
@@ -301,6 +362,36 @@ export default function App() {
           )}
         </main>
       </div>
+
+      <CommandPalette
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        onNavigate={(tab) => setActiveTab(tab)}
+        onRunQuickAction={async (action) => {
+          try {
+            if (action === 'run-tests') {
+              setActiveTab('tests');
+              const { results } = await api.runTests();
+              handleTestResultsUpdated(results);
+            } else if (action === 'auto-match') {
+              setActiveTab('appointments');
+              await api.autoMatchWaitlist();
+              await refreshAll();
+            } else if (action === 'analyze-gaps') {
+              setActiveTab('improve');
+              await api.analyzeTranscripts();
+              await refreshAll();
+            } else if (action === 'reset-db') {
+              await api.resetClinicSandbox();
+              await refreshAll();
+            }
+          } catch (err) {
+            setLoadError(err instanceof Error ? err.message : 'Quick action failed.');
+          }
+        }}
+        appointments={appointments}
+        slots={slots}
+      />
     </div>
   );
 }

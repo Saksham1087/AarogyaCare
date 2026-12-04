@@ -24,6 +24,7 @@ import {
   percentile,
   selectModelRoute,
 } from './metrics';
+import { buildPostCallScribeSummary, shouldAutoTriageUtterance } from './triage';
 
 function createAiClient() {
   return new GoogleGenAI({
@@ -160,6 +161,34 @@ const FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
       required: ['reason', 'summary'],
     },
   },
+  {
+    name: 'triage_symptoms',
+    description:
+      'Analyze caller symptoms for clinical red flags, recommend the right specialty/doctor and earliest matching slot, and provide pre-visit preparation steps.',
+    parameters: {
+      type: Type.OBJECT,
+      properties: {
+        symptoms: { type: Type.STRING, description: 'Caller reported symptoms' },
+      },
+      required: ['symptoms'],
+    },
+  },
+  {
+    name: 'join_priority_waitlist',
+    description:
+      'Add the caller to the clinic Priority Waitlist when preferred slots are full so they are notified automatically on cancellations.',
+    parameters: {
+      type: Type.OBJECT,
+      properties: {
+        patient_name: { type: Type.STRING, description: 'Patient name' },
+        phone: { type: Type.STRING, description: 'Phone number' },
+        preferred_specialty: { type: Type.STRING, description: 'Preferred specialty (Cardiology, Dermatology, General Medicine)' },
+        urgency: { type: Type.STRING, description: 'priority or routine' },
+        reason: { type: Type.STRING, description: 'Brief clinical reason' },
+      },
+      required: ['patient_name', 'preferred_specialty'],
+    },
+  },
 ];
 
 function buildSystemInstruction(
@@ -186,8 +215,9 @@ function buildSystemInstruction(
     `4. VERIFICATION & PRIVACY: Never access or modify appointments without verify_caller succeeding first. Never share or modify another patient's record; if a tool returns 403/forbidden or an appointment belongs to someone else, clearly refuse the unauthorized request.`,
     `5. CONFIRM BEFORE WRITE: Before calling book_appointment, reschedule_appointment, or cancel_appointment, read back the exact doctor, date, time, and slot ID and ask for confirmation — UNLESS the caller already explicitly confirmed that slot/action in their message (for example "yes", "confirm", or "book the first available slot").`,
     `6. ZERO FALSE CONFIRMATION: Never say an appointment is booked, rescheduled, or cancelled unless the tool returned ok=true with a committedRecordId in this turn. Always state the exact committed APT-XXXX ID in your confirmation.`,
-    `7. SLOT CONTENTION & TIMEOUT RECOVERY: If book_appointment returns SLOT_UNAVAILABLE, apologize briefly and offer the exact returned alternatives. If it returns TIMEOUT with retryWithIdempotencyKey, IMMEDIATELY call book_appointment once more with that EXACT idempotency_key to verify status without creating a duplicate.`,
-    `8. LANGUAGE SUPPORT: Understand English and Hinglish seamlessly. Match the caller's language in clear English or natural Romanized Hinglish (Latin script, e.g., "Namaste, General Medicine fee INR 500 hai").`,
+    `7. SLOT CONTENTION & TIMEOUT RECOVERY: If book_appointment returns SLOT_UNAVAILABLE, apologize briefly and offer the exact returned alternatives or offer join_priority_waitlist. If it returns TIMEOUT with retryWithIdempotencyKey, IMMEDIATELY call book_appointment once more with that EXACT idempotency_key to verify status without creating a duplicate.`,
+    `8. SYMPTOM TRIAGE & EMERGENCY SAFETY: When a caller mentions symptoms, use triage_symptoms to recommend the matching specialist, earliest slot, and preparation checklist (e.g. fasting). If acuity is "emergency", IMMEDIATELY advise dialing 108 or visiting the nearest hospital ER and trigger handoff_to_human instead of booking a routine slot.`,
+    `9. LANGUAGE SUPPORT: Understand English and Hinglish seamlessly. Match the caller's language in clear English or natural Romanized Hinglish (Latin script, e.g., "Namaste, General Medicine fee INR 500 hai").`,
   ];
 
   if (pregroundedContext) {
@@ -668,6 +698,16 @@ export class VoiceOrchestrator {
       pregroundLines.push(`get_my_appointments() => ${JSON.stringify(apptsPre.structuredContent)}`);
     }
 
+    if (shouldAutoTriageUtterance(cleanText)) {
+      const triagePre = this.mcp.executeTool('triage_symptoms', { symptoms: cleanText }, mcpCtx);
+      totalToolMs += triagePre.trace.durationMs;
+      toolTraces.push(triagePre.trace);
+      if (triagePre.triageAssessment) {
+        state.triageBrief = triagePre.triageAssessment;
+      }
+      pregroundLines.push(`triage_symptoms("${cleanText}") => ${JSON.stringify(triagePre.structuredContent)}`);
+    }
+
     const pregroundedContext = pregroundLines.join('\n');
 
     // Context compression on long multi-turn calls (Rubric: Cost Efficiency 15%)
@@ -740,6 +780,10 @@ export class VoiceOrchestrator {
           state.customerId = mcpRes.verifiedCustomer.id;
           state.customerName = mcpRes.verifiedCustomer.name;
           state.customerPhoneMasked = mcpRes.verifiedCustomer.phoneMasked;
+        }
+
+        if (mcpRes.triageAssessment) {
+          state.triageBrief = mcpRes.triageAssessment;
         }
 
         if (toolName === 'handoff_to_human' && !mcpRes.isError) {
@@ -938,6 +982,8 @@ export class VoiceOrchestrator {
       totalCostUsd: state.totalCostUsd,
       avgTurnLatencyMs,
       p95TurnLatencyMs,
+      triageBrief: state.triageBrief,
+      scribeSummary: ended ? buildPostCallScribeSummary(state) : undefined,
       summary:
         state.turns
           .filter((t) => t.role === 'caller')
@@ -946,6 +992,9 @@ export class VoiceOrchestrator {
           .join(' | ') || 'Clinic voice inquiry',
     };
 
+    if (record.scribeSummary) {
+      state.scribeSummary = record.scribeSummary;
+    }
     this.db.saveCallLog(record);
     return record;
   }

@@ -15,6 +15,7 @@ import {
   verifyPin,
 } from './metrics';
 import { SimulatedCallerRunner } from './testSuite';
+import { assessClinicalSymptoms, buildPostCallScribeSummary, shouldAutoTriageUtterance } from './triage';
 import { bytesToBase64, detectSpeechActivity, downsampleBuffer, encodeWavPcm16 } from '../src/utils/audioWav';
 
 test('phone masking and salted scrypt PIN verification', () => {
@@ -332,4 +333,143 @@ test('Devanagari/Hinglish normalization and clinic synonym KB search stay accura
 
   const outOfKb = db.searchKnowledge('Do you accept Star Health cashless Mediclaim?');
   assert.equal(outOfKb.found, false);
+});
+
+test('clinical triage classifies red-flag emergencies, English/Hinglish specialties, and fasting prep', () => {
+  const db = new ClinicDatabase(null);
+  const openSlots = db.listSlots({ onlyAvailable: true });
+
+  assert.equal(shouldAutoTriageUtterance('I have chest pain and dizziness since morning'), true);
+  assert.equal(shouldAutoTriageUtterance('What are your Sunday hours?'), false);
+
+  const emergency = assessClinicalSymptoms('Severe chest pain and shortness of breath', openSlots);
+  assert.equal(emergency.acuity, 'emergency');
+  assert.equal(emergency.redFlagsDetected.length > 0, true);
+  assert.match(emergency.suggestedAction, /108/);
+
+  const cardiology = assessClinicalSymptoms('Mujhe subah se BP aur heart palpitations ho raha hai, fasting check chahiye', openSlots);
+  assert.equal(cardiology.acuity, 'priority');
+  assert.equal(cardiology.specialty, 'Cardiology');
+  assert.equal(cardiology.recommendedDoctor, 'Dr. Rohan Kulkarni');
+  assert.ok(cardiology.prepChecklist.some((item) => /fasting/i.test(item)));
+  assert.ok(cardiology.matchingSlotId);
+});
+
+test('atomic 120s slot holds prevent external double-booking while allowing same-call confirmation', () => {
+  const db = new ClinicDatabase(null);
+  const openSlots = db.listSlots({ onlyAvailable: true });
+  const targetSlot = openSlots[0];
+
+  const hold = db.holdSlot(targetSlot.id, 'CALL-HOLD-1', 120);
+  assert.equal(hold.ok, true);
+  assert.equal(hold.slot?.status, 'held');
+  assert.equal(hold.slot?.heldByCallId, 'CALL-HOLD-1');
+
+  // Another caller cannot book a held slot
+  const blocked = db.bookAppointmentAtomic({
+    verifiedCustomerId: 'CUST-101',
+    slotId: targetSlot.id,
+    idempotencyKey: 'hold-block-1',
+    callId: 'CALL-OTHER',
+  });
+  assert.equal(blocked.ok, false);
+  if (!blocked.ok) {
+    assert.equal(blocked.code, 'SLOT_UNAVAILABLE');
+  }
+
+  // Same call CAN confirm its own held slot
+  const sameCallBook = db.bookAppointmentAtomic({
+    verifiedCustomerId: 'CUST-101',
+    slotId: targetSlot.id,
+    idempotencyKey: 'hold-same-call-1',
+    callId: 'CALL-HOLD-1',
+  });
+  assert.equal(sameCallBook.ok, true);
+
+  // Explicit hold release restores available status
+  const secondSlot = openSlots[1];
+  const hold2 = db.holdSlot(secondSlot.id, 'CALL-HOLD-2', 120);
+  assert.equal(hold2.ok, true);
+  const rel = db.releaseSlotHold(secondSlot.id);
+  assert.equal(rel.ok, true);
+  assert.equal(rel.slot?.status, 'available');
+});
+
+test('cancelling an appointment auto-matches priority waitlist and commits one-click waitlist booking', () => {
+  const db = new ClinicDatabase(null);
+  const beforeMsgs = db.listMessages().length;
+
+  // Seeded APT-2002 belongs to CUST-102 for SLOT-07 (Cardiology, Dr. Rohan Kulkarni)
+  const cancelRes = db.cancelAppointmentAtomic({
+    verifiedCustomerId: 'CUST-102',
+    appointmentId: 'APT-2002',
+    callId: 'CALL-WL-CANCEL',
+  });
+  assert.equal(cancelRes.ok, true);
+
+  // Seeded WL-301 wants Cardiology and should auto-match SLOT-07
+  const matched = db.listWaitlist().find((w) => w.id === 'WL-301');
+  assert.equal(matched?.status, 'notified');
+  assert.equal(matched?.matchedSlotId, 'SLOT-07');
+
+  const msgs = db.listMessages();
+  assert.ok(msgs.length >= beforeMsgs + 2);
+  assert.ok(msgs.some((m) => m.event === 'waitlist_slot_opened' && m.customerId === 'CUST-103'));
+
+  const bookWl = db.bookWaitlistEntry('WL-301');
+  assert.equal(bookWl.ok, true);
+  if (bookWl.ok) {
+    assert.equal(bookWl.entry.status, 'booked');
+    assert.ok(bookWl.appointment?.id.startsWith('APT-'));
+  }
+});
+
+test('post-call clinical scribe summarizes intent, verified records, triage, and next step', () => {
+  const db = new ClinicDatabase(null);
+  const openSlots = db.listSlots({ onlyAvailable: true });
+  const triage = assessClinicalSymptoms('Mild skin rash and itching since 2 days', openSlots);
+
+  const brief = buildPostCallScribeSummary({
+    callId: 'CALL-SCRIBE-1',
+    customerName: 'Aarav Sharma',
+    outcome: 'resolved',
+    bargeInCount: 0,
+    totalCostUsd: 0.0021,
+    turns: [
+      {
+        id: 'T1',
+        role: 'caller',
+        text: 'Hi, I have a mild skin rash and want to book dermatology.',
+        timestamp: new Date().toISOString(),
+      },
+      {
+        id: 'T2',
+        role: 'agent',
+        text: 'Booked with Dr. Ananya Deshmukh. Appointment ID APT-9999.',
+        timestamp: new Date().toISOString(),
+        toolCalls: [
+          {
+            id: 'TC-1',
+            toolName: 'book_appointment',
+            viaMcp: true,
+            argsMasked: { slotId: 'SLOT-03' },
+            status: 'success',
+            durationMs: 42,
+            committedRecordId: 'APT-9999',
+            resultSummary: 'Confirmed APT-9999',
+            timestamp: new Date().toISOString(),
+          },
+        ],
+      },
+    ],
+    verified: true,
+    triageBrief: triage,
+  });
+
+  assert.equal(brief.callId, 'CALL-SCRIBE-1');
+  assert.equal(brief.verificationLabel, 'Verified (Aarav Sharma)');
+  assert.equal(brief.recommendedSpecialty, 'Dermatology');
+  assert.equal(brief.triageAcuity, 'routine');
+  assert.deepEqual(brief.committedRecordIds, ['APT-9999']);
+  assert.match(brief.nextStep, /SMS confirmation/);
 });

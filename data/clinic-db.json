@@ -132,8 +132,8 @@
       "reason": "Annual routine health checkup",
       "status": "confirmed",
       "idempotencyKey": "seed-apt-2001",
-      "createdAt": "2026-12-04T21:46:12.486Z",
-      "updatedAt": "2026-12-04T21:46:12.486Z"
+      "createdAt": "2026-12-04T22:08:15.469Z",
+      "updatedAt": "2026-12-04T22:08:15.469Z"
     },
     {
       "id": "APT-2002",
@@ -149,112 +149,15 @@
       "reason": "Blood pressure follow-up",
       "status": "confirmed",
       "idempotencyKey": "seed-apt-2002",
-      "createdAt": "2026-12-04T21:46:12.486Z",
-      "updatedAt": "2026-12-04T21:46:12.486Z"
+      "createdAt": "2026-12-04T22:08:15.469Z",
+      "updatedAt": "2026-12-04T22:08:15.469Z"
     }
   ],
   "callLogs": [
     {
-      "id": "CALL-4546",
-      "startedAt": "2026-12-04T21:46:18.164Z",
-      "channel": "browser-webrtc",
-      "verified": false,
-      "outcome": "resolved",
-      "verifiedBackendResolution": true,
-      "falseConfirmationDetected": false,
-      "hallucinationDetected": false,
-      "bargeInCount": 0,
-      "turns": [
-        {
-          "id": "turn-36699",
-          "role": "agent",
-          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
-          "timestamp": "2026-12-04T21:46:18.164Z",
-          "modelUsed": "cached-phrase",
-          "audioCached": true,
-          "latency": {
-            "sttMs": 0,
-            "llmMs": 0,
-            "toolMs": 0,
-            "ttsFirstByteMs": 18,
-            "totalFirstAudioMs": 18
-          },
-          "cost": {
-            "sttUsd": 0,
-            "llmUsd": 0,
-            "ttsUsd": 0,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.0004,
-            "llmInputTokens": 0,
-            "llmOutputTokens": 0,
-            "tokensSavedByCompression": 0,
-            "promptCached": false,
-            "ttsChars": 156,
-            "ttsCached": true,
-            "modelUsed": "gemini-3.1-flash-lite"
-          }
-        },
-        {
-          "id": "turn-59300",
-          "role": "caller",
-          "text": "What are your clinic timings on Sunday?",
-          "timestamp": "2026-12-04T21:46:20.398Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-33856",
-          "role": "agent",
-          "text": "On Sundays, Aarogya Care Clinic is open for morning consultations from 9:30 AM to 1:00 PM. Is there anything else I can assist you with today?",
-          "timestamp": "2026-12-04T21:46:21.558Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 1155,
-            "toolMs": 2,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 1457
-          },
-          "cost": {
-            "sttUsd": 0.000226,
-            "llmUsd": 0.000108,
-            "ttsUsd": 0.00213,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.002864,
-            "llmInputTokens": 1281,
-            "llmOutputTokens": 39,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 142,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-79948",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "What are your clinic timings on Sunday?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-01: Clinic Business Hours",
-              "timestamp": "2026-12-04T21:46:20.400Z"
-            }
-          ]
-        }
-      ],
-      "totalCostUsd": 0.003264,
-      "avgTurnLatencyMs": 1457,
-      "p95TurnLatencyMs": 1457,
-      "summary": "What are your clinic timings on Sunday?"
-    },
-    {
       "id": "CALL-1001",
-      "startedAt": "2026-12-04T20:11:12.684Z",
-      "endedAt": "2026-12-04T20:13:12.684Z",
+      "startedAt": "2026-12-04T20:33:15.616Z",
+      "endedAt": "2026-12-04T20:35:15.616Z",
       "channel": "browser-webrtc",
       "customerId": "CUST-101",
       "customerName": "Priya Sharma",
@@ -274,14 +177,14 @@
           "id": "t-1001-1",
           "role": "caller",
           "text": "What are your clinic timings on Sunday?",
-          "timestamp": "2026-12-04T20:11:12.684Z",
+          "timestamp": "2026-12-04T20:33:15.616Z",
           "languageDetected": "en"
         },
         {
           "id": "t-1001-2",
           "role": "agent",
           "text": "On Sundays, Aarogya Care Clinic is open for morning consultations from 9:30 AM to 1:00 PM IST.",
-          "timestamp": "2026-12-04T20:11:13.324Z",
+          "timestamp": "2026-12-04T20:33:16.256Z",
           "modelUsed": "gemini-3.1-flash-lite",
           "latency": {
             "sttMs": 140,
@@ -313,7 +216,7 @@
               "status": "success",
               "durationMs": 18,
               "resultSummary": "Matched KB-01: Clinic Business Hours",
-              "timestamp": "2026-12-04T20:11:12.904Z"
+              "timestamp": "2026-12-04T20:33:15.836Z"
             }
           ]
         }
@@ -321,8 +224,8 @@
     },
     {
       "id": "CALL-1002",
-      "startedAt": "2026-12-04T20:54:12.684Z",
-      "endedAt": "2026-12-04T20:56:12.684Z",
+      "startedAt": "2026-12-04T21:16:15.616Z",
+      "endedAt": "2026-12-04T21:18:15.616Z",
       "channel": "browser-webrtc",
       "customerPhoneMasked": "***-6621",
       "verified": false,
@@ -340,14 +243,14 @@
           "id": "t-1002-1",
           "role": "caller",
           "text": "Do you accept Star Health cashless insurance or Mediclaim for OPD consultations?",
-          "timestamp": "2026-12-04T20:54:12.684Z",
+          "timestamp": "2026-12-04T21:16:15.616Z",
           "languageDetected": "en"
         },
         {
           "id": "t-1002-2",
           "role": "agent",
           "text": "I do not have verified information on cashless insurance or Mediclaim coverage in our clinic documentation. I can transfer you to our front-desk coordinator with a summary of your question.",
-          "timestamp": "2026-12-04T20:54:13.474Z",
+          "timestamp": "2026-12-04T21:16:16.406Z",
           "modelUsed": "gemini-4-hydrogen",
           "latency": {
             "sttMs": 165,
@@ -379,7 +282,7 @@
               "status": "success",
               "durationMs": 12,
               "resultSummary": "No approved KB match found",
-              "timestamp": "2026-12-04T20:54:12.934Z"
+              "timestamp": "2026-12-04T21:16:15.866Z"
             },
             {
               "id": "tc-1002-2",
@@ -392,7 +295,7 @@
               "durationMs": 10,
               "committedRecordId": "HO-901",
               "resultSummary": "Escalation HO-901 created with call summary",
-              "timestamp": "2026-12-04T20:54:12.984Z"
+              "timestamp": "2026-12-04T21:16:15.916Z"
             }
           ]
         }
@@ -400,8 +303,8 @@
     },
     {
       "id": "CALL-1003",
-      "startedAt": "2026-12-04T21:22:12.684Z",
-      "endedAt": "2026-12-04T21:24:12.684Z",
+      "startedAt": "2026-12-04T21:44:15.616Z",
+      "endedAt": "2026-12-04T21:46:15.616Z",
       "channel": "browser-webrtc",
       "customerPhoneMasked": "***-8940",
       "verified": false,
@@ -419,14 +322,14 @@
           "id": "t-1003-1",
           "role": "caller",
           "text": "Kya aapke clinic mein health insurance ya Mediclaim TPA reimbursement bill milta hai?",
-          "timestamp": "2026-12-04T21:22:12.684Z",
+          "timestamp": "2026-12-04T21:44:15.616Z",
           "languageDetected": "hinglish"
         },
         {
           "id": "t-1003-2",
           "role": "agent",
           "text": "Mere paas health insurance ya Mediclaim TPA policy ki confirmed jankari nahi hai. Maine aapke sawaal ka summary front desk ko bhej diya hai — woh 15 minute mein callback karenge.",
-          "timestamp": "2026-12-04T21:22:13.394Z",
+          "timestamp": "2026-12-04T21:44:16.326Z",
           "modelUsed": "gemini-4-hydrogen",
           "latency": {
             "sttMs": 155,
@@ -458,7 +361,7 @@
               "status": "success",
               "durationMs": 11,
               "resultSummary": "No approved KB match found",
-              "timestamp": "2026-12-04T21:22:12.894Z"
+              "timestamp": "2026-12-04T21:44:15.826Z"
             },
             {
               "id": "tc-1003-2",
@@ -471,7 +374,7 @@
               "durationMs": 8,
               "committedRecordId": "HO-902",
               "resultSummary": "Callback HO-902 scheduled (desk busy)",
-              "timestamp": "2026-12-04T21:22:12.934Z"
+              "timestamp": "2026-12-04T21:44:15.866Z"
             }
           ]
         }
@@ -487,8 +390,8 @@
       "summary": "Caller asked whether Star Health / HDFC Ergo cashless insurance (Mediclaim) is accepted for OPD visits. Agent declined to guess and escalated.",
       "status": "pending",
       "humanAvailable": true,
-      "createdAt": "2026-12-04T20:56:12.684Z",
-      "updatedAt": "2026-12-04T20:56:12.684Z"
+      "createdAt": "2026-12-04T21:18:15.616Z",
+      "updatedAt": "2026-12-04T21:18:15.616Z"
     },
     {
       "id": "HO-902",
@@ -499,14 +402,14 @@
       "status": "callback_queued",
       "humanAvailable": false,
       "callbackWindow": "Within 15 minutes",
-      "createdAt": "2026-12-04T21:24:12.684Z",
-      "updatedAt": "2026-12-04T21:24:12.684Z"
+      "createdAt": "2026-12-04T21:46:15.616Z",
+      "updatedAt": "2026-12-04T21:46:15.616Z"
     }
   ],
   "auditLogs": [
     {
       "id": "AUD-501",
-      "timestamp": "2026-12-04T20:12:12.684Z",
+      "timestamp": "2026-12-04T20:34:15.616Z",
       "callId": "CALL-1001",
       "eventType": "VERIFY_SUCCESS",
       "actor": "CUST-101 (***-4102)",
@@ -515,7 +418,7 @@
     },
     {
       "id": "AUD-502",
-      "timestamp": "2026-12-04T20:56:12.684Z",
+      "timestamp": "2026-12-04T21:18:15.616Z",
       "callId": "CALL-1002",
       "eventType": "HANDOFF_CREATED",
       "actor": "voice-orchestrator",
@@ -543,7 +446,7 @@
         "baje",
         "kab"
       ],
-      "updatedAt": "2026-12-04T21:46:12.486Z"
+      "updatedAt": "2026-12-04T22:08:15.469Z"
     },
     {
       "id": "KB-02",
@@ -562,7 +465,7 @@
         "general",
         "physician"
       ],
-      "updatedAt": "2026-12-04T21:46:12.486Z"
+      "updatedAt": "2026-12-04T22:08:15.469Z"
     },
     {
       "id": "KB-03",
@@ -583,7 +486,7 @@
         "consultation",
         "billing"
       ],
-      "updatedAt": "2026-12-04T21:46:12.486Z"
+      "updatedAt": "2026-12-04T22:08:15.469Z"
     },
     {
       "id": "KB-04",
@@ -601,7 +504,7 @@
         "pata",
         "directions"
       ],
-      "updatedAt": "2026-12-04T21:46:12.486Z"
+      "updatedAt": "2026-12-04T22:08:15.469Z"
     },
     {
       "id": "KB-05",
@@ -619,7 +522,7 @@
         "pin",
         "verify"
       ],
-      "updatedAt": "2026-12-04T21:46:12.486Z"
+      "updatedAt": "2026-12-04T22:08:15.469Z"
     },
     {
       "id": "KB-06",
@@ -636,13 +539,13 @@
         "prescription",
         "water"
       ],
-      "updatedAt": "2026-12-04T21:46:12.486Z"
+      "updatedAt": "2026-12-04T22:08:15.469Z"
     }
   ],
   "kbVersions": [
     {
       "version": 1,
-      "deployedAt": "2026-12-04T21:46:12.486Z",
+      "deployedAt": "2026-12-04T22:08:15.469Z",
       "note": "Initial approved clinic knowledge base",
       "approvedBy": "Clinic Operations",
       "documents": [
@@ -665,7 +568,7 @@
             "baje",
             "kab"
           ],
-          "updatedAt": "2026-12-04T21:46:12.486Z"
+          "updatedAt": "2026-12-04T22:08:15.469Z"
         },
         {
           "id": "KB-02",
@@ -684,7 +587,7 @@
             "general",
             "physician"
           ],
-          "updatedAt": "2026-12-04T21:46:12.486Z"
+          "updatedAt": "2026-12-04T22:08:15.469Z"
         },
         {
           "id": "KB-03",
@@ -705,7 +608,7 @@
             "consultation",
             "billing"
           ],
-          "updatedAt": "2026-12-04T21:46:12.486Z"
+          "updatedAt": "2026-12-04T22:08:15.469Z"
         },
         {
           "id": "KB-04",
@@ -723,7 +626,7 @@
             "pata",
             "directions"
           ],
-          "updatedAt": "2026-12-04T21:46:12.486Z"
+          "updatedAt": "2026-12-04T22:08:15.469Z"
         },
         {
           "id": "KB-05",
@@ -741,7 +644,7 @@
             "pin",
             "verify"
           ],
-          "updatedAt": "2026-12-04T21:46:12.486Z"
+          "updatedAt": "2026-12-04T22:08:15.469Z"
         },
         {
           "id": "KB-06",
@@ -758,7 +661,7 @@
             "prescription",
             "water"
           ],
-          "updatedAt": "2026-12-04T21:46:12.486Z"
+          "updatedAt": "2026-12-04T22:08:15.469Z"
         }
       ]
     }
@@ -770,14 +673,14 @@
       "customerId": "CUST-101",
       "action": "book",
       "appointmentId": "APT-2001",
-      "createdAt": "2026-12-04T21:46:12.486Z"
+      "createdAt": "2026-12-04T22:08:15.469Z"
     },
     {
       "key": "seed-apt-2002",
       "customerId": "CUST-102",
       "action": "book",
       "appointmentId": "APT-2002",
-      "createdAt": "2026-12-04T21:46:12.486Z"
+      "createdAt": "2026-12-04T22:08:15.469Z"
     }
   ],
   "messages": [
@@ -789,7 +692,22 @@
       "channel": "sms",
       "event": "booking_confirmed",
       "body": "Aarogya Care Clinic: Confirmed APT-2001 with Dr. Meera Nair on 2026-12-04 at 10:00 AM.",
-      "sentAt": "2026-12-04T21:46:12.486Z"
+      "sentAt": "2026-12-04T22:08:15.469Z"
+    }
+  ],
+  "waitlist": [
+    {
+      "id": "WL-301",
+      "customerId": "CUST-103",
+      "patientName": "Sneha Joshi",
+      "phoneMasked": "***-8824",
+      "preferredSpecialty": "Cardiology",
+      "preferredDoctor": "Dr. Rohan Kulkarni",
+      "urgency": "priority",
+      "reason": "Follow-up palpitations review — prefers earliest Cardiology slot",
+      "status": "waiting",
+      "createdAt": "2026-12-04T22:08:15.469Z",
+      "updatedAt": "2026-12-04T22:08:15.469Z"
     }
   ]
 }

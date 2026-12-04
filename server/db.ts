@@ -13,6 +13,7 @@ import type {
   MessageReceiptRecord,
   PublicCustomer,
   SlotRecord,
+  WaitlistEntry,
 } from '../src/types';
 import { hashPin, maskPhone, normalizeMultilingualText, normalizePhone, verifyPin } from './metrics';
 
@@ -36,6 +37,7 @@ interface DatabaseSchema {
   improvementProposals: ImprovementProposal[];
   idempotencyRecords: IdempotencyEntry[];
   messages: MessageReceiptRecord[];
+  waitlist: WaitlistEntry[];
 }
 
 function getIsoDateOffset(daysOffset: number): string {
@@ -562,6 +564,21 @@ function createSeedDatabase(): DatabaseSchema {
         sentAt: nowIso,
       },
     ],
+    waitlist: [
+      {
+        id: 'WL-301',
+        customerId: 'CUST-103',
+        patientName: 'Sneha Joshi',
+        phoneMasked: maskPhone('9833418824'),
+        preferredSpecialty: 'Cardiology',
+        preferredDoctor: 'Dr. Rohan Kulkarni',
+        urgency: 'priority',
+        reason: 'Follow-up palpitations review — prefers earliest Cardiology slot',
+        status: 'waiting',
+        createdAt: nowIso,
+        updatedAt: nowIso,
+      },
+    ],
   };
 }
 
@@ -591,6 +608,7 @@ export class ClinicDatabase {
         const parsed = JSON.parse(raw) as DatabaseSchema;
         if (parsed && Array.isArray(parsed.slots) && Array.isArray(parsed.customers)) {
           if (!Array.isArray(parsed.messages)) parsed.messages = [];
+          if (!Array.isArray(parsed.waitlist)) parsed.waitlist = [];
           return parsed;
         }
       }
@@ -837,14 +855,75 @@ export class ClinicDatabase {
     return { ok: true, version: rollbackSnapshot };
   }
 
-  // --- Slots & Appointments (FR-3, FR-4) ---
+  // --- Slots & Appointments (FR-3, FR-4) + Atomic Holds & Waitlist ---
+  private purgeExpiredHolds(): boolean {
+    const nowMs = Date.now();
+    let changed = false;
+    for (const s of this.data.slots) {
+      if (s.status === 'held' && s.heldUntil && Date.parse(s.heldUntil) <= nowMs) {
+        s.status = 'available';
+        s.heldUntil = undefined;
+        s.heldByCallId = undefined;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
   listSlots(filters?: { date?: string; doctor?: string; onlyAvailable?: boolean }): SlotRecord[] {
+    if (this.purgeExpiredHolds()) {
+      this.persist();
+    }
     return this.data.slots.filter((s) => {
       if (filters?.onlyAvailable && s.status !== 'available') return false;
       if (filters?.date && s.date !== filters.date) return false;
       if (filters?.doctor && !s.doctor.toLowerCase().includes(filters.doctor.toLowerCase())) return false;
       return true;
     });
+  }
+
+  holdSlot(
+    slotId: string,
+    callId = 'OPERATOR-DESK',
+    ttlSeconds = 120
+  ): { ok: true; slot: SlotRecord } | { ok: false; error: string } {
+    this.purgeExpiredHolds();
+    const slot = this.data.slots.find((s) => s.id === slotId);
+    if (!slot) {
+      return { ok: false, error: `Slot ${slotId} not found.` };
+    }
+    if (slot.status === 'booked') {
+      return { ok: false, error: `Slot ${slotId} is already booked.` };
+    }
+    if (slot.status === 'held' && slot.heldByCallId && slot.heldByCallId !== callId) {
+      return { ok: false, error: `Slot ${slotId} is currently held by ${slot.heldByCallId}.` };
+    }
+    slot.status = 'held';
+    slot.heldByCallId = callId;
+    slot.heldUntil = new Date(Date.now() + ttlSeconds * 1000).toISOString();
+    this.appendAudit({
+      callId: callId.startsWith('CALL-') ? callId : undefined,
+      eventType: 'SLOT_HELD',
+      actor: callId,
+      severity: 'info',
+      details: `Placed ${ttlSeconds}s soft lock on ${slot.id} (${slot.date} ${slot.timeLabel} · ${slot.doctor}).`,
+    });
+    this.persist();
+    return { ok: true, slot };
+  }
+
+  releaseSlotHold(slotId: string): { ok: true; slot: SlotRecord } | { ok: false; error: string } {
+    const slot = this.data.slots.find((s) => s.id === slotId);
+    if (!slot) {
+      return { ok: false, error: `Slot ${slotId} not found.` };
+    }
+    if (slot.status === 'held') {
+      slot.status = 'available';
+      slot.heldUntil = undefined;
+      slot.heldByCallId = undefined;
+      this.persist();
+    }
+    return { ok: true, slot };
   }
 
   listAppointments(customerId?: string): AppointmentRecord[] {
@@ -931,6 +1010,7 @@ export class ClinicDatabase {
       }
     }
 
+    this.purgeExpiredHolds();
     const slot = this.data.slots.find((s) => s.id === params.slotId);
     if (!slot) {
       return { ok: false, code: 'SLOT_NOT_FOUND', error: `Slot ${params.slotId} does not exist.` };
@@ -955,7 +1035,10 @@ export class ClinicDatabase {
       };
     }
 
-    if (slot.status !== 'available') {
+    const heldByCurrentCall =
+      slot.status === 'held' && Boolean(params.callId) && slot.heldByCallId === params.callId;
+
+    if (slot.status !== 'available' && !heldByCurrentCall) {
       return {
         ok: false,
         code: 'SLOT_UNAVAILABLE',
@@ -1015,6 +1098,8 @@ export class ClinicDatabase {
     }
 
     slot.status = 'booked';
+    slot.heldUntil = undefined;
+    slot.heldByCallId = undefined;
     this.data.appointments.unshift(appointment);
     this.data.idempotencyRecords.push({
       key: params.idempotencyKey,
@@ -1126,8 +1211,12 @@ export class ClinicDatabase {
     const releasedSlotId = appt.slotId;
     if (oldSlot) {
       oldSlot.status = 'available';
+      oldSlot.heldUntil = undefined;
+      oldSlot.heldByCallId = undefined;
     }
     newSlot.status = 'booked';
+    newSlot.heldUntil = undefined;
+    newSlot.heldByCallId = undefined;
 
     appt.slotId = newSlot.id;
     appt.startsAt = newSlot.startsAt;
@@ -1152,6 +1241,9 @@ export class ClinicDatabase {
       event: 'reschedule_confirmed',
       body: `Aarogya Care Clinic: Rescheduled ${appt.id} to ${newSlot.date} at ${newSlot.timeLabel} with ${newSlot.doctor}.`,
     });
+    if (oldSlot) {
+      this.autoMatchWaitlistForSlot(oldSlot, params.callId);
+    }
     this.persist();
 
     return {
@@ -1193,6 +1285,8 @@ export class ClinicDatabase {
     const oldSlot = this.data.slots.find((s) => s.id === appt.slotId);
     if (oldSlot) {
       oldSlot.status = 'available';
+      oldSlot.heldUntil = undefined;
+      oldSlot.heldByCallId = undefined;
     }
     appt.status = 'cancelled';
     appt.updatedAt = new Date().toISOString();
@@ -1211,6 +1305,9 @@ export class ClinicDatabase {
       event: 'cancellation_confirmed',
       body: `Aarogya Care Clinic: Cancelled ${appt.id} (${appt.date} ${appt.timeLabel}). Slot released.`,
     });
+    if (oldSlot) {
+      this.autoMatchWaitlistForSlot(oldSlot, params.callId);
+    }
     this.persist();
 
     return {
@@ -1219,6 +1316,159 @@ export class ClinicDatabase {
       releasedSlotId: appt.slotId,
       committedRecordId: appt.id,
     };
+  }
+
+  // --- Priority Waitlist & Automatic Cancellation Matching ---
+  listWaitlist(): WaitlistEntry[] {
+    if (!Array.isArray(this.data.waitlist)) this.data.waitlist = [];
+    return [...this.data.waitlist];
+  }
+
+  joinWaitlist(params: {
+    customerId?: string;
+    patientName: string;
+    phone: string;
+    preferredSpecialty: string;
+    preferredDoctor?: string;
+    urgency?: 'priority' | 'routine';
+    reason: string;
+    callId?: string;
+  }): WaitlistEntry {
+    if (!Array.isArray(this.data.waitlist)) this.data.waitlist = [];
+    const nowIso = new Date().toISOString();
+    const matchedOpen = this.listSlots({ onlyAvailable: true }).find(
+      (s) =>
+        s.specialty.toLowerCase() === params.preferredSpecialty.toLowerCase() ||
+        (params.preferredDoctor && s.doctor.toLowerCase().includes(params.preferredDoctor.toLowerCase()))
+    );
+    const entry: WaitlistEntry = {
+      id: `WL-${crypto.randomInt(310, 999)}`,
+      customerId: params.customerId,
+      patientName: params.patientName.trim(),
+      phoneMasked: params.phone.includes('***') ? params.phone : maskPhone(params.phone),
+      preferredSpecialty: params.preferredSpecialty.trim() || 'General Medicine',
+      preferredDoctor: params.preferredDoctor?.trim() || undefined,
+      urgency: params.urgency === 'priority' ? 'priority' : 'routine',
+      reason: params.reason.trim().slice(0, 140) || 'Requested earliest available opening',
+      status: 'waiting',
+      matchedSlotId: matchedOpen?.id,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+    this.data.waitlist.unshift(entry);
+    this.persist();
+    return entry;
+  }
+
+  autoMatchWaitlistForSlot(slot: SlotRecord, callId?: string): WaitlistEntry | null {
+    if (!Array.isArray(this.data.waitlist)) this.data.waitlist = [];
+    const candidates = this.data.waitlist
+      .filter(
+        (w) =>
+          w.status === 'waiting' &&
+          (w.preferredSpecialty.toLowerCase() === slot.specialty.toLowerCase() ||
+            (w.preferredDoctor && slot.doctor.toLowerCase().includes(w.preferredDoctor.toLowerCase())))
+      )
+      .sort((a, b) => (a.urgency === 'priority' && b.urgency !== 'priority' ? -1 : 1));
+
+    const match = candidates[0];
+    if (!match) return null;
+
+    match.status = 'notified';
+    match.matchedSlotId = slot.id;
+    match.updatedAt = new Date().toISOString();
+
+    this.appendAudit({
+      callId,
+      eventType: 'WAITLIST_MATCHED',
+      actor: match.patientName,
+      severity: 'info',
+      details: `Auto-matched ${match.id} (${match.patientName}, ${match.urgency}) to freed slot ${slot.id} (${slot.date} ${slot.timeLabel} · ${slot.doctor}).`,
+    });
+    this.recordConfirmationMessage({
+      appointmentId: slot.id,
+      customerId: match.customerId ?? match.id,
+      phoneMasked: match.phoneMasked,
+      event: 'waitlist_slot_opened',
+      body: `Aarogya Care Clinic Waitlist Alert: ${slot.id} with ${slot.doctor} (${slot.date} at ${slot.timeLabel}) just opened for ${match.patientName}.`,
+    });
+    return match;
+  }
+
+  runWaitlistAutoMatch(): { matchedCount: number; matchedIds: string[] } {
+    const openSlots = this.listSlots({ onlyAvailable: true });
+    const matchedIds: string[] = [];
+    for (const slot of openSlots) {
+      const m = this.autoMatchWaitlistForSlot(slot);
+      if (m) matchedIds.push(m.id);
+    }
+    if (matchedIds.length > 0) {
+      this.persist();
+    }
+    return { matchedCount: matchedIds.length, matchedIds };
+  }
+
+  bookWaitlistEntry(waitlistId: string, slotId?: string): { ok: true; entry: WaitlistEntry; appointment?: AppointmentRecord } | { ok: false; error: string } {
+    const entry = (this.data.waitlist ?? []).find((w) => w.id === waitlistId);
+    if (!entry) return { ok: false, error: 'Waitlist entry not found.' };
+    const targetSlotId = slotId ?? entry.matchedSlotId;
+    if (!targetSlotId) return { ok: false, error: 'No open matching slot specified.' };
+
+    const customer =
+      (entry.customerId && this.data.customers.find((c) => c.id === entry.customerId)) ||
+      this.data.customers.find((c) => c.name.toLowerCase() === entry.patientName.toLowerCase());
+
+    if (customer) {
+      const booked = this.bookAppointmentAtomic({
+        verifiedCustomerId: customer.id,
+        slotId: targetSlotId,
+        idempotencyKey: `wl-book-${entry.id}-${targetSlotId}`,
+        reason: entry.reason,
+      });
+      if (!booked.ok) return { ok: false, error: booked.error };
+      entry.status = 'booked';
+      entry.matchedSlotId = targetSlotId;
+      entry.updatedAt = new Date().toISOString();
+      this.persist();
+      return { ok: true, entry, appointment: booked.appointment };
+    }
+
+    const slot = this.data.slots.find((s) => s.id === targetSlotId);
+    if (!slot || slot.status !== 'available') {
+      return { ok: false, error: `Slot ${targetSlotId} is not available.` };
+    }
+    slot.status = 'booked';
+    const nowIso = new Date().toISOString();
+    const appt: AppointmentRecord = {
+      id: `APT-${crypto.randomInt(3000, 9999)}`,
+      customerId: entry.id,
+      customerName: entry.patientName,
+      customerPhoneMasked: entry.phoneMasked,
+      slotId: slot.id,
+      startsAt: slot.startsAt,
+      date: slot.date,
+      timeLabel: slot.timeLabel,
+      doctor: slot.doctor,
+      specialty: slot.specialty,
+      reason: entry.reason,
+      status: 'confirmed',
+      idempotencyKey: `wl-book-${entry.id}-${slot.id}`,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+    this.data.appointments.unshift(appt);
+    entry.status = 'booked';
+    entry.matchedSlotId = slot.id;
+    entry.updatedAt = nowIso;
+    this.recordConfirmationMessage({
+      appointmentId: appt.id,
+      customerId: entry.id,
+      phoneMasked: entry.phoneMasked,
+      event: 'booking_confirmed',
+      body: `Aarogya Care Clinic: Confirmed ${appt.id} from Priority Waitlist with ${slot.doctor} on ${slot.date} at ${slot.timeLabel}.`,
+    });
+    this.persist();
+    return { ok: true, entry, appointment: appt };
   }
 
   // --- Handoffs, Calls, Audits ---

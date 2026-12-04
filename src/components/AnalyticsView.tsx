@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { CheckCircle2, Download, AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Check, CheckCircle2, Copy, Download, FileText, X } from 'lucide-react';
 import type { CallLogRecord, CostLatencyReport } from '../types';
 
 interface AnalyticsViewProps {
@@ -18,6 +18,29 @@ interface AnalyticsViewProps {
 }
 
 export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) => {
+  const [selectedCall, setSelectedCall] = useState<CallLogRecord | null>(null);
+  const [copiedCallId, setCopiedCallId] = useState<string | null>(null);
+
+  const handleCopyCallScribe = async (call: CallLogRecord) => {
+    const lines = [
+      `VeriVoice Call Brief · ${call.id}`,
+      `Outcome: ${call.outcome} · Verified: ${call.verified ? call.customerName ?? 'Yes' : 'No'}`,
+      `Summary: ${call.summary ?? '—'}`,
+      call.triageBrief
+        ? `Triage: ${call.triageBrief.acuity.toUpperCase()} · ${call.triageBrief.specialty} (${call.triageBrief.recommendedDoctor})`
+        : null,
+      `Avg Latency: ${call.avgTurnLatencyMs} ms · Cost: $${call.totalCostUsd.toFixed(5)}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    try {
+      await navigator.clipboard.writeText(lines);
+      setCopiedCallId(call.id);
+    } catch {
+      // ignore clipboard errors in headless environments
+    }
+  };
+
   const handleDownloadJson = () => {
     if (!report) return;
     const blob = new Blob([JSON.stringify({ generatedAt: new Date().toISOString(), report, calls }, null, 2)], {
@@ -131,29 +154,40 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
           </div>
 
           <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={report.latencySeries} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                <YAxis
-                  tick={{ fontSize: 11, fill: '#64748B' }}
-                  axisLine={false}
-                  tickLine={false}
-                  domain={[0, 2200]}
-                  unit="ms"
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    borderColor: '#E2E8F0',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                  }}
-                />
-                <ReferenceLine y={2000} stroke="#DC2626" strokeDasharray="4 4" label={{ value: '2000ms SLA', fill: '#DC2626', fontSize: 11, position: 'insideTopRight' }} />
-                <Bar dataKey="latencyMs" name="Turn Latency (ms)" fill="#0D9488" radius={[4, 4, 0, 0]} maxBarSize={36} />
-              </BarChart>
-            </ResponsiveContainer>
+            {report.latencySeries.length === 0 ? (
+              <div className="h-full flex items-center justify-center text-xs text-slate-500 border border-dashed border-slate-200 rounded-lg">
+                No call turns recorded yet. Start a Voice Desk call or run T01–T10 to plot live latencies.
+              </div>
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={report.latencySeries} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <YAxis
+                    tick={{ fontSize: 11, fill: '#64748B' }}
+                    axisLine={false}
+                    tickLine={false}
+                    domain={[0, (dataMax: number) => Math.max(2200, Math.ceil((dataMax + 200) / 500) * 500)]}
+                    unit="ms"
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#FFFFFF',
+                      borderColor: '#E2E8F0',
+                      borderRadius: '8px',
+                      fontSize: '12px',
+                    }}
+                  />
+                  <ReferenceLine
+                    y={2000}
+                    stroke="#DC2626"
+                    strokeDasharray="4 4"
+                    label={{ value: '2000ms SLA', fill: '#DC2626', fontSize: 11, position: 'insideTopRight' }}
+                  />
+                  <Bar dataKey="latencyMs" name="Turn Latency (ms)" fill="#0D9488" radius={[4, 4, 0, 0]} maxBarSize={36} />
+                </BarChart>
+              </ResponsiveContainer>
+            )}
           </div>
         </section>
 
@@ -288,11 +322,19 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
                 <th className="py-2.5 px-4">Outcome</th>
                 <th className="py-2.5 px-4">Summary</th>
                 <th className="py-2.5 px-4 text-right">Avg Latency</th>
-                <th className="py-2.5 px-6 text-right">Total Cost</th>
+                <th className="py-2.5 px-4 text-right">Total Cost</th>
+                <th className="py-2.5 px-6 text-right">Scribe</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs">
-              {calls.map((c) => (
+              {calls.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="py-8 px-6 text-center text-slate-500">
+                    No completed or live calls logged yet.
+                  </td>
+                </tr>
+              ) : (
+                calls.map((c) => (
                 <tr key={c.id} className="hover:bg-slate-50/70">
                   <td className="py-3 px-6 font-mono font-semibold text-slate-900 whitespace-nowrap">{c.id}</td>
                   <td className="py-3 px-4 text-slate-600 whitespace-nowrap">
@@ -321,15 +363,115 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
                   <td className="py-3 px-4 text-right font-mono text-slate-800 tabular-nums whitespace-nowrap">
                     {c.avgTurnLatencyMs} ms
                   </td>
-                  <td className="py-3 px-6 text-right font-mono text-slate-900 tabular-nums whitespace-nowrap">
+                  <td className="py-3 px-4 text-right font-mono text-slate-900 tabular-nums whitespace-nowrap">
                     ${c.totalCostUsd.toFixed(5)}
                   </td>
+                  <td className="py-3 px-6 text-right whitespace-nowrap">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedCall(c);
+                        setCopiedCallId(null);
+                      }}
+                      className="px-2.5 py-1 text-[11px] font-medium border border-slate-200 rounded-md text-slate-700 hover:border-teal-600 hover:text-teal-800 inline-flex items-center gap-1 whitespace-nowrap"
+                    >
+                      <FileText className="w-3 h-3" />
+                      <span>Inspect</span>
+                    </button>
+                  </td>
                 </tr>
-              ))}
+                ))
+              )}
             </tbody>
           </table>
         </div>
       </section>
+
+      {/* Call Scribe & Turn Trace Inspector Modal */}
+      {selectedCall && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Call Scribe for ${selectedCall.id}`}
+          onClick={() => setSelectedCall(null)}
+        >
+          <div
+            className="w-full max-w-2xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden max-h-[85vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <h3 className="text-base font-semibold text-slate-900">
+                  Call Scribe &amp; Trace · {selectedCall.id}
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                  {selectedCall.channel === 'simulated-caller' ? 'Simulated Caller' : 'Live Voice Desk'} ·{' '}
+                  {selectedCall.verified ? `Verified (${selectedCall.customerName ?? 'Patient'})` : 'Unverified'} ·{' '}
+                  ${selectedCall.totalCostUsd.toFixed(5)}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleCopyCallScribe(selectedCall)}
+                  className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  {copiedCallId === selectedCall.id ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-700" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                  <span>{copiedCallId === selectedCall.id ? 'Copied' : 'Copy Scribe Brief'}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Close call scribe modal"
+                  onClick={() => setSelectedCall(null)}
+                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-4 text-xs">
+              {selectedCall.triageBrief && (
+                <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
+                  <div className="font-semibold text-slate-900">
+                    Clinical Triage: {selectedCall.triageBrief.specialty} ({selectedCall.triageBrief.recommendedDoctor}) ·{' '}
+                    <span className="uppercase">{selectedCall.triageBrief.acuity}</span>
+                  </div>
+                  <p className="text-slate-600">{selectedCall.triageBrief.rationale}</p>
+                </div>
+              )}
+
+              <div className="space-y-3">
+                <h4 className="font-semibold text-slate-900">Conversation &amp; Tool Transcript</h4>
+                {selectedCall.turns.map((t) => (
+                  <div key={t.id} className="p-3 border border-slate-200 rounded-lg space-y-1">
+                    <div className="flex items-center justify-between text-[11px] text-slate-500">
+                      <span className="font-semibold text-slate-800">
+                        {t.role === 'caller' ? 'Caller' : 'VeriVoice Agent'}
+                      </span>
+                      <span className="font-mono tabular-nums">
+                        {t.modelUsed ? `${t.modelUsed} · ` : ''}
+                        {t.latency ? `${t.latency.totalFirstAudioMs} ms` : ''}
+                      </span>
+                    </div>
+                    <p className="text-slate-800 leading-relaxed">{t.text}</p>
+                    {t.toolCalls && t.toolCalls.length > 0 && (
+                      <div className="pt-1 font-mono text-[11px] text-teal-800">
+                        {t.toolCalls.map((tc) => `${tc.toolName} (${tc.status})`).join(' · ')}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

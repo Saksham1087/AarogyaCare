@@ -9,6 +9,7 @@ import { AVAILABLE_PROVIDERS, ProviderRegistry } from './server/providers';
 import { VoiceOrchestrator } from './server/voiceAgent';
 import { SCENARIO_CATALOG, SimulatedCallerRunner } from './server/testSuite';
 import { analyzeTranscriptsAndDraftImprovements } from './server/improver';
+import { assessClinicalSymptoms } from './server/triage';
 
 const app = express();
 app.use(express.json({ limit: '12mb' }));
@@ -220,6 +221,7 @@ app.get('/api/clinic/state', (_req, res) => {
     slots: db.listSlots(),
     appointments: db.listAppointments(),
     messages: db.listMessages(),
+    waitlist: db.listWaitlist(),
   });
 });
 
@@ -231,7 +233,88 @@ app.post('/api/clinic/reset', (_req, res) => {
     slots: db.listSlots(),
     appointments: db.listAppointments(),
     messages: db.listMessages(),
+    waitlist: db.listWaitlist(),
   });
+});
+
+app.post('/api/clinic/slots/:slotId/hold', (req, res) => {
+  const callId = typeof req.body?.callId === 'string' ? req.body.callId : 'OPERATOR-DESK';
+  const ttlSeconds = typeof req.body?.ttlSeconds === 'number' ? req.body.ttlSeconds : 120;
+  const result = db.holdSlot(req.params.slotId, callId, ttlSeconds);
+  if (!result.ok) {
+    res.status(409).json({ error: result.error });
+    return;
+  }
+  res.json({ ok: true, slot: result.slot, slots: db.listSlots() });
+});
+
+app.post('/api/clinic/slots/:slotId/release', (req, res) => {
+  const result = db.releaseSlotHold(req.params.slotId);
+  if (!result.ok) {
+    res.status(404).json({ error: result.error });
+    return;
+  }
+  res.json({ ok: true, slot: result.slot, slots: db.listSlots() });
+});
+
+app.post('/api/clinic/waitlist', (req, res) => {
+  const patientName = typeof req.body?.patientName === 'string' ? req.body.patientName.trim() : '';
+  const phone = typeof req.body?.phone === 'string' ? req.body.phone.trim() : '';
+  const preferredSpecialty =
+    typeof req.body?.preferredSpecialty === 'string' ? req.body.preferredSpecialty.trim() : 'General Medicine';
+  const urgency = req.body?.urgency === 'priority' ? 'priority' : 'routine';
+  const reason = typeof req.body?.reason === 'string' ? req.body.reason.trim() : '';
+
+  if (!patientName || !phone) {
+    res.status(400).json({ error: 'patientName and phone are required.' });
+    return;
+  }
+  const entry = db.joinWaitlist({
+    patientName,
+    phone,
+    preferredSpecialty,
+    urgency,
+    reason,
+  });
+  res.json({ ok: true, entry, waitlist: db.listWaitlist() });
+});
+
+app.post('/api/clinic/waitlist/auto-match', (_req, res) => {
+  const outcome = db.runWaitlistAutoMatch();
+  res.json({
+    ok: true,
+    ...outcome,
+    waitlist: db.listWaitlist(),
+    messages: db.listMessages(),
+  });
+});
+
+app.post('/api/clinic/waitlist/:id/book', (req, res) => {
+  const slotId = typeof req.body?.slotId === 'string' ? req.body.slotId : undefined;
+  const result = db.bookWaitlistEntry(req.params.id, slotId);
+  if (!result.ok) {
+    res.status(400).json({ error: result.error });
+    return;
+  }
+  res.json({
+    ok: true,
+    entry: result.entry,
+    appointment: result.appointment,
+    waitlist: db.listWaitlist(),
+    slots: db.listSlots(),
+    appointments: db.listAppointments(),
+    messages: db.listMessages(),
+  });
+});
+
+app.post('/api/triage/assess', (req, res) => {
+  const symptoms = typeof req.body?.symptoms === 'string' ? req.body.symptoms.trim() : '';
+  if (!symptoms) {
+    res.status(400).json({ error: 'symptoms is required.' });
+    return;
+  }
+  const assessment = assessClinicalSymptoms(symptoms, db.listSlots({ onlyAvailable: true }));
+  res.json({ assessment });
 });
 
 // --- Handoffs & Security Audit Logs (FR-5) ---

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Check, History, Play, Plus, RotateCcw, Sparkles, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Check, History, Play, Plus, RotateCcw, Search, Sparkles, X } from 'lucide-react';
 import type {
   ImprovementProposal,
   KnowledgeDoc,
@@ -8,6 +8,19 @@ import type {
   ProviderConfig,
 } from '../types';
 import { api } from '../api';
+
+const MCP_ARG_TEMPLATES: Record<string, string> = {
+  search_knowledge: '{"query": "Sunday clinic hours"}',
+  list_slots: '{}',
+  verify_caller: '{"phone": "9820144102", "pin": "4821"}',
+  get_my_appointments: '{}',
+  book_appointment: '{"slot_id": "SLOT-02", "idempotency_key": "mcp-demo-1", "reason": "Routine checkup"}',
+  reschedule_appointment: '{"appointment_id": "APT-2001", "new_slot_id": "SLOT-03"}',
+  cancel_appointment: '{"appointment_id": "APT-2001"}',
+  handoff_to_human: '{"reason": "Caller requested specialist callback", "summary": "Needs human reception follow-up"}',
+  triage_symptoms: '{"symptoms": "Skin rash and itching for 3 days"}',
+  join_priority_waitlist: '{"patient_name": "Priya Sharma", "phone": "9820144102", "preferred_specialty": "Cardiology", "urgency": "priority", "reason": "Follow-up palpitations review"}',
+};
 
 interface SelfImproveMcpViewProps {
   documents: KnowledgeDoc[];
@@ -30,8 +43,11 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
 }) => {
   const [analyzing, setAnalyzing] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [savingDoc, setSavingDoc] = useState(false);
+  const [runningRpc, setRunningRpc] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [kbSearch, setKbSearch] = useState('');
 
   // Add KB Article form
   const [showAddDoc, setShowAddDoc] = useState(false);
@@ -42,7 +58,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
 
   // MCP JSON-RPC live tester
   const [selectedTool, setSelectedTool] = useState('search_knowledge');
-  const [mcpArgsText, setMcpArgsText] = useState('{"query": "Sunday clinic hours"}');
+  const [mcpArgsText, setMcpArgsText] = useState(MCP_ARG_TEMPLATES.search_knowledge);
   const [mcpResponseText, setMcpResponseText] = useState<string | null>(null);
 
   const handleAnalyze = async () => {
@@ -102,8 +118,12 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
 
   const handleSaveDoc = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!docTitle.trim() || !docContent.trim()) return;
+    if (!docTitle.trim() || !docContent.trim()) {
+      setErrorMsg('Article title and approved content are both required.');
+      return;
+    }
     setErrorMsg(null);
+    setSavingDoc(true);
     try {
       await api.saveKnowledgeDoc({
         title: docTitle.trim(),
@@ -122,11 +142,14 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
       onRefresh();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to save KB document.');
+    } finally {
+      setSavingDoc(false);
     }
   };
 
   const handleRunMcpRpc = async () => {
     setErrorMsg(null);
+    setRunningRpc(true);
     try {
       const parsedArgs = JSON.parse(mcpArgsText || '{}');
       const result = await api.invokeMcpRpc({
@@ -140,6 +163,8 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
       setMcpResponseText(
         JSON.stringify({ error: err instanceof Error ? err.message : 'Invalid JSON or RPC error' }, null, 2)
       );
+    } finally {
+      setRunningRpc(false);
     }
   };
 
@@ -154,18 +179,36 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
     }
   };
 
+  const filteredDocs = useMemo(() => {
+    const q = kbSearch.trim().toLowerCase();
+    if (!q) return documents;
+    return documents.filter(
+      (d) =>
+        d.title.toLowerCase().includes(q) ||
+        d.category.toLowerCase().includes(q) ||
+        d.content.toLowerCase().includes(q) ||
+        d.keywords.some((k) => k.toLowerCase().includes(q))
+    );
+  }, [documents, kbSearch]);
+
   const currentVersion = versions[versions.length - 1]?.version ?? 1;
 
   return (
     <div className="space-y-6">
       {errorMsg && (
-        <div role="alert" className="px-5 py-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800">
-          {errorMsg}
+        <div role="alert" className="px-5 py-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 flex items-center justify-between gap-3">
+          <span>{errorMsg}</span>
+          <button type="button" onClick={() => setErrorMsg(null)} className="font-medium underline shrink-0">
+            Dismiss
+          </button>
         </div>
       )}
       {statusMsg && !errorMsg && (
-        <div className="px-5 py-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900">
-          {statusMsg}
+        <div role="status" className="px-5 py-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 flex items-center justify-between gap-3">
+          <span>{statusMsg}</span>
+          <button type="button" onClick={() => setStatusMsg(null)} className="font-medium underline shrink-0">
+            Dismiss
+          </button>
         </div>
       )}
 
@@ -297,14 +340,30 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                 Only facts in this store are permitted in agent answers via <span className="font-mono">search_knowledge</span>.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setShowAddDoc((prev) => !prev)}
-              className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5 whitespace-nowrap"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>{showAddDoc ? 'Cancel' : 'Add Article'}</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <label htmlFor="kb-search" className="sr-only">
+                  Search knowledge base
+                </label>
+                <input
+                  id="kb-search"
+                  type="text"
+                  value={kbSearch}
+                  onChange={(e) => setKbSearch(e.target.value)}
+                  placeholder="Search KB articles..."
+                  className="pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 w-44"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAddDoc((prev) => !prev)}
+                className="px-3.5 py-2 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5 whitespace-nowrap"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>{showAddDoc ? 'Cancel' : 'Add Article'}</span>
+              </button>
+            </div>
           </div>
 
           {showAddDoc && (
@@ -372,30 +431,44 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="px-4 py-2 font-semibold bg-teal-700 text-white rounded-lg hover:bg-teal-800 whitespace-nowrap"
+                  disabled={savingDoc}
+                  className="px-4 py-2 font-semibold bg-teal-700 text-white rounded-lg hover:bg-teal-800 disabled:opacity-60 whitespace-nowrap"
                 >
-                  Save to KB
+                  {savingDoc ? 'Saving...' : 'Save to KB'}
                 </button>
               </div>
             </form>
           )}
 
           <div className="divide-y divide-slate-100">
-            {documents.map((doc) => (
-              <div key={doc.id} className="px-6 py-4">
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="font-mono font-semibold text-teal-800">{doc.id}</span>
-                  <span className="text-slate-400" aria-hidden="true">·</span>
-                  <span className="font-semibold text-slate-900 text-sm">{doc.title}</span>
-                  <span className="text-slate-400" aria-hidden="true">·</span>
-                  <span className="text-slate-500">{doc.category}</span>
-                </div>
-                <p className="text-xs text-slate-700 mt-1.5 leading-relaxed">{doc.content}</p>
-                <p className="text-[11px] font-mono text-slate-400 mt-1.5">
-                  Keywords: {doc.keywords.join(', ')}
-                </p>
+            {filteredDocs.length === 0 ? (
+              <div className="px-6 py-8 text-center text-xs text-slate-500">
+                <p>No Knowledge Base articles match &ldquo;{kbSearch}&rdquo;.</p>
+                <button
+                  type="button"
+                  onClick={() => setKbSearch('')}
+                  className="mt-2 px-3 py-1.5 font-medium text-teal-800 border border-slate-200 rounded-lg hover:bg-slate-50"
+                >
+                  Clear search
+                </button>
               </div>
-            ))}
+            ) : (
+              filteredDocs.map((doc) => (
+                <div key={doc.id} className="px-6 py-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-mono font-semibold text-teal-800">{doc.id}</span>
+                    <span className="text-slate-400" aria-hidden="true">·</span>
+                    <span className="font-semibold text-slate-900 text-sm">{doc.title}</span>
+                    <span className="text-slate-400" aria-hidden="true">·</span>
+                    <span className="text-slate-500">{doc.category}</span>
+                  </div>
+                  <p className="text-xs text-slate-700 mt-1.5 leading-relaxed">{doc.content}</p>
+                  <p className="text-[11px] font-mono text-slate-400 mt-1.5">
+                    Keywords: {doc.keywords.join(', ')}
+                  </p>
+                </div>
+              ))
+            )}
           </div>
         </section>
 
@@ -411,6 +484,9 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                 <div>
                   <div className="font-semibold text-slate-900 tabular-nums">
                     v{v.version} · {v.documents.length} articles
+                    {v.version === currentVersion && (
+                      <span className="ml-2 text-[11px] font-medium text-emerald-700">Current</span>
+                    )}
                   </div>
                   <p className="text-slate-600 mt-0.5">{v.note}</p>
                   <p className="text-[11px] text-slate-400 mt-0.5">
@@ -422,7 +498,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                     type="button"
                     disabled={busyId === `rb-${v.version}`}
                     onClick={() => handleRollback(v.version)}
-                    className="px-2.5 py-1 text-xs font-medium border border-slate-200 rounded-md text-slate-700 hover:border-amber-600 hover:text-amber-800 inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+                    className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-md text-slate-700 hover:border-amber-600 hover:text-amber-800 inline-flex items-center gap-1 whitespace-nowrap shrink-0"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Rollback</span>
@@ -572,12 +648,9 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                 onChange={(e) => {
                   const name = e.target.value;
                   setSelectedTool(name);
-                  if (name === 'search_knowledge') setMcpArgsText('{"query": "Sunday clinic hours"}');
-                  else if (name === 'list_slots') setMcpArgsText('{}');
-                  else if (name === 'verify_caller') setMcpArgsText('{"phone": "9820144102", "pin": "4821"}');
-                  else setMcpArgsText('{}');
+                  setMcpArgsText(MCP_ARG_TEMPLATES[name] ?? '{}');
                 }}
-                className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-slate-900"
+                className="flex-1 min-w-0 px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-slate-900"
               >
                 {mcpTools.map((t) => (
                   <option key={t.name} value={t.name}>
@@ -587,11 +660,12 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
               </select>
               <button
                 type="button"
+                disabled={runningRpc}
                 onClick={handleRunMcpRpc}
-                className="px-3.5 py-2 font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-3.5 py-2 font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               >
                 <Play className="w-3.5 h-3.5" />
-                <span>Send JSON-RPC</span>
+                <span>{runningRpc ? 'Sending...' : 'Send JSON-RPC'}</span>
               </button>
             </div>
 

@@ -15,7 +15,9 @@ import type {
   SlotRecord,
   TestScenarioResult,
   TranscriptTurn,
+  TriageAssessment,
   VoiceSessionState,
+  WaitlistEntry,
 } from './types';
 
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
@@ -103,6 +105,7 @@ export const api = {
       slots: SlotRecord[];
       appointments: AppointmentRecord[];
       messages: MessageReceiptRecord[];
+      waitlist: WaitlistEntry[];
     }>('/api/clinic/state'),
 
   resetClinicSandbox: () =>
@@ -112,7 +115,50 @@ export const api = {
       slots: SlotRecord[];
       appointments: AppointmentRecord[];
       messages: MessageReceiptRecord[];
+      waitlist: WaitlistEntry[];
     }>('/api/clinic/reset', { method: 'POST' }),
+
+  holdSlot: (slotId: string, callId?: string, ttlSeconds = 120) =>
+    requestJson<{ ok: boolean; slot: SlotRecord; slots: SlotRecord[] }>(
+      `/api/clinic/slots/${encodeURIComponent(slotId)}/hold`,
+      { method: 'POST', body: JSON.stringify({ callId, ttlSeconds }) }
+    ),
+
+  releaseSlotHold: (slotId: string) =>
+    requestJson<{ ok: boolean; slot: SlotRecord; slots: SlotRecord[] }>(
+      `/api/clinic/slots/${encodeURIComponent(slotId)}/release`,
+      { method: 'POST' }
+    ),
+
+  joinWaitlist: (payload: {
+    patientName: string;
+    phone: string;
+    preferredSpecialty: string;
+    urgency: 'priority' | 'routine';
+    reason: string;
+  }) =>
+    requestJson<{ ok: boolean; entry: WaitlistEntry; waitlist: WaitlistEntry[] }>('/api/clinic/waitlist', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  autoMatchWaitlist: () =>
+    requestJson<{ ok: boolean; matchedCount: number; matchedIds: string[]; waitlist: WaitlistEntry[] }>(
+      '/api/clinic/waitlist/auto-match',
+      { method: 'POST' }
+    ),
+
+  bookWaitlistEntry: (id: string, slotId?: string) =>
+    requestJson<{ ok: boolean; entry: WaitlistEntry; appointment?: AppointmentRecord }>(
+      `/api/clinic/waitlist/${encodeURIComponent(id)}/book`,
+      { method: 'POST', body: JSON.stringify({ slotId }) }
+    ),
+
+  assessTriage: (symptoms: string) =>
+    requestJson<{ assessment: TriageAssessment }>('/api/triage/assess', {
+      method: 'POST',
+      body: JSON.stringify({ symptoms }),
+    }),
 
   // Pluggable Provider Swapping
   getProviders: () =>

@@ -2,6 +2,48 @@ export type SlotStatus = 'available' | 'booked' | 'held';
 export type AppointmentStatus = 'confirmed' | 'rescheduled' | 'cancelled';
 export type CallOutcome = 'resolved' | 'escalated' | 'callback_scheduled' | 'abandoned' | 'failed';
 export type HandoffStatus = 'pending' | 'callback_queued' | 'connected' | 'resolved';
+export type TriageAcuity = 'routine' | 'priority' | 'emergency';
+export type WaitlistStatus = 'waiting' | 'notified' | 'booked';
+
+export interface TriageAssessment {
+  acuity: TriageAcuity;
+  specialty: string;
+  recommendedDoctor: string;
+  redFlagsDetected: string[];
+  rationale: string;
+  prepChecklist: string[];
+  matchingSlotId?: string;
+  matchingSlotLabel?: string;
+  suggestedAction: string;
+  assessedAt: string;
+}
+
+export interface WaitlistEntry {
+  id: string;
+  customerId?: string;
+  patientName: string;
+  phoneMasked: string;
+  preferredSpecialty: string;
+  preferredDoctor?: string;
+  urgency: 'priority' | 'routine';
+  reason: string;
+  status: WaitlistStatus;
+  matchedSlotId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CallScribeSummary {
+  callId: string;
+  primaryIntent: string;
+  verificationLabel: string;
+  triageAcuity?: TriageAcuity;
+  recommendedSpecialty?: string;
+  committedRecordIds: string[];
+  actionsTaken: string[];
+  nextStep: string;
+  generatedAt: string;
+}
 
 export interface CustomerRecord {
   id: string;
@@ -28,6 +70,8 @@ export interface SlotRecord {
   doctor: string;
   specialty: string;
   status: SlotStatus;
+  heldUntil?: string;
+  heldByCallId?: string;
 }
 
 export interface AppointmentRecord {
@@ -89,7 +133,7 @@ export interface MessageReceiptRecord {
   customerId: string;
   phoneMasked: string;
   channel: 'sms' | 'whatsapp';
-  event: 'booking_confirmed' | 'reschedule_confirmed' | 'cancellation_confirmed';
+  event: 'booking_confirmed' | 'reschedule_confirmed' | 'cancellation_confirmed' | 'waitlist_slot_opened';
   body: string;
   sentAt: string;
 }
@@ -137,6 +181,8 @@ export interface CallLogRecord {
   p95TurnLatencyMs: number;
   summary?: string;
   scenarioId?: string;
+  triageBrief?: TriageAssessment;
+  scribeSummary?: CallScribeSummary;
 }
 
 export interface HandoffRecord {
@@ -170,7 +216,10 @@ export interface AuditLogRecord {
     | 'TOOL_TIMEOUT_RECOVERY'
     | 'HANDOFF_CREATED'
     | 'KB_DEPLOYED'
-    | 'KB_ROLLBACK';
+    | 'KB_ROLLBACK'
+    | 'SLOT_HELD'
+    | 'WAITLIST_MATCHED'
+    | 'TRIAGE_EMERGENCY_ALERT';
   actor: string;
   severity: 'info' | 'warning' | 'critical';
   details: string;
@@ -302,4 +351,6 @@ export interface VoiceSessionState {
   bargeInCount: number;
   outcome: CallOutcome;
   totalCostUsd: number;
+  triageBrief?: TriageAssessment;
+  scribeSummary?: CallScribeSummary;
 }
