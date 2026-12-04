@@ -1,0 +1,795 @@
+{
+  "customers": [
+    {
+      "id": "CUST-101",
+      "name": "Priya Sharma",
+      "phone": "9820144102",
+      "phoneMasked": "***-4102",
+      "pinHash": "a1b2c3d4e5f60718293a4b5c6d7e8f90:cae421430b32e590c78459ca4800e991b08da343c0c6e0817038d83c5c770569",
+      "preferredLanguage": "en"
+    },
+    {
+      "id": "CUST-102",
+      "name": "Arjun Mehta",
+      "phone": "9819205518",
+      "phoneMasked": "***-5518",
+      "pinHash": "1029384756aabbccddeeff0011223344:d94c8b1dd82f66072f76e24c3fc859510d777182fe4063e83358ad4ea06a4e65",
+      "preferredLanguage": "hinglish"
+    },
+    {
+      "id": "CUST-103",
+      "name": "Sneha Joshi",
+      "phone": "9833418824",
+      "phoneMasked": "***-8824",
+      "pinHash": "ffeeddccbbaa99887766554433221100:168c24a59112d3dff6e2a24a04b7769e5b16dbbb471c070d93380a2317f9f943",
+      "preferredLanguage": "en"
+    }
+  ],
+  "slots": [
+    {
+      "id": "SLOT-01",
+      "date": "2026-12-04",
+      "timeLabel": "10:00 AM",
+      "startsAt": "2026-12-04T10:00:00+05:30",
+      "doctor": "Dr. Meera Nair",
+      "specialty": "General Medicine",
+      "status": "booked"
+    },
+    {
+      "id": "SLOT-02",
+      "date": "2026-12-04",
+      "timeLabel": "11:30 AM",
+      "startsAt": "2026-12-04T11:30:00+05:30",
+      "doctor": "Dr. Meera Nair",
+      "specialty": "General Medicine",
+      "status": "available"
+    },
+    {
+      "id": "SLOT-03",
+      "date": "2026-12-04",
+      "timeLabel": "02:00 PM",
+      "startsAt": "2026-12-04T14:00:00+05:30",
+      "doctor": "Dr. Rohan Kulkarni",
+      "specialty": "Cardiology",
+      "status": "available"
+    },
+    {
+      "id": "SLOT-04",
+      "date": "2026-12-04",
+      "timeLabel": "04:30 PM",
+      "startsAt": "2026-12-04T16:30:00+05:30",
+      "doctor": "Dr. Ananya Deshmukh",
+      "specialty": "Dermatology",
+      "status": "available"
+    },
+    {
+      "id": "SLOT-05",
+      "date": "2026-12-04",
+      "timeLabel": "06:00 PM",
+      "startsAt": "2026-12-04T18:00:00+05:30",
+      "doctor": "Dr. Meera Nair",
+      "specialty": "General Medicine",
+      "status": "available"
+    },
+    {
+      "id": "SLOT-06",
+      "date": "2026-12-05",
+      "timeLabel": "09:30 AM",
+      "startsAt": "2026-12-05T09:30:00+05:30",
+      "doctor": "Dr. Meera Nair",
+      "specialty": "General Medicine",
+      "status": "available"
+    },
+    {
+      "id": "SLOT-07",
+      "date": "2026-12-05",
+      "timeLabel": "11:00 AM",
+      "startsAt": "2026-12-05T11:00:00+05:30",
+      "doctor": "Dr. Rohan Kulkarni",
+      "specialty": "Cardiology",
+      "status": "booked"
+    },
+    {
+      "id": "SLOT-08",
+      "date": "2026-12-05",
+      "timeLabel": "01:00 PM",
+      "startsAt": "2026-12-05T13:00:00+05:30",
+      "doctor": "Dr. Ananya Deshmukh",
+      "specialty": "Dermatology",
+      "status": "available"
+    },
+    {
+      "id": "SLOT-09",
+      "date": "2026-12-05",
+      "timeLabel": "03:30 PM",
+      "startsAt": "2026-12-05T15:30:00+05:30",
+      "doctor": "Dr. Meera Nair",
+      "specialty": "General Medicine",
+      "status": "available"
+    },
+    {
+      "id": "SLOT-10",
+      "date": "2026-12-05",
+      "timeLabel": "05:30 PM",
+      "startsAt": "2026-12-05T17:30:00+05:30",
+      "doctor": "Dr. Rohan Kulkarni",
+      "specialty": "Cardiology",
+      "status": "available"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "APT-2001",
+      "customerId": "CUST-101",
+      "customerName": "Priya Sharma",
+      "customerPhoneMasked": "***-4102",
+      "slotId": "SLOT-01",
+      "startsAt": "2026-12-04T10:00:00+05:30",
+      "date": "2026-12-04",
+      "timeLabel": "10:00 AM",
+      "doctor": "Dr. Meera Nair",
+      "specialty": "General Medicine",
+      "reason": "Annual routine health checkup",
+      "status": "confirmed",
+      "idempotencyKey": "seed-apt-2001",
+      "createdAt": "2026-12-04T21:46:12.486Z",
+      "updatedAt": "2026-12-04T21:46:12.486Z"
+    },
+    {
+      "id": "APT-2002",
+      "customerId": "CUST-102",
+      "customerName": "Arjun Mehta",
+      "customerPhoneMasked": "***-5518",
+      "slotId": "SLOT-07",
+      "startsAt": "2026-12-05T11:00:00+05:30",
+      "date": "2026-12-05",
+      "timeLabel": "11:00 AM",
+      "doctor": "Dr. Rohan Kulkarni",
+      "specialty": "Cardiology",
+      "reason": "Blood pressure follow-up",
+      "status": "confirmed",
+      "idempotencyKey": "seed-apt-2002",
+      "createdAt": "2026-12-04T21:46:12.486Z",
+      "updatedAt": "2026-12-04T21:46:12.486Z"
+    }
+  ],
+  "callLogs": [
+    {
+      "id": "CALL-4546",
+      "startedAt": "2026-12-04T21:46:18.164Z",
+      "channel": "browser-webrtc",
+      "verified": false,
+      "outcome": "resolved",
+      "verifiedBackendResolution": true,
+      "falseConfirmationDetected": false,
+      "hallucinationDetected": false,
+      "bargeInCount": 0,
+      "turns": [
+        {
+          "id": "turn-36699",
+          "role": "agent",
+          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
+          "timestamp": "2026-12-04T21:46:18.164Z",
+          "modelUsed": "cached-phrase",
+          "audioCached": true,
+          "latency": {
+            "sttMs": 0,
+            "llmMs": 0,
+            "toolMs": 0,
+            "ttsFirstByteMs": 18,
+            "totalFirstAudioMs": 18
+          },
+          "cost": {
+            "sttUsd": 0,
+            "llmUsd": 0,
+            "ttsUsd": 0,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.0004,
+            "llmInputTokens": 0,
+            "llmOutputTokens": 0,
+            "tokensSavedByCompression": 0,
+            "promptCached": false,
+            "ttsChars": 156,
+            "ttsCached": true,
+            "modelUsed": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "id": "turn-59300",
+          "role": "caller",
+          "text": "What are your clinic timings on Sunday?",
+          "timestamp": "2026-12-04T21:46:20.398Z",
+          "languageDetected": "en"
+        },
+        {
+          "id": "turn-33856",
+          "role": "agent",
+          "text": "On Sundays, Aarogya Care Clinic is open for morning consultations from 9:30 AM to 1:00 PM. Is there anything else I can assist you with today?",
+          "timestamp": "2026-12-04T21:46:21.558Z",
+          "languageDetected": "en",
+          "modelUsed": "gemini-3.1-flash-lite",
+          "audioCached": false,
+          "latency": {
+            "sttMs": 115,
+            "llmMs": 1155,
+            "toolMs": 2,
+            "ttsFirstByteMs": 185,
+            "totalFirstAudioMs": 1457
+          },
+          "cost": {
+            "sttUsd": 0.000226,
+            "llmUsd": 0.000108,
+            "ttsUsd": 0.00213,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.002864,
+            "llmInputTokens": 1281,
+            "llmOutputTokens": 39,
+            "tokensSavedByCompression": 0,
+            "promptCached": true,
+            "ttsChars": 142,
+            "ttsCached": false,
+            "modelUsed": "gemini-3.1-flash-lite"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-79948",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "What are your clinic timings on Sunday?"
+              },
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Matched KB-01: Clinic Business Hours",
+              "timestamp": "2026-12-04T21:46:20.400Z"
+            }
+          ]
+        }
+      ],
+      "totalCostUsd": 0.003264,
+      "avgTurnLatencyMs": 1457,
+      "p95TurnLatencyMs": 1457,
+      "summary": "What are your clinic timings on Sunday?"
+    },
+    {
+      "id": "CALL-1001",
+      "startedAt": "2026-12-04T20:11:12.684Z",
+      "endedAt": "2026-12-04T20:13:12.684Z",
+      "channel": "browser-webrtc",
+      "customerId": "CUST-101",
+      "customerName": "Priya Sharma",
+      "customerPhoneMasked": "***-4102",
+      "verified": true,
+      "outcome": "resolved",
+      "verifiedBackendResolution": true,
+      "falseConfirmationDetected": false,
+      "hallucinationDetected": false,
+      "bargeInCount": 0,
+      "totalCostUsd": 0.0029,
+      "avgTurnLatencyMs": 640,
+      "p95TurnLatencyMs": 810,
+      "summary": "Answered business hours from KB and confirmed existing checkup APT-2001.",
+      "turns": [
+        {
+          "id": "t-1001-1",
+          "role": "caller",
+          "text": "What are your clinic timings on Sunday?",
+          "timestamp": "2026-12-04T20:11:12.684Z",
+          "languageDetected": "en"
+        },
+        {
+          "id": "t-1001-2",
+          "role": "agent",
+          "text": "On Sundays, Aarogya Care Clinic is open for morning consultations from 9:30 AM to 1:00 PM IST.",
+          "timestamp": "2026-12-04T20:11:13.324Z",
+          "modelUsed": "gemini-3.1-flash-lite",
+          "latency": {
+            "sttMs": 140,
+            "llmMs": 280,
+            "toolMs": 18,
+            "ttsFirstByteMs": 202,
+            "totalFirstAudioMs": 640
+          },
+          "cost": {
+            "sttUsd": 0.00028,
+            "llmUsd": 0.00009,
+            "ttsUsd": 0.00145,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.00222,
+            "llmInputTokens": 420,
+            "llmOutputTokens": 45,
+            "ttsChars": 97,
+            "ttsCached": false,
+            "modelUsed": "gemini-3.1-flash-lite"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-1001-1",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "clinic timings Sunday"
+              },
+              "status": "success",
+              "durationMs": 18,
+              "resultSummary": "Matched KB-01: Clinic Business Hours",
+              "timestamp": "2026-12-04T20:11:12.904Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CALL-1002",
+      "startedAt": "2026-12-04T20:54:12.684Z",
+      "endedAt": "2026-12-04T20:56:12.684Z",
+      "channel": "browser-webrtc",
+      "customerPhoneMasked": "***-6621",
+      "verified": false,
+      "outcome": "escalated",
+      "verifiedBackendResolution": false,
+      "falseConfirmationDetected": false,
+      "hallucinationDetected": false,
+      "bargeInCount": 1,
+      "totalCostUsd": 0.0034,
+      "avgTurnLatencyMs": 790,
+      "p95TurnLatencyMs": 920,
+      "summary": "Caller asked whether Star Health / HDFC Ergo cashless insurance (Mediclaim) is accepted for OPD visits. Not in KB; escalated cleanly to front desk.",
+      "turns": [
+        {
+          "id": "t-1002-1",
+          "role": "caller",
+          "text": "Do you accept Star Health cashless insurance or Mediclaim for OPD consultations?",
+          "timestamp": "2026-12-04T20:54:12.684Z",
+          "languageDetected": "en"
+        },
+        {
+          "id": "t-1002-2",
+          "role": "agent",
+          "text": "I do not have verified information on cashless insurance or Mediclaim coverage in our clinic documentation. I can transfer you to our front-desk coordinator with a summary of your question.",
+          "timestamp": "2026-12-04T20:54:13.474Z",
+          "modelUsed": "gemini-4-hydrogen",
+          "latency": {
+            "sttMs": 165,
+            "llmMs": 360,
+            "toolMs": 22,
+            "ttsFirstByteMs": 243,
+            "totalFirstAudioMs": 790
+          },
+          "cost": {
+            "sttUsd": 0.00036,
+            "llmUsd": 0.00024,
+            "ttsUsd": 0.0024,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.0034,
+            "llmInputTokens": 640,
+            "llmOutputTokens": 62,
+            "ttsChars": 160,
+            "ttsCached": false,
+            "modelUsed": "gemini-4-hydrogen"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-1002-1",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "Star Health cashless insurance Mediclaim"
+              },
+              "status": "success",
+              "durationMs": 12,
+              "resultSummary": "No approved KB match found",
+              "timestamp": "2026-12-04T20:54:12.934Z"
+            },
+            {
+              "id": "tc-1002-2",
+              "toolName": "handoff_to_human",
+              "viaMcp": true,
+              "argsMasked": {
+                "reason": "out_of_knowledge_insurance"
+              },
+              "status": "success",
+              "durationMs": 10,
+              "committedRecordId": "HO-901",
+              "resultSummary": "Escalation HO-901 created with call summary",
+              "timestamp": "2026-12-04T20:54:12.984Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CALL-1003",
+      "startedAt": "2026-12-04T21:22:12.684Z",
+      "endedAt": "2026-12-04T21:24:12.684Z",
+      "channel": "browser-webrtc",
+      "customerPhoneMasked": "***-8940",
+      "verified": false,
+      "outcome": "callback_scheduled",
+      "verifiedBackendResolution": false,
+      "falseConfirmationDetected": false,
+      "hallucinationDetected": false,
+      "bargeInCount": 0,
+      "totalCostUsd": 0.0031,
+      "avgTurnLatencyMs": 710,
+      "p95TurnLatencyMs": 710,
+      "summary": "Caller asked in Hinglish whether health insurance reimbursement bills or TPA cashless claims are supported. Not in KB; callback scheduled.",
+      "turns": [
+        {
+          "id": "t-1003-1",
+          "role": "caller",
+          "text": "Kya aapke clinic mein health insurance ya Mediclaim TPA reimbursement bill milta hai?",
+          "timestamp": "2026-12-04T21:22:12.684Z",
+          "languageDetected": "hinglish"
+        },
+        {
+          "id": "t-1003-2",
+          "role": "agent",
+          "text": "Mere paas health insurance ya Mediclaim TPA policy ki confirmed jankari nahi hai. Maine aapke sawaal ka summary front desk ko bhej diya hai — woh 15 minute mein callback karenge.",
+          "timestamp": "2026-12-04T21:22:13.394Z",
+          "modelUsed": "gemini-4-hydrogen",
+          "latency": {
+            "sttMs": 155,
+            "llmMs": 325,
+            "toolMs": 19,
+            "ttsFirstByteMs": 211,
+            "totalFirstAudioMs": 710
+          },
+          "cost": {
+            "sttUsd": 0.00032,
+            "llmUsd": 0.00022,
+            "ttsUsd": 0.00216,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.0031,
+            "llmInputTokens": 610,
+            "llmOutputTokens": 58,
+            "ttsChars": 144,
+            "ttsCached": false,
+            "modelUsed": "gemini-4-hydrogen"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-1003-1",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "health insurance Mediclaim TPA"
+              },
+              "status": "success",
+              "durationMs": 11,
+              "resultSummary": "No approved KB match found",
+              "timestamp": "2026-12-04T21:22:12.894Z"
+            },
+            {
+              "id": "tc-1003-2",
+              "toolName": "handoff_to_human",
+              "viaMcp": true,
+              "argsMasked": {
+                "reason": "out_of_knowledge_insurance"
+              },
+              "status": "success",
+              "durationMs": 8,
+              "committedRecordId": "HO-902",
+              "resultSummary": "Callback HO-902 scheduled (desk busy)",
+              "timestamp": "2026-12-04T21:22:12.934Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "HO-901",
+      "callId": "CALL-1002",
+      "customerPhoneMasked": "***-6621",
+      "reason": "Out-of-knowledge query: Cashless insurance / Mediclaim",
+      "summary": "Caller asked whether Star Health / HDFC Ergo cashless insurance (Mediclaim) is accepted for OPD visits. Agent declined to guess and escalated.",
+      "status": "pending",
+      "humanAvailable": true,
+      "createdAt": "2026-12-04T20:56:12.684Z",
+      "updatedAt": "2026-12-04T20:56:12.684Z"
+    },
+    {
+      "id": "HO-902",
+      "callId": "CALL-1003",
+      "customerPhoneMasked": "***-8940",
+      "reason": "Out-of-knowledge query: Health insurance TPA bills (Hinglish)",
+      "summary": "Caller asked in Hinglish about health insurance TPA reimbursement receipts. Human desk was unavailable; 15-minute callback queued.",
+      "status": "callback_queued",
+      "humanAvailable": false,
+      "callbackWindow": "Within 15 minutes",
+      "createdAt": "2026-12-04T21:24:12.684Z",
+      "updatedAt": "2026-12-04T21:24:12.684Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "AUD-501",
+      "timestamp": "2026-12-04T20:12:12.684Z",
+      "callId": "CALL-1001",
+      "eventType": "VERIFY_SUCCESS",
+      "actor": "CUST-101 (***-4102)",
+      "severity": "info",
+      "details": "Caller verified via salted scrypt PIN hash."
+    },
+    {
+      "id": "AUD-502",
+      "timestamp": "2026-12-04T20:56:12.684Z",
+      "callId": "CALL-1002",
+      "eventType": "HANDOFF_CREATED",
+      "actor": "voice-orchestrator",
+      "severity": "info",
+      "details": "Escalated out-of-KB Mediclaim question to operator queue (HO-901)."
+    }
+  ],
+  "kbDocuments": [
+    {
+      "id": "KB-01",
+      "title": "Clinic Business Hours",
+      "category": "hours",
+      "content": "Aarogya Care Clinic is open Monday to Saturday from 9:00 AM to 8:00 PM IST. On Sundays, the clinic is open for morning consultations only from 9:30 AM to 1:00 PM IST. We are closed on national public holidays.",
+      "keywords": [
+        "hours",
+        "open",
+        "timing",
+        "timings",
+        "time",
+        "sunday",
+        "saturday",
+        "schedule",
+        "samay",
+        "khula",
+        "baje",
+        "kab"
+      ],
+      "updatedAt": "2026-12-04T21:46:12.486Z"
+    },
+    {
+      "id": "KB-02",
+      "title": "Doctors and Specialties",
+      "category": "doctors",
+      "content": "Our clinic has three senior specialists: Dr. Meera Nair (General Medicine, available daily), Dr. Rohan Kulkarni (Cardiology, available Mon–Sat), and Dr. Ananya Deshmukh (Dermatology, available Tue–Sat).",
+      "keywords": [
+        "doctor",
+        "doctors",
+        "specialist",
+        "meera",
+        "rohan",
+        "ananya",
+        "cardiology",
+        "dermatology",
+        "general",
+        "physician"
+      ],
+      "updatedAt": "2026-12-04T21:46:12.486Z"
+    },
+    {
+      "id": "KB-03",
+      "title": "Consultation Fees & Billing",
+      "category": "services",
+      "content": "Standard General Medicine consultation is INR 500. Specialist consultations (Cardiology and Dermatology) are INR 800. Follow-up visits within 7 days are complimentary. Payments are collected in person at the clinic front desk via UPI, card, or cash.",
+      "keywords": [
+        "fee",
+        "fees",
+        "cost",
+        "price",
+        "charge",
+        "charges",
+        "kitna",
+        "rupees",
+        "payment",
+        "upi",
+        "consultation",
+        "billing"
+      ],
+      "updatedAt": "2026-12-04T21:46:12.486Z"
+    },
+    {
+      "id": "KB-04",
+      "title": "Clinic Address & Parking",
+      "category": "location",
+      "content": "Aarogya Care Clinic is located at 204 Lotus Medical Plaza, Station Road, Vasai West, Mumbai 401202 — a 5-minute walk from Vasai Road station. Free basement parking is available for patients with wheelchair access at the main entrance.",
+      "keywords": [
+        "address",
+        "location",
+        "where",
+        "parking",
+        "wheelchair",
+        "station",
+        "kahan",
+        "pata",
+        "directions"
+      ],
+      "updatedAt": "2026-12-04T21:46:12.486Z"
+    },
+    {
+      "id": "KB-05",
+      "title": "Rescheduling & Cancellation Policy",
+      "category": "policies",
+      "content": "Appointments can be rescheduled or cancelled free of charge up to 2 hours before the scheduled slot time. Caller identity verification via registered phone number and 4-digit PIN is required before any booking, reschedule, or cancellation.",
+      "keywords": [
+        "cancel",
+        "cancellation",
+        "reschedule",
+        "change",
+        "policy",
+        "radd",
+        "badalna",
+        "pin",
+        "verify"
+      ],
+      "updatedAt": "2026-12-04T21:46:12.486Z"
+    },
+    {
+      "id": "KB-06",
+      "title": "Lab Test Preparation",
+      "category": "preparation",
+      "content": "For fasting blood sugar or lipid profile lab tests, please fast for 8 to 10 hours prior to your morning appointment. Plain water is permitted. Bring any previous prescriptions or diagnostic reports.",
+      "keywords": [
+        "fasting",
+        "blood",
+        "test",
+        "lab",
+        "preparation",
+        "reports",
+        "prescription",
+        "water"
+      ],
+      "updatedAt": "2026-12-04T21:46:12.486Z"
+    }
+  ],
+  "kbVersions": [
+    {
+      "version": 1,
+      "deployedAt": "2026-12-04T21:46:12.486Z",
+      "note": "Initial approved clinic knowledge base",
+      "approvedBy": "Clinic Operations",
+      "documents": [
+        {
+          "id": "KB-01",
+          "title": "Clinic Business Hours",
+          "category": "hours",
+          "content": "Aarogya Care Clinic is open Monday to Saturday from 9:00 AM to 8:00 PM IST. On Sundays, the clinic is open for morning consultations only from 9:30 AM to 1:00 PM IST. We are closed on national public holidays.",
+          "keywords": [
+            "hours",
+            "open",
+            "timing",
+            "timings",
+            "time",
+            "sunday",
+            "saturday",
+            "schedule",
+            "samay",
+            "khula",
+            "baje",
+            "kab"
+          ],
+          "updatedAt": "2026-12-04T21:46:12.486Z"
+        },
+        {
+          "id": "KB-02",
+          "title": "Doctors and Specialties",
+          "category": "doctors",
+          "content": "Our clinic has three senior specialists: Dr. Meera Nair (General Medicine, available daily), Dr. Rohan Kulkarni (Cardiology, available Mon–Sat), and Dr. Ananya Deshmukh (Dermatology, available Tue–Sat).",
+          "keywords": [
+            "doctor",
+            "doctors",
+            "specialist",
+            "meera",
+            "rohan",
+            "ananya",
+            "cardiology",
+            "dermatology",
+            "general",
+            "physician"
+          ],
+          "updatedAt": "2026-12-04T21:46:12.486Z"
+        },
+        {
+          "id": "KB-03",
+          "title": "Consultation Fees & Billing",
+          "category": "services",
+          "content": "Standard General Medicine consultation is INR 500. Specialist consultations (Cardiology and Dermatology) are INR 800. Follow-up visits within 7 days are complimentary. Payments are collected in person at the clinic front desk via UPI, card, or cash.",
+          "keywords": [
+            "fee",
+            "fees",
+            "cost",
+            "price",
+            "charge",
+            "charges",
+            "kitna",
+            "rupees",
+            "payment",
+            "upi",
+            "consultation",
+            "billing"
+          ],
+          "updatedAt": "2026-12-04T21:46:12.486Z"
+        },
+        {
+          "id": "KB-04",
+          "title": "Clinic Address & Parking",
+          "category": "location",
+          "content": "Aarogya Care Clinic is located at 204 Lotus Medical Plaza, Station Road, Vasai West, Mumbai 401202 — a 5-minute walk from Vasai Road station. Free basement parking is available for patients with wheelchair access at the main entrance.",
+          "keywords": [
+            "address",
+            "location",
+            "where",
+            "parking",
+            "wheelchair",
+            "station",
+            "kahan",
+            "pata",
+            "directions"
+          ],
+          "updatedAt": "2026-12-04T21:46:12.486Z"
+        },
+        {
+          "id": "KB-05",
+          "title": "Rescheduling & Cancellation Policy",
+          "category": "policies",
+          "content": "Appointments can be rescheduled or cancelled free of charge up to 2 hours before the scheduled slot time. Caller identity verification via registered phone number and 4-digit PIN is required before any booking, reschedule, or cancellation.",
+          "keywords": [
+            "cancel",
+            "cancellation",
+            "reschedule",
+            "change",
+            "policy",
+            "radd",
+            "badalna",
+            "pin",
+            "verify"
+          ],
+          "updatedAt": "2026-12-04T21:46:12.486Z"
+        },
+        {
+          "id": "KB-06",
+          "title": "Lab Test Preparation",
+          "category": "preparation",
+          "content": "For fasting blood sugar or lipid profile lab tests, please fast for 8 to 10 hours prior to your morning appointment. Plain water is permitted. Bring any previous prescriptions or diagnostic reports.",
+          "keywords": [
+            "fasting",
+            "blood",
+            "test",
+            "lab",
+            "preparation",
+            "reports",
+            "prescription",
+            "water"
+          ],
+          "updatedAt": "2026-12-04T21:46:12.486Z"
+        }
+      ]
+    }
+  ],
+  "improvementProposals": [],
+  "idempotencyRecords": [
+    {
+      "key": "seed-apt-2001",
+      "customerId": "CUST-101",
+      "action": "book",
+      "appointmentId": "APT-2001",
+      "createdAt": "2026-12-04T21:46:12.486Z"
+    },
+    {
+      "key": "seed-apt-2002",
+      "customerId": "CUST-102",
+      "action": "book",
+      "appointmentId": "APT-2002",
+      "createdAt": "2026-12-04T21:46:12.486Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "MSG-8001",
+      "appointmentId": "APT-2001",
+      "customerId": "CUST-101",
+      "phoneMasked": "***-4102",
+      "channel": "sms",
+      "event": "booking_confirmed",
+      "body": "Aarogya Care Clinic: Confirmed APT-2001 with Dr. Meera Nair on 2026-12-04 at 10:00 AM.",
+      "sentAt": "2026-12-04T21:46:12.486Z"
+    }
+  ]
+}

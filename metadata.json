@@ -1,0 +1,6 @@
+{
+  "name": "VeriVoice Desk",
+  "description": "Reliable AI Voice Agent for clinic appointment scheduling with barge-in, verified backend workflows, MCP tool integration, T01-T10 regression suite, cost/latency observability, and human-approved self-improvement.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
