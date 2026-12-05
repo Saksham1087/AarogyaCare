@@ -56,7 +56,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
 
   if (!report) {
     return (
-      <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">
+      <div className="ios-card p-8 text-center text-sm text-[#6E6E73]">
         Loading cost and latency telemetry...
       </div>
     );
@@ -74,79 +74,79 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
     totalModelTurns > 0 ? Math.round((report.modelRouting.fastLiteTurns / totalModelTurns) * 100) : 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Headline Metrics Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs font-medium text-slate-500">Cost / Resolved Call</p>
-          <p className="text-2xl font-bold text-teal-800 mt-1 font-mono tabular-nums">
+        <div className="ios-card p-5">
+          <p className="text-xs font-medium text-[#6E6E73]">Cost / Resolved Call</p>
+          <p className="text-2xl font-bold text-[#0B847A] mt-1 font-mono tabular-nums">
             ${report.costPerResolvedCallUsd.toFixed(4)}
           </p>
-          <p className="text-xs text-slate-500 mt-1 tabular-nums">
+          <p className="text-xs text-[#6E6E73] mt-1 tabular-nums">
             ${report.totalCostUsd.toFixed(4)} total / {report.resolvedCalls} resolved
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs font-medium text-slate-500">P95 Turn Latency</p>
+        <div className="ios-card p-5">
+          <p className="text-xs font-medium text-[#6E6E73]">P95 Turn Latency</p>
           <p
             className={`text-2xl font-bold mt-1 font-mono tabular-nums ${
-              report.p95TurnLatencyMs <= 2000 ? 'text-emerald-700' : 'text-amber-700'
+              report.p95TurnLatencyMs <= 2000 ? 'text-[#248A3D]' : 'text-[#B25000]'
             }`}
           >
             {report.p95TurnLatencyMs} ms
           </p>
-          <p className="text-xs text-slate-500 mt-1 tabular-nums">
+          <p className="text-xs text-[#6E6E73] mt-1 tabular-nums">
             P50: {report.p50TurnLatencyMs} ms · Target &lt; 2,000 ms
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs font-medium text-slate-500">Task Completion Rate</p>
-          <p className="text-2xl font-bold text-slate-900 mt-1 font-mono tabular-nums">
+        <div className="ios-card p-5">
+          <p className="text-xs font-medium text-[#6E6E73]">Task Completion Rate</p>
+          <p className="text-2xl font-bold text-[#1C1C1E] mt-1 font-mono tabular-nums">
             {report.taskCompletionRatePct}%
           </p>
-          <p className="text-xs text-slate-500 mt-1 tabular-nums">
+          <p className="text-xs text-[#6E6E73] mt-1 tabular-nums">
             {report.totalCalls} total · {report.escalatedCalls} escalated cleanly
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs font-medium text-slate-500">False Confirmations</p>
+        <div className="ios-card p-5">
+          <p className="text-xs font-medium text-[#6E6E73]">False Confirmations</p>
           <p
             className={`text-2xl font-bold mt-1 font-mono tabular-nums ${
-              report.falseConfirmations === 0 ? 'text-emerald-700' : 'text-red-700'
+              report.falseConfirmations === 0 ? 'text-[#248A3D]' : 'text-[#D70015]'
             }`}
           >
             {report.falseConfirmations}
           </p>
-          <p className="text-xs text-slate-500 mt-1">Target: 0 unverified bookings</p>
+          <p className="text-xs text-[#6E6E73] mt-1">Target: 0 unverified bookings</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs font-medium text-slate-500">Transfer Context Rate</p>
-          <p className="text-2xl font-bold text-slate-900 mt-1 font-mono tabular-nums">
+        <div className="ios-card p-5">
+          <p className="text-xs font-medium text-[#6E6E73]">Transfer Context Rate</p>
+          <p className="text-2xl font-bold text-[#1C1C1E] mt-1 font-mono tabular-nums">
             {report.transferSuccessRatePct}%
           </p>
-          <p className="text-xs text-slate-500 mt-1">Hallucination: {report.hallucinationRatePct}%</p>
+          <p className="text-xs text-[#6E6E73] mt-1">Hallucination: {report.hallucinationRatePct}%</p>
         </div>
       </div>
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         {/* Latency Chart */}
-        <section className="xl:col-span-8 bg-white border border-slate-200 rounded-xl p-6">
+        <section className="xl:col-span-8 ios-card p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">End-to-End Turn Latency by Call</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-semibold text-[#1C1C1E]">End-to-End Turn Latency by Call</h2>
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 First-audio latency (ms) compared against the 2,000 ms voice SLA threshold.
               </p>
             </div>
             <button
               type="button"
               onClick={handleDownloadJson}
-              className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-full bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export JSON Report</span>
@@ -155,16 +155,16 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
 
           <div className="h-64 w-full">
             {report.latencySeries.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-xs text-slate-500 border border-dashed border-slate-200 rounded-lg">
+              <div className="h-full flex items-center justify-center text-xs text-[#6E6E73] border border-dashed border-[#D1D1D6] rounded-[16px]">
                 No call turns recorded yet. Start a Voice Desk call or run T01–T10 to plot live latencies.
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={report.latencySeries} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E5EA" vertical={false} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#6E6E73' }} axisLine={false} tickLine={false} />
                   <YAxis
-                    tick={{ fontSize: 11, fill: '#64748B' }}
+                    tick={{ fontSize: 11, fill: '#6E6E73' }}
                     axisLine={false}
                     tickLine={false}
                     domain={[0, (dataMax: number) => Math.max(2200, Math.ceil((dataMax + 200) / 500) * 500)]}
@@ -173,18 +173,19 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#FFFFFF',
-                      borderColor: '#E2E8F0',
-                      borderRadius: '8px',
+                      borderColor: 'rgba(60, 60, 67, 0.12)',
+                      borderRadius: '14px',
+                      boxShadow: '0 8px 24px -8px rgba(15, 23, 42, 0.16)',
                       fontSize: '12px',
                     }}
                   />
                   <ReferenceLine
                     y={2000}
-                    stroke="#DC2626"
+                    stroke="#FF3B30"
                     strokeDasharray="4 4"
-                    label={{ value: '2000ms SLA', fill: '#DC2626', fontSize: 11, position: 'insideTopRight' }}
+                    label={{ value: '2000ms SLA', fill: '#FF3B30', fontSize: 11, position: 'insideTopRight' }}
                   />
-                  <Bar dataKey="latencyMs" name="Turn Latency (ms)" fill="#0D9488" radius={[4, 4, 0, 0]} maxBarSize={36} />
+                  <Bar dataKey="latencyMs" name="Turn Latency (ms)" fill="#0B847A" radius={[6, 6, 0, 0]} maxBarSize={36} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -192,10 +193,10 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
         </section>
 
         {/* Cost Efficiency & Model Routing Breakdown */}
-        <section className="xl:col-span-4 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+        <section className="xl:col-span-4 ios-card p-6 space-y-5">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Cost Breakdown &amp; Efficiency</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h2 className="text-base font-semibold text-[#1C1C1E]">Cost Breakdown &amp; Efficiency</h2>
+            <p className="text-xs text-[#6E6E73] mt-0.5">
               Published-rate accounting across STT, routed Gemini models, TTS, and WebRTC media.
             </p>
           </div>
@@ -204,42 +205,42 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
             {costRows.map((row) => {
               const pct = report.totalCostUsd > 0 ? Math.min(100, Math.round((row.value / report.totalCostUsd) * 100)) : 0;
               return (
-                <div key={row.name} className="space-y-1">
+                <div key={row.name} className="space-y-1.5">
                   <div className="flex justify-between">
-                    <span className="text-slate-700 font-medium">{row.name}</span>
-                    <span className="font-mono text-slate-900">${row.value.toFixed(5)} ({pct}%)</span>
+                    <span className="text-[#3A3A3C] font-medium">{row.name}</span>
+                    <span className="font-mono text-[#1C1C1E]">${row.value.toFixed(5)} ({pct}%)</span>
                   </div>
-                  <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-teal-700 rounded-full" style={{ width: `${pct}%` }} />
+                  <div className="h-2 bg-[#F2F2F7] rounded-full overflow-hidden">
+                    <div className="h-full bg-[#0B847A] rounded-full transition-all duration-300" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               );
             })}
           </div>
 
-          <div className="pt-4 border-t border-slate-200 space-y-2.5 text-xs tabular-nums">
-            <h3 className="font-semibold text-slate-900">Active Cost Optimizations</h3>
+          <div className="pt-4 border-t border-[#E5E5EA]/70 space-y-2.5 text-xs tabular-nums">
+            <h3 className="font-semibold text-[#1C1C1E]">Active Cost Optimizations</h3>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-600 truncate">Flash-Lite Routing Share</span>
-              <span className="font-mono font-semibold text-slate-900 whitespace-nowrap shrink-0">
+              <span className="text-[#6E6E73] truncate">Flash-Lite Routing Share</span>
+              <span className="font-mono font-semibold text-[#1C1C1E] whitespace-nowrap shrink-0">
                 {liteSharePct}% ({report.modelRouting.fastLiteTurns}/{totalModelTurns})
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-600 truncate">Cached Audio Hits</span>
-              <span className="font-mono font-semibold text-emerald-700 whitespace-nowrap shrink-0">
+              <span className="text-[#6E6E73] truncate">Cached Audio Hits</span>
+              <span className="font-mono font-semibold text-[#248A3D] whitespace-nowrap shrink-0">
                 {report.cachedAudioTurns} hits (${report.estimatedCacheSavingsUsd.toFixed(4)})
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-600 truncate">Prompt Prefix Cache Hits</span>
-              <span className="font-mono font-semibold text-slate-900 whitespace-nowrap shrink-0">
+              <span className="text-[#6E6E73] truncate">Prompt Prefix Cache Hits</span>
+              <span className="font-mono font-semibold text-[#1C1C1E] whitespace-nowrap shrink-0">
                 {report.promptCacheHits} turns
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-600 truncate">Context Compression Saved</span>
-              <span className="font-mono font-semibold text-slate-900 whitespace-nowrap shrink-0">
+              <span className="text-[#6E6E73] truncate">Context Compression Saved</span>
+              <span className="font-mono font-semibold text-[#1C1C1E] whitespace-nowrap shrink-0">
                 {report.contextCompressionTokensSaved} tokens
               </span>
             </div>
@@ -248,10 +249,10 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
       </div>
 
       {/* Challenge Performance Targets Compliance Strip */}
-      <section className="bg-white border border-slate-200 rounded-xl p-6">
+      <section className="ios-card p-6">
         <div className="mb-4">
-          <h2 className="text-base font-semibold text-slate-900">Challenge Performance Targets (Target vs. Actual)</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="text-base font-semibold text-[#1C1C1E]">Challenge Performance Targets (Target vs. Actual)</h2>
+          <p className="text-xs text-[#6E6E73] mt-0.5">
             Live verification against all five reliability, latency, and grounding benchmarks.
           </p>
         </div>
@@ -289,14 +290,14 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
               met: report.transferSuccessRatePct >= 98,
             },
           ].map((item) => (
-            <div key={item.label} className="pt-3 border-t border-slate-200 space-y-1">
-              <div className="font-semibold text-slate-900">{item.label}</div>
-              <div className="text-slate-500">Target: {item.target}</div>
+            <div key={item.label} className="pt-3 border-t border-[#E5E5EA]/70 space-y-1">
+              <div className="font-semibold text-[#1C1C1E]">{item.label}</div>
+              <div className="text-[#6E6E73]">Target: {item.target}</div>
               <div className="flex items-center justify-between pt-0.5">
-                <span className="font-mono font-semibold text-slate-900">{item.actual}</span>
+                <span className="font-mono font-semibold text-[#1C1C1E]">{item.actual}</span>
                 <span
                   className={`inline-flex items-center gap-1 font-semibold ${
-                    item.met ? 'text-emerald-700' : 'text-amber-700'
+                    item.met ? 'text-[#248A3D]' : 'text-[#B25000]'
                   }`}
                 >
                   {item.met ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertTriangle className="w-3.5 h-3.5" />}
@@ -309,14 +310,14 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
       </section>
 
       {/* Call Trace Ledger */}
-      <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h2 className="text-base font-semibold text-slate-900">Per-Call Observability Ledger</h2>
+      <section className="ios-card overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E5E5EA]/70">
+          <h2 className="text-base font-semibold text-[#1C1C1E]">Per-Call Observability Ledger</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+              <tr className="border-b border-[#E5E5EA]/70 bg-[#F9F9FB] text-[11px] uppercase tracking-wider font-semibold text-[#6E6E73]">
                 <th className="py-2.5 px-6">Call ID</th>
                 <th className="py-2.5 px-4">Channel</th>
                 <th className="py-2.5 px-4">Outcome</th>
@@ -326,60 +327,60 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
                 <th className="py-2.5 px-6 text-right">Scribe</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-[#E5E5EA]/60 text-xs">
               {calls.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 px-6 text-center text-slate-500">
+                  <td colSpan={7} className="py-8 px-6 text-center text-[#6E6E73]">
                     No completed or live calls logged yet.
                   </td>
                 </tr>
               ) : (
                 calls.map((c) => (
-                <tr key={c.id} className="hover:bg-slate-50/70">
-                  <td className="py-3 px-6 font-mono font-semibold text-slate-900 whitespace-nowrap">{c.id}</td>
-                  <td className="py-3 px-4 text-slate-600 whitespace-nowrap">
-                    {c.channel === 'simulated-caller' ? 'Simulated Caller' : 'Live Voice Desk'}
-                  </td>
-                  <td className="py-3 px-4 font-semibold whitespace-nowrap">
-                    <span
-                      className={
-                        c.outcome === 'resolved'
-                          ? 'text-emerald-700'
-                          : c.outcome === 'escalated' || c.outcome === 'callback_scheduled'
-                            ? 'text-amber-700'
-                            : 'text-red-700'
-                      }
-                    >
-                      {c.outcome === 'resolved'
-                        ? 'Verified Resolved'
-                        : c.outcome === 'callback_scheduled'
-                          ? 'Callback Queued'
-                          : c.outcome === 'escalated'
-                            ? 'Escalated'
-                            : c.outcome}
-                    </span>
-                  </td>
-                  <td className="py-3 px-4 text-slate-600 max-w-md truncate">{c.summary ?? '—'}</td>
-                  <td className="py-3 px-4 text-right font-mono text-slate-800 tabular-nums whitespace-nowrap">
-                    {c.avgTurnLatencyMs} ms
-                  </td>
-                  <td className="py-3 px-4 text-right font-mono text-slate-900 tabular-nums whitespace-nowrap">
-                    ${c.totalCostUsd.toFixed(5)}
-                  </td>
-                  <td className="py-3 px-6 text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedCall(c);
-                        setCopiedCallId(null);
-                      }}
-                      className="px-2.5 py-1 text-[11px] font-medium border border-slate-200 rounded-md text-slate-700 hover:border-teal-600 hover:text-teal-800 inline-flex items-center gap-1 whitespace-nowrap"
-                    >
-                      <FileText className="w-3 h-3" />
-                      <span>Inspect</span>
-                    </button>
-                  </td>
-                </tr>
+                  <tr key={c.id} className="hover:bg-[#F9F9FB]/80 transition-colors">
+                    <td className="py-3 px-6 font-mono font-semibold text-[#1C1C1E] whitespace-nowrap">{c.id}</td>
+                    <td className="py-3 px-4 text-[#6E6E73] whitespace-nowrap">
+                      {c.channel === 'simulated-caller' ? 'Simulated Caller' : 'Live Voice Desk'}
+                    </td>
+                    <td className="py-3 px-4 font-semibold whitespace-nowrap">
+                      <span
+                        className={
+                          c.outcome === 'resolved'
+                            ? 'text-[#248A3D]'
+                            : c.outcome === 'escalated' || c.outcome === 'callback_scheduled'
+                              ? 'text-[#B25000]'
+                              : 'text-[#D70015]'
+                        }
+                      >
+                        {c.outcome === 'resolved'
+                          ? 'Verified Resolved'
+                          : c.outcome === 'callback_scheduled'
+                            ? 'Callback Queued'
+                            : c.outcome === 'escalated'
+                              ? 'Escalated'
+                              : c.outcome}
+                      </span>
+                    </td>
+                    <td className="py-3 px-4 text-[#6E6E73] max-w-md truncate">{c.summary ?? '—'}</td>
+                    <td className="py-3 px-4 text-right font-mono text-[#1C1C1E] tabular-nums whitespace-nowrap">
+                      {c.avgTurnLatencyMs} ms
+                    </td>
+                    <td className="py-3 px-4 text-right font-mono text-[#1C1C1E] tabular-nums whitespace-nowrap">
+                      ${c.totalCostUsd.toFixed(5)}
+                    </td>
+                    <td className="py-3 px-6 text-right whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCall(c);
+                          setCopiedCallId(null);
+                        }}
+                        className="px-3 py-1 text-[11px] font-medium rounded-full bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                      >
+                        <FileText className="w-3 h-3 text-[#6E6E73]" />
+                        <span>Inspect</span>
+                      </button>
+                    </td>
+                  </tr>
                 ))
               )}
             </tbody>
@@ -387,25 +388,26 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
         </div>
       </section>
 
-      {/* Call Scribe & Turn Trace Inspector Modal */}
+      {/* Call Scribe & Turn Trace Inspector Modal (iOS Frosted Sheet) */}
       {selectedCall && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/35 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label={`Call Scribe for ${selectedCall.id}`}
           onClick={() => setSelectedCall(null)}
         >
           <div
-            className="w-full max-w-2xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden max-h-[85vh] flex flex-col"
+            className="w-full max-w-2xl bg-white/95 backdrop-blur-2xl border border-black/10 rounded-t-[24px] sm:rounded-[22px] shadow-[0_24px_60px_-16px_rgba(15,23,42,0.28)] overflow-hidden max-h-[85vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+            <div className="sm:hidden w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mt-2.5" aria-hidden="true" />
+            <div className="px-6 py-4 border-b border-[#E5E5EA]/80 flex items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-semibold text-slate-900">
+                <h3 className="text-base font-semibold text-[#1C1C1E]">
                   Call Scribe &amp; Trace · {selectedCall.id}
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                <p className="text-xs text-[#6E6E73] mt-0.5 tabular-nums">
                   {selectedCall.channel === 'simulated-caller' ? 'Simulated Caller' : 'Live Voice Desk'} ·{' '}
                   {selectedCall.verified ? `Verified (${selectedCall.customerName ?? 'Patient'})` : 'Unverified'} ·{' '}
                   ${selectedCall.totalCostUsd.toFixed(5)}
@@ -415,12 +417,12 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
                 <button
                   type="button"
                   onClick={() => handleCopyCallScribe(selectedCall)}
-                  className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5 whitespace-nowrap"
+                  className="px-3.5 py-1.5 text-xs font-medium rounded-full bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                 >
                   {copiedCallId === selectedCall.id ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-700" />
+                    <Check className="w-3.5 h-3.5 text-[#248A3D]" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="w-3.5 h-3.5 text-[#6E6E73]" />
                   )}
                   <span>{copiedCallId === selectedCall.id ? 'Copied' : 'Copy Scribe Brief'}</span>
                 </button>
@@ -428,7 +430,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
                   type="button"
                   aria-label="Close call scribe modal"
                   onClick={() => setSelectedCall(null)}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"
+                  className="w-8 h-8 flex items-center justify-center rounded-full bg-[#F2F2F7] text-[#6E6E73] hover:bg-[#E5E5EA] hover:text-[#1C1C1E] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -437,21 +439,21 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
 
             <div className="p-6 overflow-y-auto space-y-4 text-xs">
               {selectedCall.triageBrief && (
-                <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
-                  <div className="font-semibold text-slate-900">
+                <div className="p-4 bg-[#F9F9FB] border border-[#E5E5EA] rounded-[16px] space-y-1">
+                  <div className="font-semibold text-[#1C1C1E]">
                     Clinical Triage: {selectedCall.triageBrief.specialty} ({selectedCall.triageBrief.recommendedDoctor}) ·{' '}
                     <span className="uppercase">{selectedCall.triageBrief.acuity}</span>
                   </div>
-                  <p className="text-slate-600">{selectedCall.triageBrief.rationale}</p>
+                  <p className="text-[#6E6E73]">{selectedCall.triageBrief.rationale}</p>
                 </div>
               )}
 
               <div className="space-y-3">
-                <h4 className="font-semibold text-slate-900">Conversation &amp; Tool Transcript</h4>
+                <h4 className="font-semibold text-[#1C1C1E]">Conversation &amp; Tool Transcript</h4>
                 {selectedCall.turns.map((t) => (
-                  <div key={t.id} className="p-3 border border-slate-200 rounded-lg space-y-1">
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
-                      <span className="font-semibold text-slate-800">
+                  <div key={t.id} className="p-3.5 bg-[#F9F9FB] border border-[#E5E5EA]/70 rounded-[14px] space-y-1">
+                    <div className="flex items-center justify-between text-[11px] text-[#6E6E73]">
+                      <span className="font-semibold text-[#1C1C1E]">
                         {t.role === 'caller' ? 'Caller' : 'VeriVoice Agent'}
                       </span>
                       <span className="font-mono tabular-nums">
@@ -459,9 +461,9 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ report, calls }) =
                         {t.latency ? `${t.latency.totalFirstAudioMs} ms` : ''}
                       </span>
                     </div>
-                    <p className="text-slate-800 leading-relaxed">{t.text}</p>
+                    <p className="text-[#1C1C1E] leading-relaxed">{t.text}</p>
                     {t.toolCalls && t.toolCalls.length > 0 && (
-                      <div className="pt-1 font-mono text-[11px] text-teal-800">
+                      <div className="pt-1 font-mono text-[11px] text-[#0B847A]">
                         {t.toolCalls.map((tc) => `${tc.toolName} (${tc.status})`).join(' · ')}
                       </div>
                     )}

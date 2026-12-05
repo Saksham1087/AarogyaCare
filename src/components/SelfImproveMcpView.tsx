@@ -8,6 +8,7 @@ import type {
   ProviderConfig,
 } from '../types';
 import { api } from '../api';
+import { IosSwitch } from './IosSwitch';
 
 const MCP_ARG_TEMPLATES: Record<string, string> = {
   search_knowledge: '{"query": "Sunday clinic hours"}',
@@ -194,32 +195,38 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
   const currentVersion = versions[versions.length - 1]?.version ?? 1;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {errorMsg && (
-        <div role="alert" className="px-5 py-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 flex items-center justify-between gap-3">
-          <span>{errorMsg}</span>
-          <button type="button" onClick={() => setErrorMsg(null)} className="font-medium underline shrink-0">
+        <div
+          role="alert"
+          className="px-5 py-3.5 bg-[#FF3B30]/10 border border-[#FF3B30]/20 rounded-[16px] text-xs text-[#991B1B] flex items-center justify-between gap-3"
+        >
+          <span className="font-medium">{errorMsg}</span>
+          <button type="button" onClick={() => setErrorMsg(null)} className="font-semibold underline shrink-0 cursor-pointer">
             Dismiss
           </button>
         </div>
       )}
       {statusMsg && !errorMsg && (
-        <div role="status" className="px-5 py-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 flex items-center justify-between gap-3">
-          <span>{statusMsg}</span>
-          <button type="button" onClick={() => setStatusMsg(null)} className="font-medium underline shrink-0">
+        <div
+          role="status"
+          className="px-5 py-3.5 bg-[#34C759]/12 border border-[#34C759]/25 rounded-[16px] text-xs text-[#166534] flex items-center justify-between gap-3"
+        >
+          <span className="font-medium">{statusMsg}</span>
+          <button type="button" onClick={() => setStatusMsg(null)} className="font-semibold underline shrink-0 cursor-pointer">
             Dismiss
           </button>
         </div>
       )}
 
-      {/* Bonus: Self-Improving Voice Agent Loop */}
-      <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      {/* Self-Improving Voice Agent Loop */}
+      <section className="ios-card overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E5E5EA]/70 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-[#1C1C1E]">
               Self-Improving Gap Analyzer (Operator-Approved)
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#6E6E73] mt-0.5">
               Clusters failed or escalated transcripts, drafts a KB fix + regression test, and waits for human approval before deployment.
             </p>
           </div>
@@ -228,7 +235,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
             type="button"
             disabled={analyzing}
             onClick={handleAnalyze}
-            className="px-4 py-2 text-xs font-semibold bg-teal-700 text-white rounded-lg hover:bg-teal-800 disabled:opacity-50 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-semibold bg-[#0B847A] text-white rounded-full hover:bg-[#096F66] disabled:opacity-50 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_2px_8px_rgba(11,132,122,0.22)]"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{analyzing ? 'Analyzing Transcripts...' : 'Analyze Escalated Transcripts'}</span>
@@ -237,31 +244,31 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
 
         <div className="p-6">
           {proposals.length === 0 ? (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6E6E73]">
               No improvement proposals drafted yet. Click &ldquo;Analyze Escalated Transcripts&rdquo; to inspect unresolved calls (such as cashless insurance / Mediclaim inquiries) and generate an operator-reviewable KB patch.
             </p>
           ) : (
-            <div className="divide-y divide-slate-200">
+            <div className="divide-y divide-[#E5E5EA]/70">
               {proposals.map((p) => (
                 <div key={p.id} className="py-4 first:pt-0 last:pb-0 space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-x-2 text-xs">
-                        <span className="font-mono font-semibold text-teal-800">{p.id}</span>
-                        <span className="text-slate-400" aria-hidden="true">·</span>
-                        <span className="font-semibold text-slate-900">{p.theme}</span>
-                        <span className="text-slate-400" aria-hidden="true">·</span>
-                        <span className="text-slate-500 tabular-nums">
+                        <span className="font-mono font-semibold text-[#0B847A]">{p.id}</span>
+                        <span className="text-[#AEAEB2]" aria-hidden="true">·</span>
+                        <span className="font-semibold text-[#1C1C1E]">{p.theme}</span>
+                        <span className="text-[#AEAEB2]" aria-hidden="true">·</span>
+                        <span className="text-[#6E6E73] tabular-nums">
                           {p.failureCount} evidence call(s): {p.evidenceCallIds.join(', ')}
                         </span>
-                        <span className="text-slate-400" aria-hidden="true">·</span>
+                        <span className="text-[#AEAEB2]" aria-hidden="true">·</span>
                         <span
                           className={`font-semibold ${
                             p.status === 'approved_deployed'
-                              ? 'text-emerald-700'
+                              ? 'text-[#248A3D]'
                               : p.status === 'rejected'
-                                ? 'text-slate-500'
-                                : 'text-amber-700'
+                                ? 'text-[#8E8E93]'
+                                : 'text-[#B25000]'
                           }`}
                         >
                           {p.status === 'approved_deployed'
@@ -271,7 +278,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                               : 'Awaiting Human Approval'}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 mt-1">{p.gapSummary}</p>
+                      <p className="text-xs text-[#6E6E73] mt-1">{p.gapSummary}</p>
                     </div>
 
                     {p.status === 'pending_approval' && (
@@ -280,7 +287,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                           type="button"
                           disabled={busyId === p.id}
                           onClick={() => handleReject(p.id)}
-                          className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1 whitespace-nowrap"
+                          className="px-3.5 py-1.5 text-xs font-medium rounded-full bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                           <span>Reject</span>
@@ -289,7 +296,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                           type="button"
                           disabled={busyId === p.id}
                           onClick={() => handleApprove(p.id)}
-                          className="px-3.5 py-1.5 text-xs font-semibold bg-emerald-700 text-white rounded-lg hover:bg-emerald-800 inline-flex items-center gap-1 whitespace-nowrap"
+                          className="px-4 py-1.5 text-xs font-semibold bg-[#248A3D] text-white rounded-full hover:bg-[#1E7533] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>Approve &amp; Deploy</span>
@@ -298,24 +305,24 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 bg-[#F9F9FB] border border-[#E5E5EA] rounded-[14px] p-4 text-xs">
                     <div>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-semibold text-[#1C1C1E]">
                         Draft KB Patch: {p.proposedDoc.title} ({p.proposedDoc.category})
                       </p>
-                      <p className="text-slate-700 mt-1 leading-relaxed">{p.proposedDoc.content}</p>
-                      <p className="text-slate-500 mt-1.5 font-mono text-[11px]">
+                      <p className="text-[#3A3A3C] mt-1 leading-relaxed">{p.proposedDoc.content}</p>
+                      <p className="text-[#6E6E73] mt-1.5 font-mono text-[11px]">
                         Keywords: {p.proposedDoc.keywords.join(', ')}
                       </p>
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-semibold text-[#1C1C1E]">
                         Auto-Generated Regression Test ({p.generatedRegressionTest.id})
                       </p>
-                      <p className="text-slate-700 mt-1">
+                      <p className="text-[#3A3A3C] mt-1">
                         Prompt: &ldquo;{p.generatedRegressionTest.callerPrompt}&rdquo;
                       </p>
-                      <p className="text-emerald-700 font-medium mt-1.5">
+                      <p className="text-[#248A3D] font-medium mt-1.5">
                         Sandbox Draft Validation:{' '}
                         {p.generatedRegressionTest.validatedInDraft ? 'Passed (Matches Draft KB)' : 'Needs Keyword Tuning'}
                       </p>
@@ -329,20 +336,20 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
       </section>
 
       {/* Approved Knowledge Base + Version Rollback */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <section className="xl:col-span-8 bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <section className="xl:col-span-8 ios-card overflow-hidden">
+          <div className="px-6 py-4 border-b border-[#E5E5EA]/70 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-[#1C1C1E]">
                 Approved Clinic Knowledge Base (v{currentVersion})
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Only facts in this store are permitted in agent answers via <span className="font-mono">search_knowledge</span>.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-[#8E8E93] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <label htmlFor="kb-search" className="sr-only">
                   Search knowledge base
                 </label>
@@ -352,13 +359,13 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                   value={kbSearch}
                   onChange={(e) => setKbSearch(e.target.value)}
                   placeholder="Search KB articles..."
-                  className="pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 w-44"
+                  className="ios-input pl-8 pr-3 py-1.5 text-xs w-48 placeholder:text-[#8E8E93]"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddDoc((prev) => !prev)}
-                className="px-3.5 py-2 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="px-4 py-2 text-xs font-medium rounded-full bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{showAddDoc ? 'Cancel' : 'Add Article'}</span>
@@ -367,10 +374,10 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
           </div>
 
           {showAddDoc && (
-            <form onSubmit={handleSaveDoc} className="px-6 py-4 bg-slate-50 border-b border-slate-200 space-y-3 text-xs">
+            <form onSubmit={handleSaveDoc} className="px-6 py-4 bg-[#F9F9FB] border-b border-[#E5E5EA]/70 space-y-3 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="kb-title" className="block font-medium text-slate-700 mb-1">
+                  <label htmlFor="kb-title" className="block font-medium text-[#3A3A3C] mb-1">
                     Article Title
                   </label>
                   <input
@@ -380,18 +387,18 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                     value={docTitle}
                     onChange={(e) => setDocTitle(e.target.value)}
                     placeholder="e.g. Pediatric Vaccination Timings"
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="ios-input w-full px-3 py-2 text-xs bg-white"
                   />
                 </div>
                 <div>
-                  <label htmlFor="kb-cat" className="block font-medium text-slate-700 mb-1">
+                  <label htmlFor="kb-cat" className="block font-medium text-[#3A3A3C] mb-1">
                     Category
                   </label>
                   <select
                     id="kb-cat"
                     value={docCategory}
                     onChange={(e) => setDocCategory(e.target.value as KnowledgeDoc['category'])}
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="ios-input w-full px-3 py-2 text-xs bg-white"
                   >
                     <option value="hours">hours</option>
                     <option value="doctors">doctors</option>
@@ -403,7 +410,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                 </div>
               </div>
               <div>
-                <label htmlFor="kb-content" className="block font-medium text-slate-700 mb-1">
+                <label htmlFor="kb-content" className="block font-medium text-[#3A3A3C] mb-1">
                   Approved Policy / Fact Content
                 </label>
                 <textarea
@@ -412,12 +419,12 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                   required
                   value={docContent}
                   onChange={(e) => setDocContent(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                  className="ios-input w-full px-3 py-2 text-xs bg-white"
                 />
               </div>
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div className="flex-1 min-w-[200px]">
-                  <label htmlFor="kb-kw" className="block font-medium text-slate-700 mb-1">
+                  <label htmlFor="kb-kw" className="block font-medium text-[#3A3A3C] mb-1">
                     Search Keywords (comma-separated, English &amp; Hinglish)
                   </label>
                   <input
@@ -426,13 +433,13 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                     value={docKeywords}
                     onChange={(e) => setDocKeywords(e.target.value)}
                     placeholder="vaccine, vaccination, child, teeka"
-                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                    className="ios-input w-full px-3 py-2 text-xs bg-white"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={savingDoc}
-                  className="px-4 py-2 font-semibold bg-teal-700 text-white rounded-lg hover:bg-teal-800 disabled:opacity-60 whitespace-nowrap"
+                  className="px-4 py-2 font-semibold bg-[#0B847A] text-white rounded-full hover:bg-[#096F66] disabled:opacity-60 whitespace-nowrap cursor-pointer"
                 >
                   {savingDoc ? 'Saving...' : 'Save to KB'}
                 </button>
@@ -440,30 +447,30 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
             </form>
           )}
 
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#E5E5EA]/60">
             {filteredDocs.length === 0 ? (
-              <div className="px-6 py-8 text-center text-xs text-slate-500">
+              <div className="px-6 py-8 text-center text-xs text-[#6E6E73]">
                 <p>No Knowledge Base articles match &ldquo;{kbSearch}&rdquo;.</p>
                 <button
                   type="button"
                   onClick={() => setKbSearch('')}
-                  className="mt-2 px-3 py-1.5 font-medium text-teal-800 border border-slate-200 rounded-lg hover:bg-slate-50"
+                  className="mt-2.5 px-3.5 py-1.5 font-medium text-[#0B847A] bg-[#F2F2F7] rounded-full hover:bg-[#E5E5EA] cursor-pointer"
                 >
                   Clear search
                 </button>
               </div>
             ) : (
               filteredDocs.map((doc) => (
-                <div key={doc.id} className="px-6 py-4">
+                <div key={doc.id} className="px-6 py-4 hover:bg-[#F9F9FB]/60 transition-colors">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-mono font-semibold text-teal-800">{doc.id}</span>
-                    <span className="text-slate-400" aria-hidden="true">·</span>
-                    <span className="font-semibold text-slate-900 text-sm">{doc.title}</span>
-                    <span className="text-slate-400" aria-hidden="true">·</span>
-                    <span className="text-slate-500">{doc.category}</span>
+                    <span className="font-mono font-semibold text-[#0B847A]">{doc.id}</span>
+                    <span className="text-[#AEAEB2]" aria-hidden="true">·</span>
+                    <span className="font-semibold text-[#1C1C1E] text-sm">{doc.title}</span>
+                    <span className="text-[#AEAEB2]" aria-hidden="true">·</span>
+                    <span className="text-[#6E6E73]">{doc.category}</span>
                   </div>
-                  <p className="text-xs text-slate-700 mt-1.5 leading-relaxed">{doc.content}</p>
-                  <p className="text-[11px] font-mono text-slate-400 mt-1.5">
+                  <p className="text-xs text-[#3A3A3C] mt-1.5 leading-relaxed">{doc.content}</p>
+                  <p className="text-[11px] font-mono text-[#8E8E93] mt-1.5">
                     Keywords: {doc.keywords.join(', ')}
                   </p>
                 </div>
@@ -473,23 +480,23 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
         </section>
 
         {/* Version History & Rollback */}
-        <aside className="xl:col-span-4 bg-white border border-slate-200 rounded-xl p-5">
+        <aside className="xl:col-span-4 ios-card p-5">
           <div className="flex items-center gap-2 mb-3">
-            <History className="w-4 h-4 text-slate-500" aria-hidden="true" />
-            <h3 className="text-sm font-semibold text-slate-900">KB Version History &amp; Rollback</h3>
+            <History className="w-4 h-4 text-[#8E8E93]" aria-hidden="true" />
+            <h3 className="text-sm font-semibold text-[#1C1C1E]">KB Version History &amp; Rollback</h3>
           </div>
-          <div className="divide-y divide-slate-100 text-xs">
+          <div className="divide-y divide-[#E5E5EA]/60 text-xs">
             {[...versions].reverse().map((v) => (
               <div key={v.version} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
                 <div>
-                  <div className="font-semibold text-slate-900 tabular-nums">
+                  <div className="font-semibold text-[#1C1C1E] tabular-nums">
                     v{v.version} · {v.documents.length} articles
                     {v.version === currentVersion && (
-                      <span className="ml-2 text-[11px] font-medium text-emerald-700">Current</span>
+                      <span className="ml-2 text-[11px] font-medium text-[#248A3D]">Current</span>
                     )}
                   </div>
-                  <p className="text-slate-600 mt-0.5">{v.note}</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-[#6E6E73] mt-0.5">{v.note}</p>
+                  <p className="text-[11px] text-[#8E8E93] mt-0.5">
                     {v.approvedBy} · {new Date(v.deployedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </p>
                 </div>
@@ -498,7 +505,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                     type="button"
                     disabled={busyId === `rb-${v.version}`}
                     onClick={() => handleRollback(v.version)}
-                    className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded-md text-slate-700 hover:border-amber-600 hover:text-amber-800 inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+                    className="px-3 py-1.5 text-xs font-medium rounded-full bg-[#F2F2F7] text-[#1C1C1E] hover:bg-[#E5E5EA] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Rollback</span>
@@ -510,21 +517,21 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
         </aside>
       </div>
 
-      {/* Modular 6-Layer Voice Pipeline & Live Provider Swapper (Integration Flexibility Rubric) */}
+      {/* Modular 6-Layer Voice Pipeline & Live Provider Swapper */}
       {providerConfig && (
-        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+        <section className="ios-card p-6 space-y-5">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-[#1C1C1E]">
               Modular 6-Layer Architecture &amp; Pluggable Provider Swapper
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#6E6E73] mt-0.5">
               Swap STT, LLM routing, TTS streaming, context compression, or audio caching cleanly at runtime without altering business tools.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <div>
-              <label htmlFor="prov-stt" className="block font-semibold text-slate-800 mb-1.5">
+              <label htmlFor="prov-stt" className="block font-semibold text-[#1C1C1E] mb-1.5">
                 Layer 2 · Speech Input (STT + VAD)
               </label>
               <select
@@ -535,7 +542,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                     sttProvider: e.target.value as ProviderConfig['sttProvider'],
                   })
                 }
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="ios-input w-full px-3 py-2 text-xs"
               >
                 <option value="gemini-3.5-transcribe">Gemini 3.5 Transcribe (EN + Hinglish)</option>
                 <option value="browser-webspeech">Browser Streaming Web Speech STT</option>
@@ -543,7 +550,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
             </div>
 
             <div>
-              <label htmlFor="prov-llm" className="block font-semibold text-slate-800 mb-1.5">
+              <label htmlFor="prov-llm" className="block font-semibold text-[#1C1C1E] mb-1.5">
                 Layer 3 · Agent Orchestration &amp; LLM Routing
               </label>
               <select
@@ -554,7 +561,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                     llmRoutingMode: e.target.value as ProviderConfig['llmRoutingMode'],
                   })
                 }
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="ios-input w-full px-3 py-2 text-xs"
               >
                 <option value="routed-lite-hydrogen">Adaptive Router (Flash-Lite + Gemini 4 Hydrogen)</option>
                 <option value="hydrogen-only">Gemini 4 Hydrogen Only (Baseline)</option>
@@ -562,7 +569,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
             </div>
 
             <div>
-              <label htmlFor="prov-tts" className="block font-semibold text-slate-800 mb-1.5">
+              <label htmlFor="prov-tts" className="block font-semibold text-[#1C1C1E] mb-1.5">
                 Layer 5 · Speech Output (TTS &amp; Barge-In)
               </label>
               <select
@@ -573,7 +580,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                     ttsProvider: e.target.value as ProviderConfig['ttsProvider'],
                   })
                 }
-                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
+                className="ios-input w-full px-3 py-2 text-xs"
               >
                 <option value="gemini-3.8-flash-lite-tts-stream">Gemini 3.8 TTS · Streaming PCM 24kHz</option>
                 <option value="gemini-3.8-flash-lite-tts-unary">Gemini 3.8 TTS · Unary WAV</option>
@@ -582,57 +589,51 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-6 text-xs">
-            <label className="inline-flex items-center gap-2 cursor-pointer text-slate-700 font-medium">
-              <input
-                type="checkbox"
+          <div className="pt-4 border-t border-[#E5E5EA]/70 flex flex-wrap items-center justify-between gap-6">
+            <div className="flex flex-wrap items-center gap-8">
+              <IosSwitch
                 checked={providerConfig.contextCompressionEnabled}
-                onChange={(e) => handleSwapProvider({ contextCompressionEnabled: e.target.checked })}
-                className="w-4 h-4 accent-teal-700 rounded"
+                onChange={(next) => handleSwapProvider({ contextCompressionEnabled: next })}
+                label="Context Compression (turns > 6)"
               />
-              <span>Context Compression (compresses turns &gt; 6)</span>
-            </label>
-            <label className="inline-flex items-center gap-2 cursor-pointer text-slate-700 font-medium">
-              <input
-                type="checkbox"
+              <IosSwitch
                 checked={providerConfig.fixedPhraseCacheEnabled}
-                onChange={(e) => handleSwapProvider({ fixedPhraseCacheEnabled: e.target.checked })}
-                className="w-4 h-4 accent-teal-700 rounded"
+                onChange={(next) => handleSwapProvider({ fixedPhraseCacheEnabled: next })}
+                label="Fixed-Phrase Audio Caching ($0 repeat synthesis)"
               />
-              <span>Fixed-Phrase Audio Caching ($0 repeat synthesis)</span>
-            </label>
-            <span className="text-slate-500 font-mono">
+            </div>
+            <span className="text-xs text-[#6E6E73] font-mono">
               Layer 4 Tool Bus: {providerConfig.toolProtocol}
             </span>
           </div>
         </section>
       )}
 
-      {/* MCP JSON-RPC 2.0 Tool Registry & Live Inspector (FR-7) */}
-      <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      {/* MCP JSON-RPC 2.0 Tool Registry & Live Inspector */}
+      <section className="ios-card p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-[#1C1C1E]">
               Model Context Protocol (MCP) Server Inspector
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5 font-mono">
+            <p className="text-xs text-[#6E6E73] mt-0.5 font-mono">
               Endpoint: POST /api/mcp · JSON-RPC 2.0 · Protocol 2025-03-26 · {mcpTools.length} registered tools
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="space-y-2 max-h-64 overflow-y-auto divide-y divide-slate-100">
+          <div className="space-y-2 max-h-64 overflow-y-auto divide-y divide-[#E5E5EA]/60">
             {mcpTools.map((tool) => (
               <div key={tool.name} className="py-2.5 first:pt-0 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-semibold text-slate-900">{tool.name}</span>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="font-mono font-semibold text-[#1C1C1E]">{tool.name}</span>
+                  <span className="text-[11px] text-[#6E6E73]">
                     {tool.requiresVerification ? 'Auth Required' : 'Public'}
                     {tool.requiresConfirmation ? ' · Confirm Before Write' : ''}
                   </span>
                 </div>
-                <p className="text-slate-600 mt-0.5">{tool.description}</p>
+                <p className="text-[#6E6E73] mt-0.5">{tool.description}</p>
               </div>
             ))}
           </div>
@@ -650,7 +651,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                   setSelectedTool(name);
                   setMcpArgsText(MCP_ARG_TEMPLATES[name] ?? '{}');
                 }}
-                className="flex-1 min-w-0 px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-slate-900"
+                className="ios-input flex-1 min-w-0 px-3 py-2 font-mono text-xs"
               >
                 {mcpTools.map((t) => (
                   <option key={t.name} value={t.name}>
@@ -662,7 +663,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                 type="button"
                 disabled={runningRpc}
                 onClick={handleRunMcpRpc}
-                className="px-3.5 py-2 font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-4 py-2 font-semibold bg-[#1C1C1E] text-white rounded-full hover:bg-[#2C2C2E] disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
                 <span>{runningRpc ? 'Sending...' : 'Send JSON-RPC'}</span>
@@ -670,7 +671,7 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
             </div>
 
             <div>
-              <label htmlFor="mcp-args-input" className="block font-medium text-slate-700 mb-1">
+              <label htmlFor="mcp-args-input" className="block font-medium text-[#3A3A3C] mb-1">
                 Arguments (JSON)
               </label>
               <textarea
@@ -678,12 +679,12 @@ export const SelfImproveMcpView: React.FC<SelfImproveMcpViewProps> = ({
                 rows={2}
                 value={mcpArgsText}
                 onChange={(e) => setMcpArgsText(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-mono text-slate-800"
+                className="ios-input w-full px-3 py-2 font-mono text-xs"
               />
             </div>
 
             {mcpResponseText && (
-              <pre className="p-3.5 bg-slate-900 text-slate-100 rounded-lg font-mono text-[11px] overflow-auto max-h-56 whitespace-pre-wrap break-words">
+              <pre className="p-3.5 bg-[#1C1C1E] text-[#F2F2F7] rounded-[14px] font-mono text-[11px] overflow-auto max-h-56 whitespace-pre-wrap break-words">
                 {mcpResponseText}
               </pre>
             )}

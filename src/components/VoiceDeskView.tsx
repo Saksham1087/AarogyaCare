@@ -25,6 +25,7 @@ import type {
 } from '../types';
 import { api } from '../api';
 import { bytesToBase64, detectSpeechActivity, encodeWavPcm16 } from '../utils/audioWav';
+import { IosSwitch } from './IosSwitch';
 
 interface SpeechRecognitionAlternativeLike {
   transcript: string;
@@ -1123,14 +1124,14 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
   const activeTriage = session?.triageBrief ?? manualTriage;
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
       {/* Left / Main Call Console (8 cols) */}
-      <section className="xl:col-span-8 bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <section className="xl:col-span-8 ios-card overflow-hidden">
         {/* Call Control Strip */}
-        <div className="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+        <div className="px-5 sm:px-6 py-4 border-b border-black/[0.06] flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-lg font-semibold text-slate-900">Live Voice Reception Console</h2>
-            <p className="text-xs text-slate-500 mt-0.5 tabular-nums flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <h2 className="text-[17px] font-bold text-[#1C1C1E] tracking-tight">Live Voice Reception Console</h2>
+            <p className="text-xs text-[#6E6E73] mt-0.5 tabular-nums flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
               {session ? (
                 <>
                   <span>Session {session.callId}</span>
@@ -1161,10 +1162,10 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 });
               }}
               aria-label={handsFreeCall ? 'Disable hands-free auto-listen' : 'Enable hands-free auto-listen'}
-              className={`px-3 py-2 text-xs font-medium border rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`px-3.5 py-2 text-xs font-medium rounded-full inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                 handsFreeCall
-                  ? 'border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100'
-                  : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                  ? 'bg-[#0B847A]/10 text-[#0B847A] border border-[#0B847A]/20 hover:bg-[#0B847A]/15'
+                  : 'bg-[#F2F2F7] text-[#3A3A3C] border border-transparent hover:bg-[#E5E5EA]'
               }`}
             >
               <Mic className="w-3.5 h-3.5" />
@@ -1178,9 +1179,9 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 setAudioEnabled((prev) => !prev);
               }}
               aria-label={audioEnabled ? 'Mute voice playback' : 'Enable voice playback'}
-              className="px-3 py-2 text-xs font-medium border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="px-3.5 py-2 text-xs font-medium rounded-full bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E5E5EA] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
-              {audioEnabled ? <Volume2 className="w-3.5 h-3.5 text-teal-700" /> : <VolumeX className="w-3.5 h-3.5 text-slate-400" />}
+              {audioEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#0B847A]" /> : <VolumeX className="w-3.5 h-3.5 text-[#8E8E93]" />}
               <span>{audioEnabled ? 'Audio On' : 'Audio Muted'}</span>
             </button>
 
@@ -1188,7 +1189,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               <button
                 type="button"
                 onClick={handleBargeIn}
-                className="px-3.5 py-2 text-xs font-semibold bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold bg-[#FF9500] text-white rounded-full hover:bg-[#E08600] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               >
                 <Square className="w-3.5 h-3.5" />
                 <span>Interrupt (Barge-In)</span>
@@ -1200,7 +1201,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 type="button"
                 disabled={isEndingCall}
                 onClick={handleEndCall}
-                className="px-4 py-2 text-xs font-semibold bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-60 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold bg-[#FF3B30] text-white rounded-full hover:bg-[#E0352B] disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(255,59,48,0.28)]"
               >
                 <PhoneOff className="w-3.5 h-3.5" />
                 <span>{isEndingCall ? 'Ending...' : 'End Call'}</span>
@@ -1211,22 +1212,22 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
 
         {/* Live Waveform, Level Meter & Captions Surface when recording */}
         {isRecording && (
-          <div className="px-6 py-3 bg-slate-50 border-b border-slate-200 space-y-2">
+          <div className="px-5 sm:px-6 py-3 bg-[#F9F9FB] border-b border-black/[0.06] space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-semibold text-teal-800 whitespace-nowrap">
+                <span className="text-xs font-semibold text-[#0B847A] whitespace-nowrap">
                   {speechDetected ? 'Speech Detected' : 'Listening — Speak Now'}
                 </span>
                 <div className="flex items-center gap-1.5" aria-label="Microphone input level">
-                  <div className="w-20 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div className="w-20 h-1.5 bg-black/[0.08] rounded-full overflow-hidden">
                     <div
-                      className={`h-full transition-all duration-75 ${
-                        micLevelPct > 12 ? 'bg-teal-600' : 'bg-slate-400'
+                      className={`h-full rounded-full transition-all duration-75 ${
+                        micLevelPct > 12 ? 'bg-[#0B847A]' : 'bg-[#8E8E93]'
                       }`}
                       style={{ width: `${Math.max(4, micLevelPct)}%` }}
                     />
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500 tabular-nums w-8">
+                  <span className="text-[11px] font-mono text-[#6E6E73] tabular-nums w-8">
                     {micLevelPct}%
                   </span>
                 </div>
@@ -1237,22 +1238,18 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 width={380}
                 height={36}
                 data-testid="mic-waveform"
-                className="h-9 flex-1 min-w-[180px] max-w-md rounded border border-slate-200 bg-slate-50"
+                className="h-9 flex-1 min-w-[180px] max-w-md rounded-[10px] border border-black/[0.06] bg-white"
               />
 
-              <label className="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer whitespace-nowrap">
-                <input
-                  type="checkbox"
-                  checked={autoSendOnPause}
-                  onChange={(e) => setAutoSendOnPause(e.target.checked)}
-                  className="w-3.5 h-3.5 accent-teal-700 rounded"
-                />
-                <span>Auto-send on pause</span>
-              </label>
+              <IosSwitch
+                checked={autoSendOnPause}
+                onChange={setAutoSendOnPause}
+                label="Auto-send on pause"
+              />
             </div>
 
             {liveCaption && (
-              <p className="text-xs text-slate-700 font-medium truncate" data-testid="live-mic-caption">
+              <p className="text-xs text-[#1C1C1E] font-medium truncate" data-testid="live-mic-caption">
                 Hearing: &ldquo;{liveCaption}&rdquo;
               </p>
             )}
@@ -1261,15 +1258,15 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
 
         {/* Error or Status Notice */}
         {errorMsg && (
-          <div role="alert" className="px-6 py-3 bg-red-50 border-b border-red-200 text-xs text-red-800 flex items-center justify-between gap-3">
+          <div role="alert" className="px-5 sm:px-6 py-3 bg-red-50/90 border-b border-red-200/70 text-xs text-red-800 flex items-center justify-between gap-3">
             <span>{errorMsg}</span>
-            <button type="button" onClick={() => setErrorMsg(null)} className="text-red-700 font-medium underline shrink-0">
+            <button type="button" onClick={() => setErrorMsg(null)} className="text-red-700 font-semibold underline shrink-0">
               Dismiss
             </button>
           </div>
         )}
         {statusNote && !errorMsg && (
-          <div className="px-6 py-2.5 bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+          <div className="px-5 sm:px-6 py-2.5 bg-[#F2F2F7]/70 border-b border-black/[0.05] text-xs text-[#6E6E73]">
             {statusNote}
           </div>
         )}
@@ -1277,19 +1274,19 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
         {/* Transcript Stream */}
         <div
           data-testid="voice-transcript"
-          className="px-6 py-5 h-[400px] overflow-y-auto space-y-5 bg-white"
+          className="px-5 sm:px-6 py-5 h-[410px] overflow-y-auto space-y-4 bg-white"
         >
           {!session ? (
             <div className="h-full flex flex-col items-center justify-center text-center max-w-lg mx-auto">
-              <h3 className="text-base font-semibold text-slate-900">Ready for an incoming clinic call</h3>
-              <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              <h3 className="text-[17px] font-bold text-[#1C1C1E]">Ready for an incoming clinic call</h3>
+              <p className="text-sm text-[#6E6E73] mt-1.5 leading-relaxed">
                 Start a call to speak via microphone or use the quick caller scenarios below. Every clinic answer is grounded in the approved Knowledge Base, and every booking writes atomically to the database.
               </p>
               <button
                 type="button"
                 disabled={isStartingCall}
                 onClick={handleStartCall}
-                className="mt-5 px-5 py-2.5 text-sm font-semibold bg-teal-700 text-white rounded-lg hover:bg-teal-800 disabled:opacity-60 transition-colors inline-flex items-center gap-2 whitespace-nowrap"
+                className="mt-5 px-6 py-2.5 text-sm font-semibold bg-[#0B847A] text-white rounded-full hover:bg-[#096F66] disabled:opacity-60 inline-flex items-center gap-2 whitespace-nowrap shadow-[0_6px_20px_rgba(11,132,122,0.28)]"
               >
                 <Phone className="w-4 h-4" />
                 <span>{isStartingCall ? 'Connecting Call...' : 'Start Voice Call'}</span>
@@ -1298,29 +1295,29 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               {lastCallScribe && (
                 <div
                   data-testid="post-call-scribe"
-                  className="mt-6 w-full text-left bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs"
+                  className="mt-5 w-full text-left bg-[#F2F2F7]/85 border border-black/[0.05] rounded-[18px] p-4 space-y-2 text-xs ios-message-in"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-[#1C1C1E]">
                       Post-Call Scribe · {lastCallScribe.callId}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopyScribe(lastCallScribe)}
-                      className="px-2.5 py-1 font-medium bg-white border border-slate-200 rounded-md text-slate-700 hover:bg-slate-100 inline-flex items-center gap-1 whitespace-nowrap"
+                      className="px-3 py-1 font-medium bg-white border border-black/[0.08] rounded-full text-[#1C1C1E] hover:bg-[#F9F9FB] inline-flex items-center gap-1 whitespace-nowrap"
                     >
                       {copiedScribe ? <Check className="w-3 h-3 text-emerald-700" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedScribe ? 'Copied' : 'Copy Brief'}</span>
                     </button>
                   </div>
-                  <p className="text-slate-600">
-                    <span className="font-medium text-slate-800">Intent:</span> {lastCallScribe.primaryIntent}
+                  <p className="text-[#3A3A3C]">
+                    <span className="font-semibold text-[#1C1C1E]">Intent:</span> {lastCallScribe.primaryIntent}
                   </p>
-                  <p className="text-slate-600">
-                    <span className="font-medium text-slate-800">Verification &amp; Actions:</span>{' '}
+                  <p className="text-[#3A3A3C]">
+                    <span className="font-semibold text-[#1C1C1E]">Verification &amp; Actions:</span>{' '}
                     {lastCallScribe.verificationLabel} · {lastCallScribe.actionsTaken.join(', ')}
                   </p>
-                  <p className="text-teal-800 font-medium">{lastCallScribe.nextStep}</p>
+                  <p className="text-[#0B847A] font-semibold">{lastCallScribe.nextStep}</p>
                 </div>
               )}
             </div>
@@ -1331,10 +1328,10 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 return (
                   <div
                     key={turn.id}
-                    className={`flex flex-col ${isCaller ? 'items-end' : 'items-start'}`}
+                    className={`flex flex-col ios-message-in ${isCaller ? 'items-end' : 'items-start'}`}
                   >
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1 tabular-nums">
-                      <span className="font-medium text-slate-700">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#8E8E93] mb-1 px-1 tabular-nums">
+                      <span className="font-semibold text-[#6E6E73]">
                         {isCaller ? (session.customerName ?? 'Caller') : 'VeriVoice Agent'}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -1348,35 +1345,35 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                       {turn.modelUsed && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="font-mono text-[11px]">{turn.modelUsed}</span>
+                          <span className="font-mono">{turn.modelUsed}</span>
                         </>
                       )}
                       {turn.latency && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="font-mono text-[11px]">{turn.latency.totalFirstAudioMs} ms</span>
+                          <span className="font-mono">{turn.latency.totalFirstAudioMs} ms</span>
                         </>
                       )}
                       {turn.interrupted && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-amber-700 font-medium">Interrupted (Barge-In)</span>
+                          <span className="text-amber-700 font-semibold">Interrupted (Barge-In)</span>
                         </>
                       )}
                     </div>
 
                     <div
-                      className={`max-w-[85%] px-4 py-3 rounded-xl text-sm leading-relaxed ${
+                      className={`max-w-[85%] px-4 py-2.5 text-[14px] leading-relaxed ${
                         isCaller
-                          ? 'bg-slate-900 text-white'
-                          : 'bg-slate-50 text-slate-900 border border-slate-200'
+                          ? 'bg-[#0B847A] text-white rounded-[20px] rounded-br-[6px] shadow-[0_2px_8px_rgba(11,132,122,0.18)]'
+                          : 'bg-[#F2F2F7] text-[#1C1C1E] rounded-[20px] rounded-bl-[6px]'
                       }`}
                     >
                       {turn.text}
                     </div>
 
                     {turn.toolCalls && turn.toolCalls.length > 0 && (
-                      <div className="mt-1.5 text-xs text-slate-500 font-mono flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <div className="mt-1.5 px-1 text-[11px] text-[#6E6E73] font-mono flex flex-wrap items-center gap-x-3 gap-y-1">
                         {turn.toolCalls.map((tc) => (
                           <span key={tc.id}>
                             MCP {tc.toolName} ({tc.status} · {tc.durationMs}ms{tc.committedRecordId ? ` · ${tc.committedRecordId}` : ''})
@@ -1388,7 +1385,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 );
               })}
               {isSending && (
-                <div className="text-xs text-slate-500 font-mono">
+                <div className="text-xs text-[#6E6E73] font-mono px-1">
                   Agent thinking and verifying backend tools...
                 </div>
               )}
@@ -1398,7 +1395,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
         </div>
 
         {/* Caller Input & Mic Bar */}
-        <div className="px-5 sm:px-6 py-4 bg-slate-50 border-t border-slate-200 space-y-3">
+        <div className="px-5 sm:px-6 py-4 bg-[#F9F9FB] border-t border-black/[0.06] space-y-3">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -1411,13 +1408,13 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               onClick={handleToggleMicrophone}
               disabled={isSending || isStartingCall}
               aria-label={isRecording ? 'Stop microphone and send speech' : 'Speak using microphone'}
-              className={`min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                 isRecording
-                  ? 'bg-red-600 text-white hover:bg-red-700'
-                  : 'bg-white border border-slate-300 text-slate-800 hover:bg-slate-100'
+                  ? 'bg-[#FF3B30] text-white hover:bg-[#E0352B]'
+                  : 'bg-white border border-black/[0.09] text-[#1C1C1E] hover:bg-[#F2F2F7]'
               }`}
             >
-              {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-teal-700" />}
+              {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-[#0B847A]" />}
               <span>{isRecording ? 'Stop & Send' : 'Speak'}</span>
             </button>
 
@@ -1431,14 +1428,14 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               onChange={(e) => setInputText(e.target.value)}
               disabled={isSending || isStartingCall}
               placeholder="Speak with mic or type caller utterance (English or Hinglish)..."
-              className="order-first sm:order-none w-full sm:w-auto sm:flex-1 min-w-0 min-h-[40px] px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400"
+              className="order-first sm:order-none w-full sm:w-auto sm:flex-1 min-w-0 min-h-[40px] px-4 py-2 text-sm bg-white border border-black/[0.1] rounded-full text-[#1C1C1E] placeholder:text-[#8E8E93] focus:border-[#0B847A] focus:outline-none"
             />
 
             <button
               type="submit"
               disabled={isSending || isStartingCall || !inputText.trim()}
               aria-label="Send caller message"
-              className="min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-50 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold bg-[#0B847A] text-white hover:bg-[#096F66] disabled:opacity-45 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Send Turn</span>
@@ -1446,15 +1443,15 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
           </form>
 
           {/* Quick Test Utterances */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="text-xs text-slate-500 font-medium mr-1">Quick caller turns:</span>
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            <span className="text-xs text-[#6E6E73] font-medium mr-1">Quick caller turns:</span>
             {QUICK_CALLER_PROMPTS.map((preset) => (
               <button
                 key={preset.label}
                 type="button"
                 disabled={isSending || isStartingCall}
                 onClick={() => submitCallerText(preset.text)}
-                className="px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:border-teal-600 hover:text-teal-800 disabled:opacity-50 transition-colors whitespace-nowrap"
+                className="px-3 py-1.5 text-xs font-medium text-[#1C1C1E] bg-white border border-black/[0.08] rounded-full hover:border-[#0B847A] hover:text-[#0B847A] disabled:opacity-50 whitespace-nowrap"
               >
                 {preset.label}
               </button>
@@ -1464,82 +1461,68 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
       </section>
 
       {/* Right Inspector Column (4 cols) */}
-      <aside className="xl:col-span-4 space-y-5">
+      <aside className="xl:col-span-4 space-y-4">
         {/* Verification & Fault Injection Controls */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <div className="ios-card p-5 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">Caller Verification Gate</h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h3 className="text-sm font-bold text-[#1C1C1E]">Caller Verification Gate</h3>
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Server-enforced ownership via salted scrypt PIN
               </p>
             </div>
             {session?.verified ? (
-              <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
+              <ShieldCheck className="w-5 h-5 text-[#34C759] shrink-0" aria-hidden="true" />
             ) : (
-              <ShieldAlert className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
+              <ShieldAlert className="w-5 h-5 text-[#8E8E93] shrink-0" aria-hidden="true" />
             )}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 text-xs space-y-1.5">
+          <div className="pt-3 border-t border-black/[0.06] text-xs space-y-1.5">
             <div className="flex justify-between">
-              <span className="text-slate-500">Auth State</span>
-              <span className={session?.verified ? 'font-semibold text-emerald-700' : 'font-medium text-slate-700'}>
+              <span className="text-[#6E6E73]">Auth State</span>
+              <span className={session?.verified ? 'font-semibold text-emerald-700' : 'font-medium text-[#1C1C1E]'}>
                 {session?.verified ? 'Verified Session' : 'Awaiting Phone + PIN'}
               </span>
             </div>
             <div className="flex justify-between tabular-nums">
-              <span className="text-slate-500">Caller Record</span>
-              <span className="font-mono text-slate-800">
+              <span className="text-[#6E6E73]">Caller Record</span>
+              <span className="font-mono text-[#1C1C1E]">
                 {session?.verified ? `${session.customerId} · ${session.customerPhoneMasked}` : 'Not bound'}
               </span>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-100">
-            <h4 className="text-xs font-semibold text-slate-900 mb-2">Chaos & Fault Injection (Live Demo)</h4>
-            <div className="space-y-2.5 text-xs">
-              <label className="flex items-center justify-between gap-3 cursor-pointer">
-                <span className="text-slate-700">Simulate slot contention (T04)</span>
-                <input
-                  type="checkbox"
-                  checked={faults.simulateSlotContention}
-                  onChange={() => handleToggleFault('simulateSlotContention')}
-                  className="w-4 h-4 accent-teal-700 rounded"
-                />
-              </label>
-              <label className="flex items-center justify-between gap-3 cursor-pointer">
-                <span className="text-slate-700">Simulate booking timeout (T09)</span>
-                <input
-                  type="checkbox"
-                  checked={faults.simulateApiTimeout}
-                  onChange={() => handleToggleFault('simulateApiTimeout')}
-                  className="w-4 h-4 accent-teal-700 rounded"
-                />
-              </label>
-              <label className="flex items-center justify-between gap-3 cursor-pointer">
-                <span className="text-slate-700">Human desk unavailable (T08)</span>
-                <input
-                  type="checkbox"
-                  checked={faults.humanAgentUnavailable}
-                  onChange={() => handleToggleFault('humanAgentUnavailable')}
-                  className="w-4 h-4 accent-teal-700 rounded"
-                />
-              </label>
-            </div>
+          <div className="pt-3 border-t border-black/[0.06] space-y-1.5">
+            <h4 className="text-xs font-bold text-[#1C1C1E] mb-2">Chaos &amp; Fault Injection (Live Demo)</h4>
+            <IosSwitch
+              checked={faults.simulateSlotContention}
+              onChange={() => handleToggleFault('simulateSlotContention')}
+              label="Simulate slot contention (T04)"
+            />
+            <IosSwitch
+              checked={faults.simulateApiTimeout}
+              onChange={() => handleToggleFault('simulateApiTimeout')}
+              label="Simulate booking timeout (T09)"
+            />
+            <IosSwitch
+              checked={faults.humanAgentUnavailable}
+              onChange={() => handleToggleFault('humanAgentUnavailable')}
+              label="Human desk unavailable (T08)"
+            />
           </div>
         </div>
 
         {/* Live Clinical Triage & Prep Brief */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3" data-testid="triage-brief-card">
+        <div className="ios-card p-5 space-y-3" data-testid="triage-brief-card">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900">Clinical Triage &amp; Prep Brief</h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h3 className="text-sm font-bold text-[#1C1C1E]">Clinical Triage &amp; Prep Brief</h3>
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Auto-classifies symptoms, red flags &amp; specialist match
               </p>
             </div>
-            <Stethoscope className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <Stethoscope className="w-4 h-4 text-[#0B847A] shrink-0 mt-0.5" aria-hidden="true" />
           </div>
 
           <form onSubmit={handleRunManualTriage} className="flex items-center gap-2">
@@ -1552,27 +1535,27 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               value={triageQuery}
               onChange={(e) => setTriageQuery(e.target.value)}
               placeholder="Check symptoms (e.g. fever, rash, palpitations)..."
-              className="flex-1 min-w-0 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400"
+              className="ios-input flex-1 min-w-0 px-3.5 py-2 text-xs placeholder:text-[#8E8E93]"
             />
             <button
               type="submit"
               disabled={assessingTriage || !triageQuery.trim()}
-              className="px-3 py-1.5 text-xs font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="px-3.5 py-2 text-xs font-semibold bg-[#1C1C1E] text-white rounded-full hover:bg-[#2C2C2E] disabled:opacity-45 whitespace-nowrap shrink-0"
             >
               {assessingTriage ? 'Checking...' : 'Assess'}
             </button>
           </form>
 
           {activeTriage ? (
-            <div className="pt-3 border-t border-slate-100 space-y-2 text-xs">
+            <div className="pt-3 border-t border-black/[0.06] space-y-2.5 text-xs ios-message-in">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-[#1C1C1E]">
                   {activeTriage.specialty} · {activeTriage.recommendedDoctor}
                 </span>
                 <span
                   className={`font-semibold whitespace-nowrap ${
                     activeTriage.acuity === 'emergency'
-                      ? 'text-red-700'
+                      ? 'text-[#FF3B30]'
                       : activeTriage.acuity === 'priority'
                         ? 'text-amber-700'
                         : 'text-emerald-700'
@@ -1585,11 +1568,11 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                       : 'Routine Care'}
                 </span>
               </div>
-              <p className="text-slate-600 leading-relaxed">{activeTriage.rationale}</p>
+              <p className="text-[#3A3A3C] leading-relaxed">{activeTriage.rationale}</p>
 
               {activeTriage.matchingSlotId && (
-                <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-teal-800 font-medium">
+                <div className="pt-2.5 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[#0B847A] font-semibold">
                     Match: {activeTriage.matchingSlotLabel}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -1597,7 +1580,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                       type="button"
                       disabled={holdingSlotId === activeTriage.matchingSlotId}
                       onClick={() => handleHoldSuggestedSlot(activeTriage.matchingSlotId!)}
-                      className="px-2.5 py-1 text-[11px] font-medium border border-slate-200 rounded-md text-slate-700 hover:border-teal-600 hover:text-teal-800 inline-flex items-center gap-1 whitespace-nowrap"
+                      className="px-3 py-1.5 text-[11px] font-medium bg-[#F2F2F7] rounded-full text-[#1C1C1E] hover:bg-[#E5E5EA] inline-flex items-center gap-1 whitespace-nowrap"
                     >
                       <Clock className="w-3 h-3" />
                       <span>{holdingSlotId === activeTriage.matchingSlotId ? 'Holding...' : 'Hold 2m'}</span>
@@ -1610,7 +1593,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                           `Please propose or book ${activeTriage.matchingSlotId} with ${activeTriage.recommendedDoctor}.`
                         )
                       }
-                      className="px-2.5 py-1 text-[11px] font-semibold bg-teal-700 text-white rounded-md hover:bg-teal-800 disabled:opacity-50 whitespace-nowrap"
+                      className="px-3 py-1.5 text-[11px] font-semibold bg-[#0B847A] text-white rounded-full hover:bg-[#096F66] disabled:opacity-45 whitespace-nowrap"
                     >
                       Propose Slot
                     </button>
@@ -1619,7 +1602,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               )}
 
               {activeTriage.prepChecklist.length > 0 && (
-                <ul className="pt-2 border-t border-slate-100 space-y-1 text-slate-600 list-disc pl-4">
+                <ul className="pt-2.5 border-t border-black/[0.06] space-y-1 text-[#3A3A3C] list-disc pl-4">
                   {activeTriage.prepChecklist.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
@@ -1627,41 +1610,41 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               )}
             </div>
           ) : (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6E6E73]">
               Updates automatically when a caller mentions symptoms during a live call.
             </p>
           )}
         </div>
 
         {/* Turn Latency Breakdown */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="ios-card p-5">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-semibold text-slate-900">Turn Latency Budget</h3>
-            <span className="text-xs font-mono text-slate-500 tabular-nums">Target &lt; 2,000 ms</span>
+            <h3 className="text-sm font-bold text-[#1C1C1E]">Turn Latency Budget</h3>
+            <span className="text-xs font-mono text-[#6E6E73] tabular-nums">Target &lt; 2,000 ms</span>
           </div>
 
           {latestAgentTurn?.latency ? (
             <div className="space-y-2.5 text-xs tabular-nums">
               <div className="flex justify-between">
-                <span className="text-slate-500">Speech-to-Text (STT)</span>
-                <span className="font-mono text-slate-800">{latestAgentTurn.latency.sttMs} ms</span>
+                <span className="text-[#6E6E73]">Speech-to-Text (STT)</span>
+                <span className="font-mono text-[#1C1C1E]">{latestAgentTurn.latency.sttMs} ms</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Gemini Reasoning ({latestAgentTurn.modelUsed})</span>
-                <span className="font-mono text-slate-800">{latestAgentTurn.latency.llmMs} ms</span>
+                <span className="text-[#6E6E73]">Gemini Reasoning ({latestAgentTurn.modelUsed})</span>
+                <span className="font-mono text-[#1C1C1E]">{latestAgentTurn.latency.llmMs} ms</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">MCP Tool & DB Execution</span>
-                <span className="font-mono text-slate-800">{latestAgentTurn.latency.toolMs} ms</span>
+                <span className="text-[#6E6E73]">MCP Tool &amp; DB Execution</span>
+                <span className="font-mono text-[#1C1C1E]">{latestAgentTurn.latency.toolMs} ms</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">
+                <span className="text-[#6E6E73]">
                   TTS First Audio {latestAgentTurn.audioCached ? '(Cached)' : '(Gemini TTS)'}
                 </span>
-                <span className="font-mono text-slate-800">{latestAgentTurn.latency.ttsFirstByteMs} ms</span>
+                <span className="font-mono text-[#1C1C1E]">{latestAgentTurn.latency.ttsFirstByteMs} ms</span>
               </div>
-              <div className="pt-2.5 border-t border-slate-200 flex justify-between font-semibold">
-                <span className="text-slate-900">Total First-Audio Latency</span>
+              <div className="pt-2.5 border-t border-black/[0.06] flex justify-between font-semibold">
+                <span className="text-[#1C1C1E]">Total First-Audio Latency</span>
                 <span
                   className={`font-mono ${
                     latestAgentTurn.latency.totalFirstAudioMs <= 2000 ? 'text-emerald-700' : 'text-amber-700'
@@ -1672,44 +1655,44 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               </div>
             </div>
           ) : (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6E6E73]">
               Start a call and send a turn to measure live STT, LLM, MCP tool, and TTS timing.
             </p>
           )}
         </div>
 
         {/* Live MCP Tool Call Trace */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="ios-card p-5">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-semibold text-slate-900">Live MCP Tool Trace</h3>
-            <span className="text-xs font-mono text-slate-500 tabular-nums">{allToolTraces.length} calls</span>
+            <h3 className="text-sm font-bold text-[#1C1C1E]">Live MCP Tool Trace</h3>
+            <span className="text-xs font-mono text-[#6E6E73] tabular-nums">{allToolTraces.length} calls</span>
           </div>
 
           {allToolTraces.length === 0 ? (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6E6E73]">
               Tool calls executed through the JSON-RPC 2.0 MCP layer will appear here with committed record IDs.
             </p>
           ) : (
-            <div className="divide-y divide-slate-100 max-h-60 overflow-y-auto">
+            <div className="divide-y divide-black/[0.06] max-h-60 overflow-y-auto">
               {[...allToolTraces].reverse().map((tc) => (
                 <div key={tc.id} className="py-2.5 first:pt-0 last:pb-0 text-xs">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-semibold text-slate-900">{tc.toolName}</span>
+                    <span className="font-mono font-semibold text-[#1C1C1E]">{tc.toolName}</span>
                     <span
                       className={`font-mono ${
                         tc.status === 'success'
                           ? 'text-emerald-700'
                           : tc.status === 'forbidden'
-                            ? 'text-red-700'
+                            ? 'text-[#FF3B30]'
                             : 'text-amber-700'
                       }`}
                     >
                       {tc.status} · {tc.durationMs}ms
                     </span>
                   </div>
-                  <p className="text-slate-600 mt-0.5">{tc.resultSummary}</p>
+                  <p className="text-[#3A3A3C] mt-0.5">{tc.resultSummary}</p>
                   {tc.committedRecordId && (
-                    <p className="font-mono text-[11px] text-teal-800 mt-0.5">
+                    <p className="font-mono text-[11px] text-[#0B847A] mt-0.5">
                       Committed Record: {tc.committedRecordId}
                     </p>
                   )}

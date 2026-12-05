@@ -176,19 +176,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-slate-900/40"
+      className="fixed inset-0 z-50 flex items-end sm:items-start justify-center sm:pt-[12vh] sm:px-4 bg-black/30 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Operator Command Palette"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
+        className="w-full sm:max-w-xl bg-white/95 backdrop-blur-2xl border border-black/[0.08] rounded-t-[24px] sm:rounded-[22px] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.28)] overflow-hidden ios-message-in"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        <div className="px-4 py-3 border-b border-slate-200 flex items-center gap-3">
-          <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+        <div className="w-9 h-1 rounded-full bg-slate-300 mx-auto mt-2.5 sm:hidden" aria-hidden="true" />
+        <div className="px-4 py-3.5 border-b border-black/[0.06] flex items-center gap-3">
+          <Search className="w-4 h-4 text-[#0B847A] shrink-0" aria-hidden="true" />
           <label htmlFor="command-palette-input" className="sr-only">
             Search tabs, actions, appointments, or slots
           </label>
@@ -201,22 +202,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               setQuery(e.target.value);
               setSelectedIdx(0);
             }}
-            placeholder="Type a view, action, appointment (APT-), or slot (SLOT-)..."
-            className="flex-1 min-w-0 text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
+            placeholder="Spotlight Search: view, action, APT-, or SLOT-..."
+            className="flex-1 min-w-0 text-sm text-[#1C1C1E] placeholder:text-[#8E8E93] bg-transparent focus:outline-none"
           />
           <button
             type="button"
             aria-label="Close command palette"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md"
+            className="w-7 h-7 flex items-center justify-center rounded-full bg-black/[0.05] text-[#6E6E73] hover:bg-black/[0.09] hover:text-[#1C1C1E]"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+        <div className="max-h-80 overflow-y-auto divide-y divide-black/[0.05]">
           {filtered.length === 0 ? (
-            <div className="px-5 py-8 text-center text-xs text-slate-500">
+            <div className="px-5 py-10 text-center text-xs text-[#6E6E73]">
               No matching commands, appointments, or slots for &ldquo;{query}&rdquo;.
             </div>
           ) : (
@@ -230,28 +231,34 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 }}
                 onMouseEnter={() => setSelectedIdx(idx)}
                 className={`w-full px-4 py-3 text-left flex items-center justify-between gap-3 transition-colors ${
-                  idx === selectedIdx ? 'bg-teal-50' : 'hover:bg-slate-50'
+                  idx === selectedIdx ? 'bg-[#0B847A]/10' : 'hover:bg-black/[0.03]'
                 }`}
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="font-mono text-[11px] text-slate-400">{item.group}</span>
-                    <span className="font-semibold text-slate-900 truncate">{item.label}</span>
+                    <span className="font-medium text-[11px] text-[#8E8E93]">{item.group}</span>
+                    <span className="text-[#C7C7CC]" aria-hidden="true">·</span>
+                    <span className="font-semibold text-[#1C1C1E] truncate">{item.label}</span>
                   </div>
-                  <p className="text-xs text-slate-500 mt-0.5 truncate">{item.detail}</p>
+                  <p className="text-xs text-[#6E6E73] mt-0.5 truncate">{item.detail}</p>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+                <ArrowRight
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    idx === selectedIdx ? 'text-[#0B847A]' : 'text-[#C7C7CC]'
+                  }`}
+                  aria-hidden="true"
+                />
               </button>
             ))
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+        <div className="px-4 py-2.5 bg-[#F2F2F7]/80 border-t border-black/[0.06] flex items-center justify-between text-[11px] text-[#6E6E73]">
           <span className="inline-flex items-center gap-1.5">
             <Terminal className="w-3 h-3" aria-hidden="true" />
-            <span>Up/Down to navigate · Enter to execute · Esc to close</span>
+            <span>Up/Down navigate · Return run · Esc dismiss</span>
           </span>
-          <span className="font-mono">{filtered.length} commands</span>
+          <span className="font-mono tabular-nums">{filtered.length} items</span>
         </div>
       </div>
     </div>
