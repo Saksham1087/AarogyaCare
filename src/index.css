@@ -1,48 +1,121 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-}
-
 :root {
-  --vv-canvas: #f8fafc;
-  --vv-surface: #ffffff;
-  --vv-surface-subtle: #f1f5f9;
-  --vv-border: #e2e8f0;
-  --vv-input-border: #cbd5e1;
-  --vv-text: #0f172a;
-  --vv-glass: rgba(255, 255, 255, 0.9);
-  --vv-accent: #0f766e;
-  --vv-accent-ring: rgba(15, 118, 110, 0.14);
+  --token-canvas: #F2F6F5;
+  --token-surface: #FFFFFF;
+  --token-surface-subtle: #E7EFED;
+  --token-ink: #14232B;
+  --token-slate: #52646D;
+  --token-hairline: #D4DFDD;
+  --token-input-border: #B6C6C4;
+  --token-teal: #0B6B63;
+  --token-teal-hover: #08554E;
+  --token-teal-text: #0B6B63;
+  --token-teal-fg: #FFFFFF;
+  --token-teal-soft: #E3F2F0;
+  --token-marigold: #E8A317;
+  --token-marigold-ink: #14232B;
+  --token-marigold-soft: #FDF3DC;
+  --token-alert: #B93229;
+  --token-alert-hover: #9B271F;
+  --token-alert-text: #B93229;
+  --token-alert-fg: #FFFFFF;
+  --token-alert-soft: #FCECEB;
+  --token-backdrop: rgba(20, 35, 43, 0.42);
+  --token-shadow-float: 0 10px 28px rgba(20, 35, 43, 0.14);
 }
 
 .dark {
-  --vv-canvas: #0b1117;
-  --vv-surface: #121a24;
-  --vv-surface-subtle: #182330;
-  --vv-border: #1e293b;
-  --vv-input-border: #334155;
-  --vv-text: #f1f5f9;
-  --vv-glass: rgba(18, 26, 36, 0.88);
-  --vv-accent: #14b8a6;
-  --vv-accent-ring: rgba(20, 184, 166, 0.22);
+  --token-canvas: #0E161B;
+  --token-surface: #152128;
+  --token-surface-subtle: #1D2C35;
+  --token-ink: #EEF4F3;
+  --token-slate: #A3B5BD;
+  --token-hairline: #283A44;
+  --token-input-border: #3D5461;
+  --token-teal: #0B6B63;
+  --token-teal-hover: #0E8178;
+  --token-teal-text: #4FD1C5;
+  --token-teal-fg: #FFFFFF;
+  --token-teal-soft: #133431;
+  --token-marigold: #E8A317;
+  --token-marigold-ink: #14232B;
+  --token-marigold-soft: #31250B;
+  --token-alert: #B93229;
+  --token-alert-hover: #CE3B31;
+  --token-alert-text: #F28B82;
+  --token-alert-fg: #FFFFFF;
+  --token-alert-soft: #361816;
+  --token-backdrop: rgba(5, 10, 14, 0.68);
+  --token-shadow-float: 0 14px 34px rgba(0, 0, 0, 0.48);
+}
+
+@theme {
+  --font-display: "Anek Latin", "Anek Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next", "Anek Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--token-canvas);
+  --color-surface: var(--token-surface);
+  --color-surface-subtle: var(--token-surface-subtle);
+  --color-ink: var(--token-ink);
+  --color-slate: var(--token-slate);
+  --color-hairline: var(--token-hairline);
+  --color-input-border: var(--token-input-border);
+  --color-teal: var(--token-teal);
+  --color-teal-hover: var(--token-teal-hover);
+  --color-teal-text: var(--token-teal-text);
+  --color-teal-fg: var(--token-teal-fg);
+  --color-teal-soft: var(--token-teal-soft);
+  --color-marigold: var(--token-marigold);
+  --color-marigold-ink: var(--token-marigold-ink);
+  --color-marigold-soft: var(--token-marigold-soft);
+  --color-alert: var(--token-alert);
+  --color-alert-hover: var(--token-alert-hover);
+  --color-alert-text: var(--token-alert-text);
+  --color-alert-fg: var(--token-alert-fg);
+  --color-alert-soft: var(--token-alert-soft);
+  --color-backdrop: var(--token-backdrop);
+
+  /* Calm front-desk scale: 13 / 15 / 17 / 22 / 28px (nothing below 13px) */
+  --text-xs: 13px;
+  --text-xs--line-height: 1.4;
+  --text-sm: 13px;
+  --text-sm--line-height: 1.45;
+  --text-base: 15px;
+  --text-base--line-height: 1.55;
+  --text-lg: 17px;
+  --text-lg--line-height: 1.4;
+  --text-xl: 22px;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 28px;
+  --text-2xl--line-height: 1.2;
+
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-modal: 16px;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: var(--vv-text);
-    background-color: var(--vv-canvas);
+    font-size: 16px;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
     -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.01em;
-    word-spacing: 0.03em;
     text-wrap: balance;
   }
 
@@ -50,32 +123,33 @@
   .dark h2,
   .dark h3,
   .dark h4 {
-    letter-spacing: -0.005em;
+    letter-spacing: 0.005em;
   }
 
   button,
   [role="button"],
   [role="switch"] {
     transition:
-      transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-      color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   button:not(:disabled):active,
   [role="switch"]:not(:disabled):active {
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
 
   button:focus-visible,
   [role="switch"]:focus-visible,
+  [role="tab"]:focus-visible,
   a:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--vv-accent);
+    outline: 2px solid var(--color-teal-text);
     outline-offset: 2px;
   }
 }
@@ -84,78 +158,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Clean single-elevation architectural SaaS surface primitives */
-.ios-card {
-  background-color: var(--vv-surface);
-  border-radius: 14px;
-  border: 1px solid var(--vv-border);
-  transition:
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ios-glass-bar {
-  background-color: var(--vv-glass);
-  backdrop-filter: saturate(140%) blur(12px);
-  -webkit-backdrop-filter: saturate(140%) blur(12px);
-  border-color: var(--vv-border);
-  transition:
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ios-glass-sidebar {
-  background-color: var(--vv-surface);
-  border-color: var(--vv-border);
-}
-
-.ios-segmented {
-  background-color: var(--vv-surface-subtle);
-  border-radius: 9px;
-  padding: 3px;
-}
-
-.ios-segmented-item-active {
-  background-color: var(--vv-surface);
-  color: var(--vv-text);
-  border-radius: 7px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-}
-
-.dark .ios-segmented-item-active {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-}
-
-.ios-input {
-  background-color: var(--vv-surface);
-  border: 1px solid var(--vv-input-border);
-  border-radius: 10px;
-  color: var(--vv-text);
-  transition:
-    border-color 140ms ease,
-    box-shadow 140ms ease,
-    background-color 160ms ease;
-}
-
-.ios-input:focus {
-  border-color: var(--vv-accent);
-  box-shadow: 0 0 0 3px var(--vv-accent-ring);
-  outline: none;
-}
-
-@keyframes iosMessageIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.ios-message-in {
-  animation: iosMessageIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+.shadow-float {
+  box-shadow: var(--token-shadow-float);
 }
 
 @keyframes equalizerBar {
@@ -177,5 +181,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

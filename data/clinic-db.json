@@ -28,90 +28,90 @@
   "slots": [
     {
       "id": "SLOT-01",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "timeLabel": "10:00 AM",
-      "startsAt": "2026-12-04T10:00:00+05:30",
+      "startsAt": "2026-12-05T10:00:00+05:30",
       "doctor": "Dr. Meera Nair",
       "specialty": "General Medicine",
       "status": "booked"
     },
     {
       "id": "SLOT-02",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "timeLabel": "11:30 AM",
-      "startsAt": "2026-12-04T11:30:00+05:30",
+      "startsAt": "2026-12-05T11:30:00+05:30",
       "doctor": "Dr. Meera Nair",
       "specialty": "General Medicine",
       "status": "available"
     },
     {
       "id": "SLOT-03",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "timeLabel": "02:00 PM",
-      "startsAt": "2026-12-04T14:00:00+05:30",
+      "startsAt": "2026-12-05T14:00:00+05:30",
       "doctor": "Dr. Rohan Kulkarni",
       "specialty": "Cardiology",
       "status": "available"
     },
     {
       "id": "SLOT-04",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "timeLabel": "04:30 PM",
-      "startsAt": "2026-12-04T16:30:00+05:30",
+      "startsAt": "2026-12-05T16:30:00+05:30",
       "doctor": "Dr. Ananya Deshmukh",
       "specialty": "Dermatology",
       "status": "available"
     },
     {
       "id": "SLOT-05",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "timeLabel": "06:00 PM",
-      "startsAt": "2026-12-04T18:00:00+05:30",
+      "startsAt": "2026-12-05T18:00:00+05:30",
       "doctor": "Dr. Meera Nair",
       "specialty": "General Medicine",
       "status": "available"
     },
     {
       "id": "SLOT-06",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "timeLabel": "09:30 AM",
-      "startsAt": "2026-12-05T09:30:00+05:30",
+      "startsAt": "2026-12-06T09:30:00+05:30",
       "doctor": "Dr. Meera Nair",
       "specialty": "General Medicine",
       "status": "available"
     },
     {
       "id": "SLOT-07",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "timeLabel": "11:00 AM",
-      "startsAt": "2026-12-05T11:00:00+05:30",
+      "startsAt": "2026-12-06T11:00:00+05:30",
       "doctor": "Dr. Rohan Kulkarni",
       "specialty": "Cardiology",
       "status": "booked"
     },
     {
       "id": "SLOT-08",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "timeLabel": "01:00 PM",
-      "startsAt": "2026-12-05T13:00:00+05:30",
+      "startsAt": "2026-12-06T13:00:00+05:30",
       "doctor": "Dr. Ananya Deshmukh",
       "specialty": "Dermatology",
       "status": "available"
     },
     {
       "id": "SLOT-09",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "timeLabel": "03:30 PM",
-      "startsAt": "2026-12-05T15:30:00+05:30",
+      "startsAt": "2026-12-06T15:30:00+05:30",
       "doctor": "Dr. Meera Nair",
       "specialty": "General Medicine",
       "status": "available"
     },
     {
       "id": "SLOT-10",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "timeLabel": "05:30 PM",
-      "startsAt": "2026-12-05T17:30:00+05:30",
+      "startsAt": "2026-12-06T17:30:00+05:30",
       "doctor": "Dr. Rohan Kulkarni",
       "specialty": "Cardiology",
       "status": "available"
@@ -124,16 +124,16 @@
       "customerName": "Priya Sharma",
       "customerPhoneMasked": "***-4102",
       "slotId": "SLOT-01",
-      "startsAt": "2026-12-04T10:00:00+05:30",
-      "date": "2026-12-04",
+      "startsAt": "2026-12-05T10:00:00+05:30",
+      "date": "2026-12-05",
       "timeLabel": "10:00 AM",
       "doctor": "Dr. Meera Nair",
       "specialty": "General Medicine",
       "reason": "Annual routine health checkup",
       "status": "confirmed",
       "idempotencyKey": "seed-apt-2001",
-      "createdAt": "2026-12-04T22:08:15.469Z",
-      "updatedAt": "2026-12-04T22:08:15.469Z"
+      "createdAt": "2026-12-05T06:16:59.075Z",
+      "updatedAt": "2026-12-05T06:16:59.075Z"
     },
     {
       "id": "APT-2002",
@@ -141,995 +141,23 @@
       "customerName": "Arjun Mehta",
       "customerPhoneMasked": "***-5518",
       "slotId": "SLOT-07",
-      "startsAt": "2026-12-05T11:00:00+05:30",
-      "date": "2026-12-05",
+      "startsAt": "2026-12-06T11:00:00+05:30",
+      "date": "2026-12-06",
       "timeLabel": "11:00 AM",
       "doctor": "Dr. Rohan Kulkarni",
       "specialty": "Cardiology",
       "reason": "Blood pressure follow-up",
       "status": "confirmed",
       "idempotencyKey": "seed-apt-2002",
-      "createdAt": "2026-12-04T22:08:15.469Z",
-      "updatedAt": "2026-12-04T22:08:15.469Z"
+      "createdAt": "2026-12-05T06:16:59.075Z",
+      "updatedAt": "2026-12-05T06:16:59.075Z"
     }
   ],
   "callLogs": [
     {
-      "id": "CALL-3952",
-      "startedAt": "2026-12-05T05:34:51.091Z",
-      "channel": "browser-webrtc",
-      "verified": false,
-      "outcome": "resolved",
-      "verifiedBackendResolution": true,
-      "falseConfirmationDetected": false,
-      "hallucinationDetected": false,
-      "bargeInCount": 0,
-      "turns": [
-        {
-          "id": "turn-69052",
-          "role": "agent",
-          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
-          "timestamp": "2026-12-05T05:34:51.091Z",
-          "modelUsed": "cached-phrase",
-          "audioCached": true,
-          "latency": {
-            "sttMs": 0,
-            "llmMs": 0,
-            "toolMs": 0,
-            "ttsFirstByteMs": 18,
-            "totalFirstAudioMs": 18
-          },
-          "cost": {
-            "sttUsd": 0,
-            "llmUsd": 0,
-            "ttsUsd": 0,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.0004,
-            "llmInputTokens": 0,
-            "llmOutputTokens": 0,
-            "tokensSavedByCompression": 0,
-            "promptCached": false,
-            "ttsChars": 156,
-            "ttsCached": true,
-            "modelUsed": "gemini-3.1-flash-lite"
-          }
-        },
-        {
-          "id": "turn-18893",
-          "role": "caller",
-          "text": "What are your clinic timings on Sunday?",
-          "timestamp": "2026-12-05T05:34:51.424Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-21678",
-          "role": "agent",
-          "text": "Aarogya Care Clinic is open on Sundays for morning consultations only, from 9:30 AM to 1:00 PM IST.",
-          "timestamp": "2026-12-05T05:34:52.354Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 924,
-            "toolMs": 2,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 1226
-          },
-          "cost": {
-            "sttUsd": 0.000226,
-            "llmUsd": 0.000122,
-            "ttsUsd": 0.001485,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.002233,
-            "llmInputTokens": 1506,
-            "llmOutputTokens": 31,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 99,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-70336",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "What are your clinic timings on Sunday?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-01: Clinic Business Hours",
-              "timestamp": "2026-12-05T05:34:51.426Z"
-            }
-          ]
-        }
-      ],
-      "totalCostUsd": 0.002633,
-      "avgTurnLatencyMs": 1226,
-      "p95TurnLatencyMs": 1226,
-      "summary": "What are your clinic timings on Sunday?"
-    },
-    {
-      "id": "CALL-9876",
-      "startedAt": "2026-12-05T05:33:41.429Z",
-      "channel": "browser-webrtc",
-      "verified": false,
-      "outcome": "resolved",
-      "verifiedBackendResolution": true,
-      "falseConfirmationDetected": false,
-      "hallucinationDetected": false,
-      "bargeInCount": 0,
-      "turns": [
-        {
-          "id": "turn-26444",
-          "role": "agent",
-          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
-          "timestamp": "2026-12-05T05:33:41.429Z",
-          "modelUsed": "cached-phrase",
-          "audioCached": true,
-          "latency": {
-            "sttMs": 0,
-            "llmMs": 0,
-            "toolMs": 0,
-            "ttsFirstByteMs": 18,
-            "totalFirstAudioMs": 18
-          },
-          "cost": {
-            "sttUsd": 0,
-            "llmUsd": 0,
-            "ttsUsd": 0,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.0004,
-            "llmInputTokens": 0,
-            "llmOutputTokens": 0,
-            "tokensSavedByCompression": 0,
-            "promptCached": false,
-            "ttsChars": 156,
-            "ttsCached": true,
-            "modelUsed": "gemini-3.1-flash-lite"
-          }
-        },
-        {
-          "id": "turn-86320",
-          "role": "caller",
-          "text": "I have had a skin rash and itching for 3 days, which doctor should I see?",
-          "timestamp": "2026-12-05T05:33:42.278Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-56811",
-          "role": "agent",
-          "text": "For a skin rash and itching, you should see our dermatologist, Dr. Ananya Deshmukh. The consultation fee is INR 800, and please remember to avoid applying medicated creams right before your visit and be ready to note when the symptoms first appeared. Would you like me to check available slots for Dr. Deshmukh?",
-          "timestamp": "2026-12-05T05:33:43.544Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 1257,
-            "toolMs": 6,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 1563
-          },
-          "cost": {
-            "sttUsd": 0.000516,
-            "llmUsd": 0.000198,
-            "ttsUsd": 0.004665,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.005779,
-            "llmInputTokens": 2364,
-            "llmOutputTokens": 70,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 311,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-21936",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "I have had a skin rash and itching for 3 days, which doctor should I see?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-02: Doctors and Specialties",
-              "timestamp": "2026-12-05T05:33:42.279Z"
-            },
-            {
-              "id": "tc-41272",
-              "toolName": "list_slots",
-              "viaMcp": true,
-              "argsMasked": {},
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Found 8 available slots",
-              "timestamp": "2026-12-05T05:33:42.279Z"
-            },
-            {
-              "id": "tc-33433",
-              "toolName": "triage_symptoms",
-              "viaMcp": true,
-              "argsMasked": {
-                "symptoms": "I have had a skin rash and itching for 3 days, which doctor should I see?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Triage: ROUTINE · Dermatology · SLOT-04",
-              "timestamp": "2026-12-05T05:33:42.280Z"
-            }
-          ]
-        }
-      ],
-      "totalCostUsd": 0.006179,
-      "avgTurnLatencyMs": 1563,
-      "p95TurnLatencyMs": 1563,
-      "triageBrief": {
-        "acuity": "routine",
-        "specialty": "Dermatology",
-        "recommendedDoctor": "Dr. Ananya Deshmukh",
-        "redFlagsDetected": [],
-        "rationale": "Skin / allergic symptom matched to senior Dermatology specialist.",
-        "prepChecklist": [
-          "Avoid applying medicated creams right before the exam.",
-          "Note when the rash or irritation first appeared."
-        ],
-        "matchingSlotId": "SLOT-04",
-        "matchingSlotLabel": "SLOT-04 · 2026-12-04 04:30 PM",
-        "suggestedAction": "Offer SLOT-04 (2026-12-04 at 04:30 PM with Dr. Ananya Deshmukh)",
-        "assessedAt": "2026-12-05T05:33:42.280Z"
-      },
-      "summary": "I have had a skin rash and itching for 3 days, which doctor should I see?"
-    },
-    {
-      "id": "CALL-8129",
-      "startedAt": "2026-12-05T05:21:52.418Z",
-      "channel": "browser-webrtc",
-      "verified": false,
-      "outcome": "resolved",
-      "verifiedBackendResolution": true,
-      "falseConfirmationDetected": false,
-      "hallucinationDetected": false,
-      "bargeInCount": 0,
-      "turns": [
-        {
-          "id": "turn-66625",
-          "role": "agent",
-          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
-          "timestamp": "2026-12-05T05:21:52.418Z",
-          "modelUsed": "cached-phrase",
-          "audioCached": true,
-          "latency": {
-            "sttMs": 0,
-            "llmMs": 0,
-            "toolMs": 0,
-            "ttsFirstByteMs": 18,
-            "totalFirstAudioMs": 18
-          },
-          "cost": {
-            "sttUsd": 0,
-            "llmUsd": 0,
-            "ttsUsd": 0,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.0004,
-            "llmInputTokens": 0,
-            "llmOutputTokens": 0,
-            "tokensSavedByCompression": 0,
-            "promptCached": false,
-            "ttsChars": 156,
-            "ttsCached": true,
-            "modelUsed": "gemini-3.1-flash-lite"
-          }
-        },
-        {
-          "id": "turn-81454",
-          "role": "caller",
-          "text": "I want to check clinic hours and doctors available tomorrow",
-          "timestamp": "2026-12-05T05:21:52.821Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-23967",
-          "role": "agent",
-          "text": "Aarogya Care Clinic is open tomorrow, December 6th, from 9:00 AM to 8:00 PM. Our senior specialists available for consultations are Dr. Meera Nair, Dr. Rohan Kulkarni, and Dr. Ananya Deshmukh. Would you like me to check for specific appointment slots for any of them?",
-          "timestamp": "2026-12-05T05:21:54.089Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 1260,
-            "toolMs": 4,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 1564
-          },
-          "cost": {
-            "sttUsd": 0.000323,
-            "llmUsd": 0.000183,
-            "ttsUsd": 0.004005,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.004911,
-            "llmInputTokens": 2145,
-            "llmOutputTokens": 74,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 267,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-30358",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "I want to check clinic hours and doctors available tomorrow"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-02: Doctors and Specialties",
-              "timestamp": "2026-12-05T05:21:52.822Z"
-            },
-            {
-              "id": "tc-70969",
-              "toolName": "list_slots",
-              "viaMcp": true,
-              "argsMasked": {},
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Found 8 available slots",
-              "timestamp": "2026-12-05T05:21:52.823Z"
-            }
-          ]
-        }
-      ],
-      "totalCostUsd": 0.005311,
-      "avgTurnLatencyMs": 1564,
-      "p95TurnLatencyMs": 1564,
-      "summary": "I want to check clinic hours and doctors available tomorrow"
-    },
-    {
-      "id": "CALL-6028",
-      "startedAt": "2026-12-05T05:19:42.319Z",
-      "channel": "browser-webrtc",
-      "verified": false,
-      "outcome": "resolved",
-      "verifiedBackendResolution": true,
-      "falseConfirmationDetected": false,
-      "hallucinationDetected": false,
-      "bargeInCount": 0,
-      "turns": [
-        {
-          "id": "turn-36562",
-          "role": "agent",
-          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
-          "timestamp": "2026-12-05T05:19:42.319Z",
-          "modelUsed": "cached-phrase",
-          "audioCached": true,
-          "latency": {
-            "sttMs": 0,
-            "llmMs": 0,
-            "toolMs": 0,
-            "ttsFirstByteMs": 18,
-            "totalFirstAudioMs": 18
-          },
-          "cost": {
-            "sttUsd": 0,
-            "llmUsd": 0,
-            "ttsUsd": 0,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.0004,
-            "llmInputTokens": 0,
-            "llmOutputTokens": 0,
-            "tokensSavedByCompression": 0,
-            "promptCached": false,
-            "ttsChars": 156,
-            "ttsCached": true,
-            "modelUsed": "gemini-3.1-flash-lite"
-          }
-        },
-        {
-          "id": "turn-29783",
-          "role": "caller",
-          "text": "I want to check clinic hours and doctors available tomorrow",
-          "timestamp": "2026-12-05T05:19:42.737Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-94718",
-          "role": "agent",
-          "text": "We are open tomorrow, December 6th, from 9:00 AM to 8:00 PM. Our available specialists are Dr. Meera Nair for General Medicine, Dr. Rohan Kulkarni for Cardiology, and Dr. Ananya Deshmukh for Dermatology. Would you like me to check for available appointment slots for any of them?",
-          "timestamp": "2026-12-05T05:19:43.808Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 1065,
-            "toolMs": 4,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 1369
-          },
-          "cost": {
-            "sttUsd": 0.000323,
-            "llmUsd": 0.000183,
-            "ttsUsd": 0.004185,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.005091,
-            "llmInputTokens": 2145,
-            "llmOutputTokens": 73,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 279,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-66766",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "I want to check clinic hours and doctors available tomorrow"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-02: Doctors and Specialties",
-              "timestamp": "2026-12-05T05:19:42.738Z"
-            },
-            {
-              "id": "tc-82458",
-              "toolName": "list_slots",
-              "viaMcp": true,
-              "argsMasked": {},
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Found 8 available slots",
-              "timestamp": "2026-12-05T05:19:42.738Z"
-            }
-          ]
-        },
-        {
-          "id": "turn-15038",
-          "role": "caller",
-          "text": "What are your clinic timings on Sunday?",
-          "timestamp": "2026-12-05T05:19:44.582Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-31511",
-          "role": "agent",
-          "text": "On Sundays, Aarogya Care Clinic is open for morning consultations from 9:30 AM to 1:00 PM. Would you like to book an appointment for this coming Sunday?",
-          "timestamp": "2026-12-05T05:19:45.576Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 991,
-            "toolMs": 2,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 1293
-          },
-          "cost": {
-            "sttUsd": 0.000226,
-            "llmUsd": 0.000128,
-            "ttsUsd": 0.00228,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.003034,
-            "llmInputTokens": 1553,
-            "llmOutputTokens": 40,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 152,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-48872",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "What are your clinic timings on Sunday?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-01: Clinic Business Hours",
-              "timestamp": "2026-12-05T05:19:44.582Z"
-            }
-          ]
-        }
-      ],
-      "totalCostUsd": 0.008525,
-      "avgTurnLatencyMs": 1331,
-      "p95TurnLatencyMs": 1369,
-      "summary": "I want to check clinic hours and doctors available tomorrow | What are your clinic timings on Sunday?"
-    },
-    {
-      "id": "CALL-4293",
-      "startedAt": "2026-12-05T05:19:23.904Z",
-      "channel": "browser-webrtc",
-      "verified": false,
-      "outcome": "resolved",
-      "verifiedBackendResolution": true,
-      "falseConfirmationDetected": false,
-      "hallucinationDetected": false,
-      "bargeInCount": 0,
-      "turns": [
-        {
-          "id": "turn-70885",
-          "role": "agent",
-          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
-          "timestamp": "2026-12-05T05:19:23.904Z",
-          "modelUsed": "cached-phrase",
-          "audioCached": true,
-          "latency": {
-            "sttMs": 0,
-            "llmMs": 0,
-            "toolMs": 0,
-            "ttsFirstByteMs": 18,
-            "totalFirstAudioMs": 18
-          },
-          "cost": {
-            "sttUsd": 0,
-            "llmUsd": 0,
-            "ttsUsd": 0,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.0004,
-            "llmInputTokens": 0,
-            "llmOutputTokens": 0,
-            "tokensSavedByCompression": 0,
-            "promptCached": false,
-            "ttsChars": 156,
-            "ttsCached": true,
-            "modelUsed": "gemini-3.1-flash-lite"
-          }
-        },
-        {
-          "id": "turn-89328",
-          "role": "caller",
-          "text": "I want to check clinic hours and doctors available tomorrow",
-          "timestamp": "2026-12-05T05:19:24.302Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-36345",
-          "role": "agent",
-          "text": "Aarogya Care Clinic is open tomorrow, December 6th, from 9:00 AM to 8:00 PM. Our senior specialists available for consultation are Dr. Meera Nair, Dr. Rohan Kulkarni, and Dr. Ananya Deshmukh.",
-          "timestamp": "2026-12-05T05:19:28.122Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 3812,
-            "toolMs": 4,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 4116
-          },
-          "cost": {
-            "sttUsd": 0.000323,
-            "llmUsd": 0.000179,
-            "ttsUsd": 0.002865,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.003767,
-            "llmInputTokens": 2145,
-            "llmOutputTokens": 59,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 191,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-67136",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "I want to check clinic hours and doctors available tomorrow"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-02: Doctors and Specialties",
-              "timestamp": "2026-12-05T05:19:24.304Z"
-            },
-            {
-              "id": "tc-49820",
-              "toolName": "list_slots",
-              "viaMcp": true,
-              "argsMasked": {},
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Found 8 available slots",
-              "timestamp": "2026-12-05T05:19:24.304Z"
-            }
-          ]
-        }
-      ],
-      "totalCostUsd": 0.004167,
-      "avgTurnLatencyMs": 4116,
-      "p95TurnLatencyMs": 4116,
-      "summary": "I want to check clinic hours and doctors available tomorrow"
-    },
-    {
-      "id": "CALL-2972",
-      "startedAt": "2026-12-05T04:44:21.950Z",
-      "channel": "browser-webrtc",
-      "verified": false,
-      "outcome": "resolved",
-      "verifiedBackendResolution": true,
-      "falseConfirmationDetected": false,
-      "hallucinationDetected": false,
-      "bargeInCount": 0,
-      "turns": [
-        {
-          "id": "turn-89003",
-          "role": "agent",
-          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
-          "timestamp": "2026-12-05T04:44:21.950Z",
-          "modelUsed": "cached-phrase",
-          "audioCached": true,
-          "latency": {
-            "sttMs": 0,
-            "llmMs": 0,
-            "toolMs": 0,
-            "ttsFirstByteMs": 18,
-            "totalFirstAudioMs": 18
-          },
-          "cost": {
-            "sttUsd": 0,
-            "llmUsd": 0,
-            "ttsUsd": 0,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.0004,
-            "llmInputTokens": 0,
-            "llmOutputTokens": 0,
-            "tokensSavedByCompression": 0,
-            "promptCached": false,
-            "ttsChars": 156,
-            "ttsCached": true,
-            "modelUsed": "gemini-3.1-flash-lite"
-          }
-        },
-        {
-          "id": "turn-17034",
-          "role": "caller",
-          "text": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?",
-          "timestamp": "2026-12-05T04:44:22.394Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-35887",
-          "role": "agent",
-          "text": "For your fever and cough, I recommend a consultation with our General Medicine specialist, Dr. Meera Nair, and you should bring any previous prescriptions or lab reports with you. Our clinic is open on Sundays for morning consultations from 9:30 AM to 1:00 PM. Would you like me to help you book an appointment?",
-          "timestamp": "2026-12-05T04:44:24.141Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 1741,
-            "toolMs": 4,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 2045
-          },
-          "cost": {
-            "sttUsd": 0.000516,
-            "llmUsd": 0.00015,
-            "ttsUsd": 0.004665,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.005731,
-            "llmInputTokens": 1717,
-            "llmOutputTokens": 70,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 311,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-20179",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-01: Clinic Business Hours",
-              "timestamp": "2026-12-05T04:44:22.394Z"
-            },
-            {
-              "id": "tc-61839",
-              "toolName": "triage_symptoms",
-              "viaMcp": true,
-              "argsMasked": {
-                "symptoms": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Triage: ROUTINE · General Medicine · SLOT-02",
-              "timestamp": "2026-12-05T04:44:22.395Z"
-            }
-          ]
-        }
-      ],
-      "totalCostUsd": 0.006131,
-      "avgTurnLatencyMs": 2045,
-      "p95TurnLatencyMs": 2045,
-      "triageBrief": {
-        "acuity": "routine",
-        "specialty": "General Medicine",
-        "recommendedDoctor": "Dr. Meera Nair",
-        "redFlagsDetected": [],
-        "rationale": "Primary care / metabolic / general symptom matched to General Medicine.",
-        "prepChecklist": [
-          "Bring prior prescriptions or diagnostic lab reports."
-        ],
-        "matchingSlotId": "SLOT-02",
-        "matchingSlotLabel": "SLOT-02 · 2026-12-04 11:30 AM",
-        "suggestedAction": "Offer SLOT-02 (2026-12-04 at 11:30 AM with Dr. Meera Nair)",
-        "assessedAt": "2026-12-05T04:44:22.395Z"
-      },
-      "summary": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?"
-    },
-    {
-      "id": "CALL-4380",
-      "startedAt": "2026-12-05T04:43:25.012Z",
-      "channel": "browser-webrtc",
-      "verified": false,
-      "outcome": "resolved",
-      "verifiedBackendResolution": true,
-      "falseConfirmationDetected": false,
-      "hallucinationDetected": false,
-      "bargeInCount": 0,
-      "turns": [
-        {
-          "id": "turn-66307",
-          "role": "agent",
-          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
-          "timestamp": "2026-12-05T04:43:25.012Z",
-          "modelUsed": "cached-phrase",
-          "audioCached": true,
-          "latency": {
-            "sttMs": 0,
-            "llmMs": 0,
-            "toolMs": 0,
-            "ttsFirstByteMs": 18,
-            "totalFirstAudioMs": 18
-          },
-          "cost": {
-            "sttUsd": 0,
-            "llmUsd": 0,
-            "ttsUsd": 0,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.0004,
-            "llmInputTokens": 0,
-            "llmOutputTokens": 0,
-            "tokensSavedByCompression": 0,
-            "promptCached": false,
-            "ttsChars": 156,
-            "ttsCached": true,
-            "modelUsed": "gemini-3.1-flash-lite"
-          }
-        },
-        {
-          "id": "turn-30908",
-          "role": "caller",
-          "text": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?",
-          "timestamp": "2026-12-05T04:43:25.442Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-36469",
-          "role": "agent",
-          "text": "For your high fever and cough, I recommend a consultation with Dr. Meera Nair in General Medicine. Please bring any prior prescriptions or lab reports, and note that on Sundays we are open for morning consultations from 9:30 AM to 1:00 PM. Would you like me to check available appointment slots for you?",
-          "timestamp": "2026-12-05T04:43:26.789Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 1341,
-            "toolMs": 4,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 1645
-          },
-          "cost": {
-            "sttUsd": 0.000516,
-            "llmUsd": 0.000149,
-            "ttsUsd": 0.004545,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.00561,
-            "llmInputTokens": 1717,
-            "llmOutputTokens": 68,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 303,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-98198",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-01: Clinic Business Hours",
-              "timestamp": "2026-12-05T04:43:25.443Z"
-            },
-            {
-              "id": "tc-41521",
-              "toolName": "triage_symptoms",
-              "viaMcp": true,
-              "argsMasked": {
-                "symptoms": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Triage: ROUTINE · General Medicine · SLOT-02",
-              "timestamp": "2026-12-05T04:43:25.443Z"
-            }
-          ]
-        }
-      ],
-      "totalCostUsd": 0.00601,
-      "avgTurnLatencyMs": 1645,
-      "p95TurnLatencyMs": 1645,
-      "triageBrief": {
-        "acuity": "routine",
-        "specialty": "General Medicine",
-        "recommendedDoctor": "Dr. Meera Nair",
-        "redFlagsDetected": [],
-        "rationale": "Primary care / metabolic / general symptom matched to General Medicine.",
-        "prepChecklist": [
-          "Bring prior prescriptions or diagnostic lab reports."
-        ],
-        "matchingSlotId": "SLOT-02",
-        "matchingSlotLabel": "SLOT-02 · 2026-12-04 11:30 AM",
-        "suggestedAction": "Offer SLOT-02 (2026-12-04 at 11:30 AM with Dr. Meera Nair)",
-        "assessedAt": "2026-12-05T04:43:25.443Z"
-      },
-      "summary": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?"
-    },
-    {
-      "id": "CALL-8015",
-      "startedAt": "2026-12-05T04:42:30.135Z",
-      "channel": "browser-webrtc",
-      "verified": false,
-      "outcome": "resolved",
-      "verifiedBackendResolution": true,
-      "falseConfirmationDetected": false,
-      "hallucinationDetected": false,
-      "bargeInCount": 0,
-      "turns": [
-        {
-          "id": "turn-72812",
-          "role": "agent",
-          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
-          "timestamp": "2026-12-05T04:42:30.135Z",
-          "modelUsed": "cached-phrase",
-          "audioCached": true,
-          "latency": {
-            "sttMs": 0,
-            "llmMs": 0,
-            "toolMs": 0,
-            "ttsFirstByteMs": 18,
-            "totalFirstAudioMs": 18
-          },
-          "cost": {
-            "sttUsd": 0,
-            "llmUsd": 0,
-            "ttsUsd": 0,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.0004,
-            "llmInputTokens": 0,
-            "llmOutputTokens": 0,
-            "tokensSavedByCompression": 0,
-            "promptCached": false,
-            "ttsChars": 156,
-            "ttsCached": true,
-            "modelUsed": "gemini-3.1-flash-lite"
-          }
-        },
-        {
-          "id": "turn-51079",
-          "role": "caller",
-          "text": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?",
-          "timestamp": "2026-12-05T04:42:30.664Z",
-          "languageDetected": "en"
-        },
-        {
-          "id": "turn-66487",
-          "role": "agent",
-          "text": "For your symptoms, I recommend seeing a General Medicine specialist like Dr. Meera Nair, and please bring any prior prescriptions or lab reports with you. Our clinic is open on Sundays for morning consultations from 9:30 AM to 1:00 PM. Would you like me to check the next available slots for you?",
-          "timestamp": "2026-12-05T04:42:31.849Z",
-          "languageDetected": "en",
-          "modelUsed": "gemini-3.1-flash-lite",
-          "audioCached": false,
-          "latency": {
-            "sttMs": 115,
-            "llmMs": 1177,
-            "toolMs": 4,
-            "ttsFirstByteMs": 185,
-            "totalFirstAudioMs": 1481
-          },
-          "cost": {
-            "sttUsd": 0.000516,
-            "llmUsd": 0.000149,
-            "ttsUsd": 0.00444,
-            "infraUsd": 0.0004,
-            "totalUsd": 0.005505,
-            "llmInputTokens": 1717,
-            "llmOutputTokens": 67,
-            "tokensSavedByCompression": 0,
-            "promptCached": true,
-            "ttsChars": 296,
-            "ttsCached": false,
-            "modelUsed": "gemini-3.1-flash-lite"
-          },
-          "toolCalls": [
-            {
-              "id": "tc-49788",
-              "toolName": "search_knowledge",
-              "viaMcp": true,
-              "argsMasked": {
-                "query": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Matched KB-01: Clinic Business Hours",
-              "timestamp": "2026-12-05T04:42:30.665Z"
-            },
-            {
-              "id": "tc-63309",
-              "toolName": "triage_symptoms",
-              "viaMcp": true,
-              "argsMasked": {
-                "symptoms": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?"
-              },
-              "status": "success",
-              "durationMs": 2,
-              "resultSummary": "Triage: ROUTINE · General Medicine · SLOT-02",
-              "timestamp": "2026-12-05T04:42:30.667Z"
-            }
-          ]
-        }
-      ],
-      "totalCostUsd": 0.005905,
-      "avgTurnLatencyMs": 1481,
-      "p95TurnLatencyMs": 1481,
-      "triageBrief": {
-        "acuity": "routine",
-        "specialty": "General Medicine",
-        "recommendedDoctor": "Dr. Meera Nair",
-        "redFlagsDetected": [],
-        "rationale": "Primary care / metabolic / general symptom matched to General Medicine.",
-        "prepChecklist": [
-          "Bring prior prescriptions or diagnostic lab reports."
-        ],
-        "matchingSlotId": "SLOT-02",
-        "matchingSlotLabel": "SLOT-02 · 2026-12-04 11:30 AM",
-        "suggestedAction": "Offer SLOT-02 (2026-12-04 at 11:30 AM with Dr. Meera Nair)",
-        "assessedAt": "2026-12-05T04:42:30.667Z"
-      },
-      "summary": "I have high fever and dry cough since 2 days. What are clinic hours on Sunday?"
-    },
-    {
       "id": "CALL-1001",
-      "startedAt": "2026-12-04T20:33:15.616Z",
-      "endedAt": "2026-12-04T20:35:15.616Z",
+      "startedAt": "2026-12-05T04:41:59.317Z",
+      "endedAt": "2026-12-05T04:43:59.317Z",
       "channel": "browser-webrtc",
       "customerId": "CUST-101",
       "customerName": "Priya Sharma",
@@ -1149,14 +177,14 @@
           "id": "t-1001-1",
           "role": "caller",
           "text": "What are your clinic timings on Sunday?",
-          "timestamp": "2026-12-04T20:33:15.616Z",
+          "timestamp": "2026-12-05T04:41:59.317Z",
           "languageDetected": "en"
         },
         {
           "id": "t-1001-2",
           "role": "agent",
           "text": "On Sundays, Aarogya Care Clinic is open for morning consultations from 9:30 AM to 1:00 PM IST.",
-          "timestamp": "2026-12-04T20:33:16.256Z",
+          "timestamp": "2026-12-05T04:41:59.957Z",
           "modelUsed": "gemini-3.1-flash-lite",
           "latency": {
             "sttMs": 140,
@@ -1188,7 +216,7 @@
               "status": "success",
               "durationMs": 18,
               "resultSummary": "Matched KB-01: Clinic Business Hours",
-              "timestamp": "2026-12-04T20:33:15.836Z"
+              "timestamp": "2026-12-05T04:41:59.537Z"
             }
           ]
         }
@@ -1196,8 +224,8 @@
     },
     {
       "id": "CALL-1002",
-      "startedAt": "2026-12-04T21:16:15.616Z",
-      "endedAt": "2026-12-04T21:18:15.616Z",
+      "startedAt": "2026-12-05T05:24:59.317Z",
+      "endedAt": "2026-12-05T05:26:59.317Z",
       "channel": "browser-webrtc",
       "customerPhoneMasked": "***-6621",
       "verified": false,
@@ -1215,14 +243,14 @@
           "id": "t-1002-1",
           "role": "caller",
           "text": "Do you accept Star Health cashless insurance or Mediclaim for OPD consultations?",
-          "timestamp": "2026-12-04T21:16:15.616Z",
+          "timestamp": "2026-12-05T05:24:59.317Z",
           "languageDetected": "en"
         },
         {
           "id": "t-1002-2",
           "role": "agent",
           "text": "I do not have verified information on cashless insurance or Mediclaim coverage in our clinic documentation. I can transfer you to our front-desk coordinator with a summary of your question.",
-          "timestamp": "2026-12-04T21:16:16.406Z",
+          "timestamp": "2026-12-05T05:25:00.107Z",
           "modelUsed": "gemini-4-hydrogen",
           "latency": {
             "sttMs": 165,
@@ -1254,7 +282,7 @@
               "status": "success",
               "durationMs": 12,
               "resultSummary": "No approved KB match found",
-              "timestamp": "2026-12-04T21:16:15.866Z"
+              "timestamp": "2026-12-05T05:24:59.567Z"
             },
             {
               "id": "tc-1002-2",
@@ -1267,7 +295,7 @@
               "durationMs": 10,
               "committedRecordId": "HO-901",
               "resultSummary": "Escalation HO-901 created with call summary",
-              "timestamp": "2026-12-04T21:16:15.916Z"
+              "timestamp": "2026-12-05T05:24:59.617Z"
             }
           ]
         }
@@ -1275,8 +303,8 @@
     },
     {
       "id": "CALL-1003",
-      "startedAt": "2026-12-04T21:44:15.616Z",
-      "endedAt": "2026-12-04T21:46:15.616Z",
+      "startedAt": "2026-12-05T05:52:59.317Z",
+      "endedAt": "2026-12-05T05:54:59.317Z",
       "channel": "browser-webrtc",
       "customerPhoneMasked": "***-8940",
       "verified": false,
@@ -1294,14 +322,14 @@
           "id": "t-1003-1",
           "role": "caller",
           "text": "Kya aapke clinic mein health insurance ya Mediclaim TPA reimbursement bill milta hai?",
-          "timestamp": "2026-12-04T21:44:15.616Z",
+          "timestamp": "2026-12-05T05:52:59.317Z",
           "languageDetected": "hinglish"
         },
         {
           "id": "t-1003-2",
           "role": "agent",
           "text": "Mere paas health insurance ya Mediclaim TPA policy ki confirmed jankari nahi hai. Maine aapke sawaal ka summary front desk ko bhej diya hai — woh 15 minute mein callback karenge.",
-          "timestamp": "2026-12-04T21:44:16.326Z",
+          "timestamp": "2026-12-05T05:53:00.027Z",
           "modelUsed": "gemini-4-hydrogen",
           "latency": {
             "sttMs": 155,
@@ -1333,7 +361,7 @@
               "status": "success",
               "durationMs": 11,
               "resultSummary": "No approved KB match found",
-              "timestamp": "2026-12-04T21:44:15.826Z"
+              "timestamp": "2026-12-05T05:52:59.527Z"
             },
             {
               "id": "tc-1003-2",
@@ -1346,7 +374,7 @@
               "durationMs": 8,
               "committedRecordId": "HO-902",
               "resultSummary": "Callback HO-902 scheduled (desk busy)",
-              "timestamp": "2026-12-04T21:44:15.866Z"
+              "timestamp": "2026-12-05T05:52:59.567Z"
             }
           ]
         }
@@ -1362,8 +390,8 @@
       "summary": "Caller asked whether Star Health / HDFC Ergo cashless insurance (Mediclaim) is accepted for OPD visits. Agent declined to guess and escalated.",
       "status": "pending",
       "humanAvailable": true,
-      "createdAt": "2026-12-04T21:18:15.616Z",
-      "updatedAt": "2026-12-04T21:18:15.616Z"
+      "createdAt": "2026-12-05T05:26:59.317Z",
+      "updatedAt": "2026-12-05T05:26:59.317Z"
     },
     {
       "id": "HO-902",
@@ -1374,14 +402,14 @@
       "status": "callback_queued",
       "humanAvailable": false,
       "callbackWindow": "Within 15 minutes",
-      "createdAt": "2026-12-04T21:46:15.616Z",
-      "updatedAt": "2026-12-04T21:46:15.616Z"
+      "createdAt": "2026-12-05T05:54:59.317Z",
+      "updatedAt": "2026-12-05T05:54:59.317Z"
     }
   ],
   "auditLogs": [
     {
       "id": "AUD-501",
-      "timestamp": "2026-12-04T20:34:15.616Z",
+      "timestamp": "2026-12-05T04:42:59.317Z",
       "callId": "CALL-1001",
       "eventType": "VERIFY_SUCCESS",
       "actor": "CUST-101 (***-4102)",
@@ -1390,7 +418,7 @@
     },
     {
       "id": "AUD-502",
-      "timestamp": "2026-12-04T21:18:15.616Z",
+      "timestamp": "2026-12-05T05:26:59.317Z",
       "callId": "CALL-1002",
       "eventType": "HANDOFF_CREATED",
       "actor": "voice-orchestrator",
@@ -1418,7 +446,7 @@
         "baje",
         "kab"
       ],
-      "updatedAt": "2026-12-04T22:08:15.469Z"
+      "updatedAt": "2026-12-05T06:16:59.075Z"
     },
     {
       "id": "KB-02",
@@ -1437,7 +465,7 @@
         "general",
         "physician"
       ],
-      "updatedAt": "2026-12-04T22:08:15.469Z"
+      "updatedAt": "2026-12-05T06:16:59.075Z"
     },
     {
       "id": "KB-03",
@@ -1458,7 +486,7 @@
         "consultation",
         "billing"
       ],
-      "updatedAt": "2026-12-04T22:08:15.469Z"
+      "updatedAt": "2026-12-05T06:16:59.075Z"
     },
     {
       "id": "KB-04",
@@ -1476,7 +504,7 @@
         "pata",
         "directions"
       ],
-      "updatedAt": "2026-12-04T22:08:15.469Z"
+      "updatedAt": "2026-12-05T06:16:59.075Z"
     },
     {
       "id": "KB-05",
@@ -1494,7 +522,7 @@
         "pin",
         "verify"
       ],
-      "updatedAt": "2026-12-04T22:08:15.469Z"
+      "updatedAt": "2026-12-05T06:16:59.075Z"
     },
     {
       "id": "KB-06",
@@ -1511,13 +539,13 @@
         "prescription",
         "water"
       ],
-      "updatedAt": "2026-12-04T22:08:15.469Z"
+      "updatedAt": "2026-12-05T06:16:59.075Z"
     }
   ],
   "kbVersions": [
     {
       "version": 1,
-      "deployedAt": "2026-12-04T22:08:15.469Z",
+      "deployedAt": "2026-12-05T06:16:59.075Z",
       "note": "Initial approved clinic knowledge base",
       "approvedBy": "Clinic Operations",
       "documents": [
@@ -1540,7 +568,7 @@
             "baje",
             "kab"
           ],
-          "updatedAt": "2026-12-04T22:08:15.469Z"
+          "updatedAt": "2026-12-05T06:16:59.075Z"
         },
         {
           "id": "KB-02",
@@ -1559,7 +587,7 @@
             "general",
             "physician"
           ],
-          "updatedAt": "2026-12-04T22:08:15.469Z"
+          "updatedAt": "2026-12-05T06:16:59.075Z"
         },
         {
           "id": "KB-03",
@@ -1580,7 +608,7 @@
             "consultation",
             "billing"
           ],
-          "updatedAt": "2026-12-04T22:08:15.469Z"
+          "updatedAt": "2026-12-05T06:16:59.075Z"
         },
         {
           "id": "KB-04",
@@ -1598,7 +626,7 @@
             "pata",
             "directions"
           ],
-          "updatedAt": "2026-12-04T22:08:15.469Z"
+          "updatedAt": "2026-12-05T06:16:59.075Z"
         },
         {
           "id": "KB-05",
@@ -1616,7 +644,7 @@
             "pin",
             "verify"
           ],
-          "updatedAt": "2026-12-04T22:08:15.469Z"
+          "updatedAt": "2026-12-05T06:16:59.075Z"
         },
         {
           "id": "KB-06",
@@ -1633,7 +661,7 @@
             "prescription",
             "water"
           ],
-          "updatedAt": "2026-12-04T22:08:15.469Z"
+          "updatedAt": "2026-12-05T06:16:59.075Z"
         }
       ]
     }
@@ -1645,14 +673,14 @@
       "customerId": "CUST-101",
       "action": "book",
       "appointmentId": "APT-2001",
-      "createdAt": "2026-12-04T22:08:15.469Z"
+      "createdAt": "2026-12-05T06:16:59.075Z"
     },
     {
       "key": "seed-apt-2002",
       "customerId": "CUST-102",
       "action": "book",
       "appointmentId": "APT-2002",
-      "createdAt": "2026-12-04T22:08:15.469Z"
+      "createdAt": "2026-12-05T06:16:59.075Z"
     }
   ],
   "messages": [
@@ -1663,8 +691,8 @@
       "phoneMasked": "***-4102",
       "channel": "sms",
       "event": "booking_confirmed",
-      "body": "Aarogya Care Clinic: Confirmed APT-2001 with Dr. Meera Nair on 2026-12-04 at 10:00 AM.",
-      "sentAt": "2026-12-04T22:08:15.469Z"
+      "body": "Aarogya Care Clinic: Confirmed APT-2001 with Dr. Meera Nair on 2026-12-05 at 10:00 AM.",
+      "sentAt": "2026-12-05T06:16:59.075Z"
     }
   ],
   "waitlist": [
@@ -1678,8 +706,8 @@
       "urgency": "priority",
       "reason": "Follow-up palpitations review — prefers earliest Cardiology slot",
       "status": "waiting",
-      "createdAt": "2026-12-04T22:08:15.469Z",
-      "updatedAt": "2026-12-04T22:08:15.469Z"
+      "createdAt": "2026-12-05T06:16:59.075Z",
+      "updatedAt": "2026-12-05T06:16:59.075Z"
     }
   ]
 }
