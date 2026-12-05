@@ -45,40 +45,40 @@ const NAV_ITEMS: {
   breadcrumb: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'voice', label: 'Voice Desk', shortLabel: 'Voice', breadcrumb: 'Operations / Live Voice Desk', icon: PhoneCall },
+  { id: 'voice', label: 'Voice Desk', shortLabel: 'Voice', breadcrumb: 'Voice Desk', icon: PhoneCall },
   {
     id: 'appointments',
     label: 'Appointments & Slots',
     shortLabel: 'Slots',
-    breadcrumb: 'Clinic Backend / Appointments & Slots',
+    breadcrumb: 'Appointments & Slots',
     icon: CalendarCheck,
   },
   {
     id: 'tests',
     label: 'Test Suite (T01–T10)',
     shortLabel: 'Tests',
-    breadcrumb: 'Verification / Simulated Caller Suite',
+    breadcrumb: 'Test Suite (T01–T10)',
     icon: CheckSquare,
   },
   {
     id: 'handoffs',
     label: 'Handoffs & Audit',
     shortLabel: 'Audit',
-    breadcrumb: 'Reliability / Handoffs & Security Audit',
+    breadcrumb: 'Handoffs & Audit',
     icon: Headphones,
   },
   {
     id: 'analytics',
     label: 'Cost & Latency',
     shortLabel: 'Metrics',
-    breadcrumb: 'Observability / Cost & Latency Report',
+    breadcrumb: 'Cost & Latency',
     icon: Activity,
   },
   {
     id: 'improve',
     label: 'Self-Improve & MCP',
     shortLabel: 'Studio',
-    breadcrumb: 'Governance / Knowledge, Self-Improve & MCP',
+    breadcrumb: 'Self-Improve & MCP',
     icon: Sparkles,
   },
 ];
@@ -149,6 +149,10 @@ export default function App() {
   }, [refreshAll]);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeTab]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -174,35 +178,35 @@ export default function App() {
   const pendingHandoffs = handoffs.filter((h) => h.status === 'pending' || h.status === 'callback_queued').length;
 
   return (
-    <div className="min-h-screen bg-[#F2F2F7] text-[#1C1C1E] flex">
-      {/* Desktop macOS / iPadOS Translucent Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-screen w-64 shrink-0 ios-glass-sidebar border-r">
-        <div className="h-16 px-5 flex items-center gap-3 border-b border-black/[0.06] shrink-0">
-          <div className="w-8 h-8 rounded-[10px] bg-[#0B847A] text-white flex items-center justify-center shadow-[0_2px_8px_rgba(11,132,122,0.28)] shrink-0">
-            <PhoneCall className="w-4 h-4" aria-hidden="true" />
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex">
+      {/* Desktop Clean Architectural Sidebar */}
+      <aside className="hidden lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-screen w-60 shrink-0 bg-white border-r border-slate-200">
+        <div className="h-14 px-5 flex items-center gap-2.5 border-b border-slate-200/80 shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[#0F766E] text-white flex items-center justify-center shrink-0">
+            <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" />
           </div>
-          <span className="text-[15px] font-bold tracking-tight text-[#1C1C1E] whitespace-nowrap">
+          <span className="text-[15px] font-bold tracking-tight text-slate-900 whitespace-nowrap">
             VeriVoice Desk
           </span>
         </div>
 
-        <div className="px-3.5 pt-3.5">
+        <div className="px-3 pt-3">
           <button
             type="button"
             onClick={() => setCommandOpen(true)}
-            className="w-full px-3 py-2 text-xs text-[#6E6E73] bg-black/[0.04] hover:bg-black/[0.07] rounded-[11px] flex items-center justify-between gap-2 transition-colors whitespace-nowrap"
+            className="w-full px-3 py-2 text-xs text-slate-500 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 rounded-lg flex items-center justify-between gap-2 whitespace-nowrap cursor-pointer"
           >
             <span className="inline-flex items-center gap-2">
-              <Search className="w-3.5 h-3.5 text-[#8E8E93]" />
+              <Search className="w-3.5 h-3.5 text-slate-400" />
               <span>Quick Jump</span>
             </span>
-            <kbd className="font-mono text-[10px] text-[#8E8E93] bg-white/80 px-1.5 py-0.5 rounded-[5px] border border-black/[0.06]">
+            <kbd className="font-mono text-[10px] text-slate-500 bg-white px-1.5 py-0.5 rounded border border-slate-200">
               Ctrl+K
             </kbd>
           </button>
         </div>
 
-        <nav aria-label="Workspace navigation" className="flex-1 p-3.5 space-y-1 overflow-y-auto">
+        <nav aria-label="Workspace navigation" className="flex-1 p-3 space-y-0.5 overflow-y-auto">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -211,31 +215,23 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full px-3 py-2.5 rounded-[12px] text-[13px] flex items-center justify-between gap-2 whitespace-nowrap ${
+                className={`w-full px-3 py-2 rounded-lg text-[13px] flex items-center justify-between gap-2 whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-[#0B847A] text-white font-semibold shadow-[0_2px_8px_rgba(11,132,122,0.25)]'
-                    : 'text-[#3A3A3C] font-medium hover:bg-black/[0.045] hover:text-[#1C1C1E]'
+                    ? 'bg-teal-50 text-[#0F766E] font-semibold'
+                    : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
                 <span className="inline-flex items-center gap-2.5 truncate">
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#8E8E93]'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#0F766E]' : 'text-slate-400'}`} />
                   <span className="truncate">{item.label}</span>
                 </span>
                 {item.id === 'voice' && hasActiveCall && (
-                  <span
-                    className={`text-[11px] font-mono font-semibold shrink-0 ${
-                      isActive ? 'text-white/90' : 'text-[#0B847A]'
-                    }`}
-                  >
+                  <span className="text-[11px] font-mono font-semibold text-[#0F766E] shrink-0">
                     Live
                   </span>
                 )}
                 {item.id === 'handoffs' && pendingHandoffs > 0 && (
-                  <span
-                    className={`text-xs font-mono font-semibold tabular-nums shrink-0 ${
-                      isActive ? 'text-white' : 'text-amber-700'
-                    }`}
-                  >
+                  <span className="text-xs font-mono font-semibold tabular-nums text-amber-700 shrink-0">
                     {pendingHandoffs}
                   </span>
                 )}
@@ -244,11 +240,11 @@ export default function App() {
           })}
         </nav>
 
-        <div className="p-4 m-3.5 mt-0 rounded-[16px] bg-white/80 border border-black/[0.06] text-xs text-[#6E6E73] space-y-1 shrink-0">
-          <div className="font-semibold text-[#1C1C1E]">Aarogya Care Clinic</div>
+        <div className="px-4 py-3.5 border-t border-slate-200/80 text-xs text-slate-500 space-y-1 shrink-0">
+          <div className="font-semibold text-slate-900">Aarogya Care Clinic</div>
           <div className="flex items-center justify-between tabular-nums">
-            <span>Cost/Resolved</span>
-            <span className="font-mono font-medium text-[#1C1C1E]">
+            <span>Cost / Resolved</span>
+            <span className="font-mono font-medium text-slate-900">
               ${analyticsReport ? analyticsReport.costPerResolvedCallUsd.toFixed(4) : '0.0000'}
             </span>
           </div>
@@ -265,41 +261,41 @@ export default function App() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/30 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-900/35 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative w-72 max-w-[82vw] bg-[#F2F2F7] h-full border-r border-black/[0.08] flex flex-col z-10 shadow-2xl">
-            <div className="h-14 px-5 flex items-center justify-between border-b border-black/[0.06] bg-white/80 backdrop-blur-md">
+          <aside className="relative w-72 max-w-[82vw] bg-white h-full border-r border-slate-200 flex flex-col z-10 shadow-xl">
+            <div className="h-14 px-5 flex items-center justify-between border-b border-slate-200">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-[8px] bg-[#0B847A] text-white flex items-center justify-center">
+                <div className="w-7 h-7 rounded-lg bg-[#0F766E] text-white flex items-center justify-center">
                   <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
-                <span className="text-[15px] font-bold text-[#1C1C1E]">VeriVoice Desk</span>
+                <span className="text-[15px] font-bold text-slate-900">VeriVoice Desk</span>
               </div>
               <button
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-8 h-8 flex items-center justify-center rounded-full bg-black/[0.05] text-[#6E6E73] hover:text-[#1C1C1E]"
+                className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-500 hover:text-slate-900"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-3.5">
+            <div className="p-3">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setCommandOpen(true);
                 }}
-                className="w-full px-3.5 py-2.5 text-xs text-[#6E6E73] bg-white rounded-[12px] border border-black/[0.06] flex items-center gap-2"
+                className="w-full px-3 py-2 text-xs text-slate-500 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-2"
               >
-                <Search className="w-3.5 h-3.5 text-[#8E8E93]" />
+                <Search className="w-3.5 h-3.5 text-slate-400" />
                 <span>Quick Jump &amp; Search</span>
               </button>
             </div>
-            <nav aria-label="Mobile workspace navigation" className="flex-1 px-3.5 space-y-1.5 overflow-y-auto">
+            <nav aria-label="Mobile workspace navigation" className="flex-1 px-3 space-y-1 overflow-y-auto">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
@@ -311,13 +307,13 @@ export default function App() {
                       setActiveTab(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-[12px] text-sm font-medium flex items-center gap-3 whitespace-nowrap ${
+                    className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center gap-3 whitespace-nowrap ${
                       isActive
-                        ? 'bg-[#0B847A] text-white font-semibold'
-                        : 'bg-white text-[#1C1C1E] border border-black/[0.04]'
+                        ? 'bg-teal-50 text-[#0F766E] font-semibold'
+                        : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#8E8E93]'}`} />
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#0F766E]' : 'text-slate-400'}`} />
                     <span>{item.label}</span>
                   </button>
                 );
@@ -329,18 +325,18 @@ export default function App() {
 
       {/* Main Content Shell */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Bar Contract: Breadcrumb on left, 1 primary action on right (48px mobile, 64px desktop) */}
-        <header className="sticky top-0 z-20 h-12 lg:h-16 ios-glass-bar border-b px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-8 shrink-0">
+        {/* Clean Single-Row Top Header (48px mobile, 56px desktop) */}
+        <header className="sticky top-0 z-20 h-12 lg:h-14 ios-glass-bar border-b px-4 sm:px-6 flex items-center justify-between gap-8 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               aria-label="Open navigation menu"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center -ml-2 text-[#0B847A] rounded-full hover:bg-black/[0.04]"
+              className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center -ml-2 text-slate-700 rounded-lg hover:bg-slate-100"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="text-[13px] lg:text-sm font-semibold text-[#1C1C1E] truncate">
+            <h1 className="text-sm font-semibold text-slate-900 truncate">
               {currentNav.breadcrumb}
             </h1>
           </div>
@@ -350,7 +346,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setActiveTab('tests')}
-                className="px-4 py-1.5 lg:py-2 text-xs font-semibold bg-[#1C1C1E] text-white rounded-full hover:bg-[#2C2C2E] whitespace-nowrap shrink-0"
+                className="px-4 py-1.5 lg:py-2 text-xs font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Open T01–T10 Suite
               </button>
@@ -358,7 +354,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setActiveTab('voice')}
-                className="px-4 py-1.5 lg:py-2 text-xs font-semibold bg-[#0B847A] text-white rounded-full hover:bg-[#096F66] whitespace-nowrap shrink-0"
+                className="px-4 py-1.5 lg:py-2 text-xs font-semibold bg-[#0F766E] text-white rounded-lg hover:bg-[#0D655E] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Back to Voice Desk
               </button>
@@ -367,24 +363,24 @@ export default function App() {
         </header>
 
         {/* Active Workspace Viewport */}
-        <main className="flex-1 p-4 sm:p-6 pb-20 lg:pb-8 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 pb-20 lg:pb-8 max-w-[1360px] w-full mx-auto">
           {loadError && (
             <div
               role="alert"
-              className="mb-5 px-5 py-3.5 bg-red-50/95 border border-red-200/80 rounded-[16px] text-xs text-red-800 flex items-center justify-between gap-3"
+              className="mb-5 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 flex items-center justify-between gap-3"
             >
               <span>{loadError}</span>
               <button
                 type="button"
                 onClick={refreshAll}
-                className="px-3.5 py-1.5 font-semibold bg-white border border-red-200 text-red-800 rounded-full hover:bg-red-100 shrink-0"
+                className="px-3 py-1.5 font-semibold bg-white border border-red-200 text-red-800 rounded-lg hover:bg-red-100 shrink-0"
               >
                 Retry
               </button>
             </div>
           )}
 
-          {/* Keep VoiceDeskView mounted so live calls persist smoothly across tab switches */}
+          {/* Keep VoiceDeskView mounted so live calls persist across tab switches */}
           <div className={activeTab === 'voice' ? 'block' : 'hidden'}>
             <VoiceDeskView
               providerConfig={providerConfig}
@@ -434,7 +430,7 @@ export default function App() {
         </main>
       </div>
 
-      {/* Native iOS Frosted Bottom Tab Bar (Mobile / Tablet < 1024px, 56px + 48px header = 104px <= 15% of 844px) */}
+      {/* Mobile Bottom Tab Bar (56px + 48px header = 104px <= 15% of 844px) */}
       <nav
         aria-label="Mobile bottom tab bar"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-30 h-14 ios-glass-bar border-t grid grid-cols-5 items-center px-1"
@@ -447,8 +443,8 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl ${
-                isActive ? 'text-[#0B847A]' : 'text-[#8E8E93]'
+              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-lg ${
+                isActive ? 'text-[#0F766E]' : 'text-slate-500'
               }`}
             >
               <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -459,8 +455,8 @@ export default function App() {
         <button
           type="button"
           onClick={() => setActiveTab(activeTab === 'analytics' ? 'improve' : 'analytics')}
-          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl ${
-            activeTab === 'analytics' || activeTab === 'improve' ? 'text-[#0B847A]' : 'text-[#8E8E93]'
+          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-lg ${
+            activeTab === 'analytics' || activeTab === 'improve' ? 'text-[#0F766E]' : 'text-slate-500'
           }`}
         >
           <Activity className="w-[18px] h-[18px]" aria-hidden="true" />

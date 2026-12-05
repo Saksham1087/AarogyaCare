@@ -155,6 +155,378 @@
   ],
   "callLogs": [
     {
+      "id": "CALL-8129",
+      "startedAt": "2026-12-05T05:21:52.418Z",
+      "channel": "browser-webrtc",
+      "verified": false,
+      "outcome": "resolved",
+      "verifiedBackendResolution": true,
+      "falseConfirmationDetected": false,
+      "hallucinationDetected": false,
+      "bargeInCount": 0,
+      "turns": [
+        {
+          "id": "turn-66625",
+          "role": "agent",
+          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
+          "timestamp": "2026-12-05T05:21:52.418Z",
+          "modelUsed": "cached-phrase",
+          "audioCached": true,
+          "latency": {
+            "sttMs": 0,
+            "llmMs": 0,
+            "toolMs": 0,
+            "ttsFirstByteMs": 18,
+            "totalFirstAudioMs": 18
+          },
+          "cost": {
+            "sttUsd": 0,
+            "llmUsd": 0,
+            "ttsUsd": 0,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.0004,
+            "llmInputTokens": 0,
+            "llmOutputTokens": 0,
+            "tokensSavedByCompression": 0,
+            "promptCached": false,
+            "ttsChars": 156,
+            "ttsCached": true,
+            "modelUsed": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "id": "turn-81454",
+          "role": "caller",
+          "text": "I want to check clinic hours and doctors available tomorrow",
+          "timestamp": "2026-12-05T05:21:52.821Z",
+          "languageDetected": "en"
+        },
+        {
+          "id": "turn-23967",
+          "role": "agent",
+          "text": "Aarogya Care Clinic is open tomorrow, December 6th, from 9:00 AM to 8:00 PM. Our senior specialists available for consultations are Dr. Meera Nair, Dr. Rohan Kulkarni, and Dr. Ananya Deshmukh. Would you like me to check for specific appointment slots for any of them?",
+          "timestamp": "2026-12-05T05:21:54.089Z",
+          "languageDetected": "en",
+          "modelUsed": "gemini-3.1-flash-lite",
+          "audioCached": false,
+          "latency": {
+            "sttMs": 115,
+            "llmMs": 1260,
+            "toolMs": 4,
+            "ttsFirstByteMs": 185,
+            "totalFirstAudioMs": 1564
+          },
+          "cost": {
+            "sttUsd": 0.000323,
+            "llmUsd": 0.000183,
+            "ttsUsd": 0.004005,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.004911,
+            "llmInputTokens": 2145,
+            "llmOutputTokens": 74,
+            "tokensSavedByCompression": 0,
+            "promptCached": true,
+            "ttsChars": 267,
+            "ttsCached": false,
+            "modelUsed": "gemini-3.1-flash-lite"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-30358",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "I want to check clinic hours and doctors available tomorrow"
+              },
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Matched KB-02: Doctors and Specialties",
+              "timestamp": "2026-12-05T05:21:52.822Z"
+            },
+            {
+              "id": "tc-70969",
+              "toolName": "list_slots",
+              "viaMcp": true,
+              "argsMasked": {},
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Found 8 available slots",
+              "timestamp": "2026-12-05T05:21:52.823Z"
+            }
+          ]
+        }
+      ],
+      "totalCostUsd": 0.005311,
+      "avgTurnLatencyMs": 1564,
+      "p95TurnLatencyMs": 1564,
+      "summary": "I want to check clinic hours and doctors available tomorrow"
+    },
+    {
+      "id": "CALL-6028",
+      "startedAt": "2026-12-05T05:19:42.319Z",
+      "channel": "browser-webrtc",
+      "verified": false,
+      "outcome": "resolved",
+      "verifiedBackendResolution": true,
+      "falseConfirmationDetected": false,
+      "hallucinationDetected": false,
+      "bargeInCount": 0,
+      "turns": [
+        {
+          "id": "turn-36562",
+          "role": "agent",
+          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
+          "timestamp": "2026-12-05T05:19:42.319Z",
+          "modelUsed": "cached-phrase",
+          "audioCached": true,
+          "latency": {
+            "sttMs": 0,
+            "llmMs": 0,
+            "toolMs": 0,
+            "ttsFirstByteMs": 18,
+            "totalFirstAudioMs": 18
+          },
+          "cost": {
+            "sttUsd": 0,
+            "llmUsd": 0,
+            "ttsUsd": 0,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.0004,
+            "llmInputTokens": 0,
+            "llmOutputTokens": 0,
+            "tokensSavedByCompression": 0,
+            "promptCached": false,
+            "ttsChars": 156,
+            "ttsCached": true,
+            "modelUsed": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "id": "turn-29783",
+          "role": "caller",
+          "text": "I want to check clinic hours and doctors available tomorrow",
+          "timestamp": "2026-12-05T05:19:42.737Z",
+          "languageDetected": "en"
+        },
+        {
+          "id": "turn-94718",
+          "role": "agent",
+          "text": "We are open tomorrow, December 6th, from 9:00 AM to 8:00 PM. Our available specialists are Dr. Meera Nair for General Medicine, Dr. Rohan Kulkarni for Cardiology, and Dr. Ananya Deshmukh for Dermatology. Would you like me to check for available appointment slots for any of them?",
+          "timestamp": "2026-12-05T05:19:43.808Z",
+          "languageDetected": "en",
+          "modelUsed": "gemini-3.1-flash-lite",
+          "audioCached": false,
+          "latency": {
+            "sttMs": 115,
+            "llmMs": 1065,
+            "toolMs": 4,
+            "ttsFirstByteMs": 185,
+            "totalFirstAudioMs": 1369
+          },
+          "cost": {
+            "sttUsd": 0.000323,
+            "llmUsd": 0.000183,
+            "ttsUsd": 0.004185,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.005091,
+            "llmInputTokens": 2145,
+            "llmOutputTokens": 73,
+            "tokensSavedByCompression": 0,
+            "promptCached": true,
+            "ttsChars": 279,
+            "ttsCached": false,
+            "modelUsed": "gemini-3.1-flash-lite"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-66766",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "I want to check clinic hours and doctors available tomorrow"
+              },
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Matched KB-02: Doctors and Specialties",
+              "timestamp": "2026-12-05T05:19:42.738Z"
+            },
+            {
+              "id": "tc-82458",
+              "toolName": "list_slots",
+              "viaMcp": true,
+              "argsMasked": {},
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Found 8 available slots",
+              "timestamp": "2026-12-05T05:19:42.738Z"
+            }
+          ]
+        },
+        {
+          "id": "turn-15038",
+          "role": "caller",
+          "text": "What are your clinic timings on Sunday?",
+          "timestamp": "2026-12-05T05:19:44.582Z",
+          "languageDetected": "en"
+        },
+        {
+          "id": "turn-31511",
+          "role": "agent",
+          "text": "On Sundays, Aarogya Care Clinic is open for morning consultations from 9:30 AM to 1:00 PM. Would you like to book an appointment for this coming Sunday?",
+          "timestamp": "2026-12-05T05:19:45.576Z",
+          "languageDetected": "en",
+          "modelUsed": "gemini-3.1-flash-lite",
+          "audioCached": false,
+          "latency": {
+            "sttMs": 115,
+            "llmMs": 991,
+            "toolMs": 2,
+            "ttsFirstByteMs": 185,
+            "totalFirstAudioMs": 1293
+          },
+          "cost": {
+            "sttUsd": 0.000226,
+            "llmUsd": 0.000128,
+            "ttsUsd": 0.00228,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.003034,
+            "llmInputTokens": 1553,
+            "llmOutputTokens": 40,
+            "tokensSavedByCompression": 0,
+            "promptCached": true,
+            "ttsChars": 152,
+            "ttsCached": false,
+            "modelUsed": "gemini-3.1-flash-lite"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-48872",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "What are your clinic timings on Sunday?"
+              },
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Matched KB-01: Clinic Business Hours",
+              "timestamp": "2026-12-05T05:19:44.582Z"
+            }
+          ]
+        }
+      ],
+      "totalCostUsd": 0.008525,
+      "avgTurnLatencyMs": 1331,
+      "p95TurnLatencyMs": 1369,
+      "summary": "I want to check clinic hours and doctors available tomorrow | What are your clinic timings on Sunday?"
+    },
+    {
+      "id": "CALL-4293",
+      "startedAt": "2026-12-05T05:19:23.904Z",
+      "channel": "browser-webrtc",
+      "verified": false,
+      "outcome": "resolved",
+      "verifiedBackendResolution": true,
+      "falseConfirmationDetected": false,
+      "hallucinationDetected": false,
+      "bargeInCount": 0,
+      "turns": [
+        {
+          "id": "turn-70885",
+          "role": "agent",
+          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
+          "timestamp": "2026-12-05T05:19:23.904Z",
+          "modelUsed": "cached-phrase",
+          "audioCached": true,
+          "latency": {
+            "sttMs": 0,
+            "llmMs": 0,
+            "toolMs": 0,
+            "ttsFirstByteMs": 18,
+            "totalFirstAudioMs": 18
+          },
+          "cost": {
+            "sttUsd": 0,
+            "llmUsd": 0,
+            "ttsUsd": 0,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.0004,
+            "llmInputTokens": 0,
+            "llmOutputTokens": 0,
+            "tokensSavedByCompression": 0,
+            "promptCached": false,
+            "ttsChars": 156,
+            "ttsCached": true,
+            "modelUsed": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "id": "turn-89328",
+          "role": "caller",
+          "text": "I want to check clinic hours and doctors available tomorrow",
+          "timestamp": "2026-12-05T05:19:24.302Z",
+          "languageDetected": "en"
+        },
+        {
+          "id": "turn-36345",
+          "role": "agent",
+          "text": "Aarogya Care Clinic is open tomorrow, December 6th, from 9:00 AM to 8:00 PM. Our senior specialists available for consultation are Dr. Meera Nair, Dr. Rohan Kulkarni, and Dr. Ananya Deshmukh.",
+          "timestamp": "2026-12-05T05:19:28.122Z",
+          "languageDetected": "en",
+          "modelUsed": "gemini-3.1-flash-lite",
+          "audioCached": false,
+          "latency": {
+            "sttMs": 115,
+            "llmMs": 3812,
+            "toolMs": 4,
+            "ttsFirstByteMs": 185,
+            "totalFirstAudioMs": 4116
+          },
+          "cost": {
+            "sttUsd": 0.000323,
+            "llmUsd": 0.000179,
+            "ttsUsd": 0.002865,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.003767,
+            "llmInputTokens": 2145,
+            "llmOutputTokens": 59,
+            "tokensSavedByCompression": 0,
+            "promptCached": true,
+            "ttsChars": 191,
+            "ttsCached": false,
+            "modelUsed": "gemini-3.1-flash-lite"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-67136",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "I want to check clinic hours and doctors available tomorrow"
+              },
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Matched KB-02: Doctors and Specialties",
+              "timestamp": "2026-12-05T05:19:24.304Z"
+            },
+            {
+              "id": "tc-49820",
+              "toolName": "list_slots",
+              "viaMcp": true,
+              "argsMasked": {},
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Found 8 available slots",
+              "timestamp": "2026-12-05T05:19:24.304Z"
+            }
+          ]
+        }
+      ],
+      "totalCostUsd": 0.004167,
+      "avgTurnLatencyMs": 4116,
+      "p95TurnLatencyMs": 4116,
+      "summary": "I want to check clinic hours and doctors available tomorrow"
+    },
+    {
       "id": "CALL-2972",
       "startedAt": "2026-12-05T04:44:21.950Z",
       "channel": "browser-webrtc",

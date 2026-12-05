@@ -132,6 +132,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
   const [holdingSlotId, setHoldingSlotId] = useState<string | null>(null);
   const [lastCallScribe, setLastCallScribe] = useState<CallScribeSummary | null>(null);
   const [copiedScribe, setCopiedScribe] = useState(false);
+  const [inspectorTab, setInspectorTab] = useState<'tools' | 'latency' | 'faults'>('tools');
   const [faults, setFaults] = useState<FaultConfig>({
     simulateSlotContention: false,
     simulateApiTimeout: false,
@@ -1124,26 +1125,26 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
   const activeTriage = session?.triageBrief ?? manualTriage;
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-      {/* Left / Main Call Console (8 cols) */}
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      {/* Main Call Console (8 cols) */}
       <section className="xl:col-span-8 ios-card overflow-hidden">
-        {/* Call Control Strip */}
-        <div className="px-5 sm:px-6 py-4 border-b border-black/[0.06] flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+        {/* Call Header */}
+        <div className="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-[17px] font-bold text-[#1C1C1E] tracking-tight">Live Voice Reception Console</h2>
-            <p className="text-xs text-[#6E6E73] mt-0.5 tabular-nums flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <h2 className="text-base font-semibold text-slate-900">Live Voice Reception Console</h2>
+            <p className="text-xs text-slate-500 mt-0.5 tabular-nums flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
               {session ? (
                 <>
-                  <span>Session {session.callId}</span>
+                  <span>{session.callId}</span>
                   <span aria-hidden="true">·</span>
                   <span>{session.verified ? `Verified: ${session.customerName} (${session.customerPhoneMasked})` : 'Unverified Caller'}</span>
                   <span aria-hidden="true">·</span>
                   <span>Barge-ins: {session.bargeInCount}</span>
                   <span aria-hidden="true">·</span>
-                  <span>Cost: ${session.totalCostUsd.toFixed(5)}</span>
+                  <span>${session.totalCostUsd.toFixed(5)}</span>
                 </>
               ) : (
-                <span>Aarogya Care Clinic · English & Hinglish · Continuous Two-Way Voice Call</span>
+                <span>Aarogya Care Clinic · English &amp; Hinglish</span>
               )}
             </p>
           </div>
@@ -1162,14 +1163,14 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 });
               }}
               aria-label={handsFreeCall ? 'Disable hands-free auto-listen' : 'Enable hands-free auto-listen'}
-              className={`px-3.5 py-2 text-xs font-medium rounded-full inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg border inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                 handsFreeCall
-                  ? 'bg-[#0B847A]/10 text-[#0B847A] border border-[#0B847A]/20 hover:bg-[#0B847A]/15'
-                  : 'bg-[#F2F2F7] text-[#3A3A3C] border border-transparent hover:bg-[#E5E5EA]'
+                  ? 'bg-teal-50 text-[#0F766E] border-teal-200 hover:bg-teal-100/70'
+                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
               }`}
             >
               <Mic className="w-3.5 h-3.5" />
-              <span>{handsFreeCall ? 'Auto-Mic Call On' : 'Manual Mic'}</span>
+              <span>{handsFreeCall ? 'Auto-Mic On' : 'Manual Mic'}</span>
             </button>
 
             <button
@@ -1179,20 +1180,20 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 setAudioEnabled((prev) => !prev);
               }}
               aria-label={audioEnabled ? 'Mute voice playback' : 'Enable voice playback'}
-              className="px-3.5 py-2 text-xs font-medium rounded-full bg-[#F2F2F7] text-[#3A3A3C] hover:bg-[#E5E5EA] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {audioEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#0B847A]" /> : <VolumeX className="w-3.5 h-3.5 text-[#8E8E93]" />}
-              <span>{audioEnabled ? 'Audio On' : 'Audio Muted'}</span>
+              {audioEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#0F766E]" /> : <VolumeX className="w-3.5 h-3.5 text-slate-400" />}
+              <span>{audioEnabled ? 'Audio On' : 'Muted'}</span>
             </button>
 
             {isSpeaking && (
               <button
                 type="button"
                 onClick={handleBargeIn}
-                className="px-4 py-2 text-xs font-semibold bg-[#FF9500] text-white rounded-full hover:bg-[#E08600] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-3.5 py-1.5 text-xs font-semibold bg-amber-600 text-white rounded-lg hover:bg-amber-700 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Square className="w-3.5 h-3.5" />
-                <span>Interrupt (Barge-In)</span>
+                <span>Interrupt</span>
               </button>
             )}
 
@@ -1201,7 +1202,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 type="button"
                 disabled={isEndingCall}
                 onClick={handleEndCall}
-                className="px-4 py-2 text-xs font-semibold bg-[#FF3B30] text-white rounded-full hover:bg-[#E0352B] disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(255,59,48,0.28)]"
+                className="px-3.5 py-1.5 text-xs font-semibold bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <PhoneOff className="w-3.5 h-3.5" />
                 <span>{isEndingCall ? 'Ending...' : 'End Call'}</span>
@@ -1212,22 +1213,22 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
 
         {/* Live Waveform, Level Meter & Captions Surface when recording */}
         {isRecording && (
-          <div className="px-5 sm:px-6 py-3 bg-[#F9F9FB] border-b border-black/[0.06] space-y-2">
+          <div className="px-5 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-semibold text-[#0B847A] whitespace-nowrap">
+                <span className="text-xs font-semibold text-[#0F766E] whitespace-nowrap">
                   {speechDetected ? 'Speech Detected' : 'Listening — Speak Now'}
                 </span>
                 <div className="flex items-center gap-1.5" aria-label="Microphone input level">
-                  <div className="w-20 h-1.5 bg-black/[0.08] rounded-full overflow-hidden">
+                  <div className="w-20 h-1.5 bg-slate-200 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-75 ${
-                        micLevelPct > 12 ? 'bg-[#0B847A]' : 'bg-[#8E8E93]'
+                        micLevelPct > 12 ? 'bg-[#0F766E]' : 'bg-slate-400'
                       }`}
                       style={{ width: `${Math.max(4, micLevelPct)}%` }}
                     />
                   </div>
-                  <span className="text-[11px] font-mono text-[#6E6E73] tabular-nums w-8">
+                  <span className="text-[11px] font-mono text-slate-500 tabular-nums w-8">
                     {micLevelPct}%
                   </span>
                 </div>
@@ -1236,9 +1237,9 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               <canvas
                 ref={canvasRef}
                 width={380}
-                height={36}
+                height={34}
                 data-testid="mic-waveform"
-                className="h-9 flex-1 min-w-[180px] max-w-md rounded-[10px] border border-black/[0.06] bg-white"
+                className="h-8 flex-1 min-w-[180px] max-w-md rounded-lg border border-slate-200 bg-white"
               />
 
               <IosSwitch
@@ -1249,7 +1250,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
             </div>
 
             {liveCaption && (
-              <p className="text-xs text-[#1C1C1E] font-medium truncate" data-testid="live-mic-caption">
+              <p className="text-xs text-slate-800 font-medium truncate" data-testid="live-mic-caption">
                 Hearing: &ldquo;{liveCaption}&rdquo;
               </p>
             )}
@@ -1258,7 +1259,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
 
         {/* Error or Status Notice */}
         {errorMsg && (
-          <div role="alert" className="px-5 sm:px-6 py-3 bg-red-50/90 border-b border-red-200/70 text-xs text-red-800 flex items-center justify-between gap-3">
+          <div role="alert" className="px-5 sm:px-6 py-2.5 bg-red-50 border-b border-red-200 text-xs text-red-800 flex items-center justify-between gap-3">
             <span>{errorMsg}</span>
             <button type="button" onClick={() => setErrorMsg(null)} className="text-red-700 font-semibold underline shrink-0">
               Dismiss
@@ -1266,7 +1267,7 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
           </div>
         )}
         {statusNote && !errorMsg && (
-          <div className="px-5 sm:px-6 py-2.5 bg-[#F2F2F7]/70 border-b border-black/[0.05] text-xs text-[#6E6E73]">
+          <div className="px-5 sm:px-6 py-2 bg-slate-50 border-b border-slate-200/80 text-xs text-slate-600">
             {statusNote}
           </div>
         )}
@@ -1274,50 +1275,53 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
         {/* Transcript Stream */}
         <div
           data-testid="voice-transcript"
-          className="px-5 sm:px-6 py-5 h-[410px] overflow-y-auto space-y-4 bg-white"
+          className="px-5 sm:px-6 py-6 h-[420px] overflow-y-auto space-y-4 bg-white"
         >
           {!session ? (
-            <div className="h-full flex flex-col items-center justify-center text-center max-w-lg mx-auto">
-              <h3 className="text-[17px] font-bold text-[#1C1C1E]">Ready for an incoming clinic call</h3>
-              <p className="text-sm text-[#6E6E73] mt-1.5 leading-relaxed">
-                Start a call to speak via microphone or use the quick caller scenarios below. Every clinic answer is grounded in the approved Knowledge Base, and every booking writes atomically to the database.
+            <div className="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto">
+              <div className="w-11 h-11 rounded-xl bg-teal-50 text-[#0F766E] flex items-center justify-center mb-3.5">
+                <Phone className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h3 className="text-base font-semibold text-slate-900">Ready for an incoming clinic call</h3>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Start a call to speak naturally or type a caller turn below. Every reply is grounded in the Knowledge Base and committed atomically.
               </p>
               <button
                 type="button"
                 disabled={isStartingCall}
                 onClick={handleStartCall}
-                className="mt-5 px-6 py-2.5 text-sm font-semibold bg-[#0B847A] text-white rounded-full hover:bg-[#096F66] disabled:opacity-60 inline-flex items-center gap-2 whitespace-nowrap shadow-[0_6px_20px_rgba(11,132,122,0.28)]"
+                className="mt-5 px-5 py-2.5 text-xs font-semibold bg-[#0F766E] text-white rounded-lg hover:bg-[#0D655E] disabled:opacity-60 inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-3.5 h-3.5" />
                 <span>{isStartingCall ? 'Connecting Call...' : 'Start Voice Call'}</span>
               </button>
 
               {lastCallScribe && (
                 <div
                   data-testid="post-call-scribe"
-                  className="mt-5 w-full text-left bg-[#F2F2F7]/85 border border-black/[0.05] rounded-[18px] p-4 space-y-2 text-xs ios-message-in"
+                  className="mt-5 w-full text-left bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-xs ios-message-in"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#1C1C1E]">
+                    <span className="font-semibold text-slate-900">
                       Post-Call Scribe · {lastCallScribe.callId}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopyScribe(lastCallScribe)}
-                      className="px-3 py-1 font-medium bg-white border border-black/[0.08] rounded-full text-[#1C1C1E] hover:bg-[#F9F9FB] inline-flex items-center gap-1 whitespace-nowrap"
+                      className="px-2.5 py-1 font-medium bg-white border border-slate-200 rounded-md text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
                     >
                       {copiedScribe ? <Check className="w-3 h-3 text-emerald-700" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedScribe ? 'Copied' : 'Copy Brief'}</span>
                     </button>
                   </div>
-                  <p className="text-[#3A3A3C]">
-                    <span className="font-semibold text-[#1C1C1E]">Intent:</span> {lastCallScribe.primaryIntent}
+                  <p className="text-slate-600">
+                    <span className="font-medium text-slate-900">Intent:</span> {lastCallScribe.primaryIntent}
                   </p>
-                  <p className="text-[#3A3A3C]">
-                    <span className="font-semibold text-[#1C1C1E]">Verification &amp; Actions:</span>{' '}
+                  <p className="text-slate-600">
+                    <span className="font-medium text-slate-900">Actions:</span>{' '}
                     {lastCallScribe.verificationLabel} · {lastCallScribe.actionsTaken.join(', ')}
                   </p>
-                  <p className="text-[#0B847A] font-semibold">{lastCallScribe.nextStep}</p>
+                  <p className="text-[#0F766E] font-medium">{lastCallScribe.nextStep}</p>
                 </div>
               )}
             </div>
@@ -1330,24 +1334,12 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                     key={turn.id}
                     className={`flex flex-col ios-message-in ${isCaller ? 'items-end' : 'items-start'}`}
                   >
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#8E8E93] mb-1 px-1 tabular-nums">
-                      <span className="font-semibold text-[#6E6E73]">
-                        {isCaller ? (session.customerName ?? 'Caller') : 'VeriVoice Agent'}
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 mb-1 px-1 tabular-nums">
+                      <span className="font-medium text-slate-600">
+                        {isCaller ? (session.customerName ?? 'Caller') : 'VeriVoice'}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span>{new Date(turn.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
-                      {turn.languageDetected && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span>{turn.languageDetected === 'hinglish' ? 'Hinglish' : 'English'}</span>
-                        </>
-                      )}
-                      {turn.modelUsed && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-mono">{turn.modelUsed}</span>
-                        </>
-                      )}
+                      <span>{new Date(turn.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                       {turn.latency && (
                         <>
                           <span aria-hidden="true">·</span>
@@ -1357,26 +1349,26 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                       {turn.interrupted && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-amber-700 font-semibold">Interrupted (Barge-In)</span>
+                          <span className="text-amber-700 font-medium">Interrupted</span>
                         </>
                       )}
                     </div>
 
                     <div
-                      className={`max-w-[85%] px-4 py-2.5 text-[14px] leading-relaxed ${
+                      className={`max-w-[82%] px-4 py-2.5 text-sm leading-relaxed ${
                         isCaller
-                          ? 'bg-[#0B847A] text-white rounded-[20px] rounded-br-[6px] shadow-[0_2px_8px_rgba(11,132,122,0.18)]'
-                          : 'bg-[#F2F2F7] text-[#1C1C1E] rounded-[20px] rounded-bl-[6px]'
+                          ? 'bg-[#0F766E] text-white rounded-2xl rounded-br-sm'
+                          : 'bg-slate-100 text-slate-900 rounded-2xl rounded-bl-sm'
                       }`}
                     >
                       {turn.text}
                     </div>
 
                     {turn.toolCalls && turn.toolCalls.length > 0 && (
-                      <div className="mt-1.5 px-1 text-[11px] text-[#6E6E73] font-mono flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <div className="mt-1 px-1 text-[11px] text-slate-500 font-mono flex flex-wrap items-center gap-x-3 gap-y-0.5">
                         {turn.toolCalls.map((tc) => (
                           <span key={tc.id}>
-                            MCP {tc.toolName} ({tc.status} · {tc.durationMs}ms{tc.committedRecordId ? ` · ${tc.committedRecordId}` : ''})
+                            {tc.toolName} ({tc.status} · {tc.durationMs}ms{tc.committedRecordId ? ` · ${tc.committedRecordId}` : ''})
                           </span>
                         ))}
                       </div>
@@ -1385,8 +1377,8 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
                 );
               })}
               {isSending && (
-                <div className="text-xs text-[#6E6E73] font-mono px-1">
-                  Agent thinking and verifying backend tools...
+                <div className="text-xs text-slate-500 font-mono px-1">
+                  Thinking and checking clinic records...
                 </div>
               )}
               <div ref={transcriptEndRef} />
@@ -1394,27 +1386,27 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
           )}
         </div>
 
-        {/* Caller Input & Mic Bar */}
-        <div className="px-5 sm:px-6 py-4 bg-[#F9F9FB] border-t border-black/[0.06] space-y-3">
+        {/* Clean Caller Input Bar + Compact Scenario Selector */}
+        <div className="px-5 sm:px-6 py-4 bg-slate-50/70 border-t border-slate-200 space-y-2.5">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               submitCallerText(inputText);
             }}
-            className="flex flex-wrap sm:flex-nowrap items-center gap-2.5"
+            className="flex flex-wrap sm:flex-nowrap items-center gap-2"
           >
             <button
               type="button"
               onClick={handleToggleMicrophone}
               disabled={isSending || isStartingCall}
               aria-label={isRecording ? 'Stop microphone and send speech' : 'Speak using microphone'}
-              className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                 isRecording
-                  ? 'bg-[#FF3B30] text-white hover:bg-[#E0352B]'
-                  : 'bg-white border border-black/[0.09] text-[#1C1C1E] hover:bg-[#F2F2F7]'
+                  ? 'bg-red-600 text-white hover:bg-red-700'
+                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
-              {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-[#0B847A]" />}
+              {isRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-[#0F766E]" />}
               <span>{isRecording ? 'Stop & Send' : 'Speak'}</span>
             </button>
 
@@ -1428,276 +1420,318 @@ export const VoiceDeskView: React.FC<VoiceDeskViewProps> = ({
               onChange={(e) => setInputText(e.target.value)}
               disabled={isSending || isStartingCall}
               placeholder="Speak with mic or type caller utterance (English or Hinglish)..."
-              className="order-first sm:order-none w-full sm:w-auto sm:flex-1 min-w-0 min-h-[40px] px-4 py-2 text-sm bg-white border border-black/[0.1] rounded-full text-[#1C1C1E] placeholder:text-[#8E8E93] focus:border-[#0B847A] focus:outline-none"
+              className="order-first sm:order-none w-full sm:w-auto sm:flex-1 min-w-0 min-h-[40px] px-3.5 py-2 text-sm ios-input placeholder:text-slate-400"
             />
 
             <button
               type="submit"
               disabled={isSending || isStartingCall || !inputText.trim()}
               aria-label="Send caller message"
-              className="min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold bg-[#0B847A] text-white hover:bg-[#096F66] disabled:opacity-45 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold bg-[#0F766E] text-white hover:bg-[#0D655E] disabled:opacity-45 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Send Turn</span>
+              <span>Send</span>
             </button>
           </form>
 
-          {/* Quick Test Utterances */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-xs text-[#6E6E73] font-medium mr-1">Quick caller turns:</span>
-            {QUICK_CALLER_PROMPTS.map((preset) => (
-              <button
-                key={preset.label}
-                type="button"
+          {/* Compact 1-Line Quick Scenarios Row */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs text-slate-500 mr-1">Try:</span>
+              {QUICK_CALLER_PROMPTS.slice(0, 3).map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  disabled={isSending || isStartingCall}
+                  onClick={() => submitCallerText(preset.text)}
+                  className="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:border-[#0F766E] hover:text-[#0F766E] disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="shrink-0">
+              <label htmlFor="quick-scenario-select" className="sr-only">
+                More sample caller turns
+              </label>
+              <select
+                id="quick-scenario-select"
+                value=""
                 disabled={isSending || isStartingCall}
-                onClick={() => submitCallerText(preset.text)}
-                className="px-3 py-1.5 text-xs font-medium text-[#1C1C1E] bg-white border border-black/[0.08] rounded-full hover:border-[#0B847A] hover:text-[#0B847A] disabled:opacity-50 whitespace-nowrap"
+                onChange={(e) => {
+                  const chosen = QUICK_CALLER_PROMPTS.find((p) => p.label === e.target.value);
+                  if (chosen) submitCallerText(chosen.text);
+                }}
+                className="px-2.5 py-1 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:border-slate-300 focus:border-[#0F766E] focus:outline-none cursor-pointer"
               >
-                {preset.label}
-              </button>
-            ))}
+                <option value="">More sample turns...</option>
+                {QUICK_CALLER_PROMPTS.map((preset) => (
+                  <option key={preset.label} value={preset.label}>
+                    {preset.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Right Inspector Column (4 cols) */}
-      <aside className="xl:col-span-4 space-y-4">
-        {/* Verification & Fault Injection Controls */}
-        <div className="ios-card p-5 space-y-4">
+      {/* Clean 2-Card Right Column (4 cols) */}
+      <aside className="xl:col-span-4 space-y-5">
+        {/* Card 1: Caller Verification & Clinical Triage */}
+        <div className="ios-card p-5 space-y-4" data-testid="triage-brief-card">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-sm font-bold text-[#1C1C1E]">Caller Verification Gate</h3>
-              <p className="text-xs text-[#6E6E73] mt-0.5">
-                Server-enforced ownership via salted scrypt PIN
+              <h3 className="text-sm font-semibold text-slate-900">Caller &amp; Clinical Triage</h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                {session?.verified
+                  ? `${session.customerName} · ${session.customerPhoneMasked}`
+                  : 'PIN-gated verification & symptom routing'}
               </p>
             </div>
             {session?.verified ? (
-              <ShieldCheck className="w-5 h-5 text-[#34C759] shrink-0" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
             ) : (
-              <ShieldAlert className="w-5 h-5 text-[#8E8E93] shrink-0" aria-hidden="true" />
+              <ShieldAlert className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
             )}
           </div>
 
-          <div className="pt-3 border-t border-black/[0.06] text-xs space-y-1.5">
+          <div className="pt-3 border-t border-slate-100 text-xs space-y-1.5">
             <div className="flex justify-between">
-              <span className="text-[#6E6E73]">Auth State</span>
-              <span className={session?.verified ? 'font-semibold text-emerald-700' : 'font-medium text-[#1C1C1E]'}>
+              <span className="text-slate-500">Auth State</span>
+              <span className={session?.verified ? 'font-semibold text-emerald-700' : 'font-medium text-slate-700'}>
                 {session?.verified ? 'Verified Session' : 'Awaiting Phone + PIN'}
               </span>
             </div>
             <div className="flex justify-between tabular-nums">
-              <span className="text-[#6E6E73]">Caller Record</span>
-              <span className="font-mono text-[#1C1C1E]">
+              <span className="text-slate-500">Caller Record</span>
+              <span className="font-mono text-slate-800">
                 {session?.verified ? `${session.customerId} · ${session.customerPhoneMasked}` : 'Not bound'}
               </span>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-black/[0.06] space-y-1.5">
-            <h4 className="text-xs font-bold text-[#1C1C1E] mb-2">Chaos &amp; Fault Injection (Live Demo)</h4>
-            <IosSwitch
-              checked={faults.simulateSlotContention}
-              onChange={() => handleToggleFault('simulateSlotContention')}
-              label="Simulate slot contention (T04)"
-            />
-            <IosSwitch
-              checked={faults.simulateApiTimeout}
-              onChange={() => handleToggleFault('simulateApiTimeout')}
-              label="Simulate booking timeout (T09)"
-            />
-            <IosSwitch
-              checked={faults.humanAgentUnavailable}
-              onChange={() => handleToggleFault('humanAgentUnavailable')}
-              label="Human desk unavailable (T08)"
-            />
-          </div>
-        </div>
-
-        {/* Live Clinical Triage & Prep Brief */}
-        <div className="ios-card p-5 space-y-3" data-testid="triage-brief-card">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <h3 className="text-sm font-bold text-[#1C1C1E]">Clinical Triage &amp; Prep Brief</h3>
-              <p className="text-xs text-[#6E6E73] mt-0.5">
-                Auto-classifies symptoms, red flags &amp; specialist match
-              </p>
+          <div className="pt-3 border-t border-slate-100 space-y-2.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-slate-900">Symptom Triage</span>
+              <Stethoscope className="w-3.5 h-3.5 text-[#0F766E]" aria-hidden="true" />
             </div>
-            <Stethoscope className="w-4 h-4 text-[#0B847A] shrink-0 mt-0.5" aria-hidden="true" />
-          </div>
 
-          <form onSubmit={handleRunManualTriage} className="flex items-center gap-2">
-            <label htmlFor="manual-triage-input" className="sr-only">
-              Check symptoms for specialist routing
-            </label>
-            <input
-              id="manual-triage-input"
-              type="text"
-              value={triageQuery}
-              onChange={(e) => setTriageQuery(e.target.value)}
-              placeholder="Check symptoms (e.g. fever, rash, palpitations)..."
-              className="ios-input flex-1 min-w-0 px-3.5 py-2 text-xs placeholder:text-[#8E8E93]"
-            />
-            <button
-              type="submit"
-              disabled={assessingTriage || !triageQuery.trim()}
-              className="px-3.5 py-2 text-xs font-semibold bg-[#1C1C1E] text-white rounded-full hover:bg-[#2C2C2E] disabled:opacity-45 whitespace-nowrap shrink-0"
-            >
-              {assessingTriage ? 'Checking...' : 'Assess'}
-            </button>
-          </form>
+            <form onSubmit={handleRunManualTriage} className="flex items-center gap-2">
+              <label htmlFor="manual-triage-input" className="sr-only">
+                Check symptoms for specialist routing
+              </label>
+              <input
+                id="manual-triage-input"
+                type="text"
+                value={triageQuery}
+                onChange={(e) => setTriageQuery(e.target.value)}
+                placeholder="Check symptoms (fever, rash, chest)..."
+                className="ios-input flex-1 min-w-0 px-3 py-1.5 text-xs placeholder:text-slate-400"
+              />
+              <button
+                type="submit"
+                disabled={assessingTriage || !triageQuery.trim()}
+                className="px-3 py-1.5 text-xs font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 disabled:opacity-45 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {assessingTriage ? 'Checking...' : 'Assess'}
+              </button>
+            </form>
 
-          {activeTriage ? (
-            <div className="pt-3 border-t border-black/[0.06] space-y-2.5 text-xs ios-message-in">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-[#1C1C1E]">
-                  {activeTriage.specialty} · {activeTriage.recommendedDoctor}
-                </span>
-                <span
-                  className={`font-semibold whitespace-nowrap ${
-                    activeTriage.acuity === 'emergency'
-                      ? 'text-[#FF3B30]'
-                      : activeTriage.acuity === 'priority'
-                        ? 'text-amber-700'
-                        : 'text-emerald-700'
-                  }`}
-                >
-                  {activeTriage.acuity === 'emergency'
-                    ? 'Emergency Alert (108)'
-                    : activeTriage.acuity === 'priority'
-                      ? 'Priority Review'
-                      : 'Routine Care'}
-                </span>
-              </div>
-              <p className="text-[#3A3A3C] leading-relaxed">{activeTriage.rationale}</p>
-
-              {activeTriage.matchingSlotId && (
-                <div className="pt-2.5 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[#0B847A] font-semibold">
-                    Match: {activeTriage.matchingSlotLabel}
+            {activeTriage ? (
+              <div className="pt-2 space-y-2 text-xs ios-message-in">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-slate-900">
+                    {activeTriage.specialty} · {activeTriage.recommendedDoctor}
                   </span>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      disabled={holdingSlotId === activeTriage.matchingSlotId}
-                      onClick={() => handleHoldSuggestedSlot(activeTriage.matchingSlotId!)}
-                      className="px-3 py-1.5 text-[11px] font-medium bg-[#F2F2F7] rounded-full text-[#1C1C1E] hover:bg-[#E5E5EA] inline-flex items-center gap-1 whitespace-nowrap"
-                    >
-                      <Clock className="w-3 h-3" />
-                      <span>{holdingSlotId === activeTriage.matchingSlotId ? 'Holding...' : 'Hold 2m'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isSending || isStartingCall}
-                      onClick={() =>
-                        submitCallerText(
-                          `Please propose or book ${activeTriage.matchingSlotId} with ${activeTriage.recommendedDoctor}.`
-                        )
-                      }
-                      className="px-3 py-1.5 text-[11px] font-semibold bg-[#0B847A] text-white rounded-full hover:bg-[#096F66] disabled:opacity-45 whitespace-nowrap"
-                    >
-                      Propose Slot
-                    </button>
-                  </div>
+                  <span
+                    className={`font-semibold whitespace-nowrap ${
+                      activeTriage.acuity === 'emergency'
+                        ? 'text-red-700'
+                        : activeTriage.acuity === 'priority'
+                          ? 'text-amber-700'
+                          : 'text-emerald-700'
+                    }`}
+                  >
+                    {activeTriage.acuity === 'emergency'
+                      ? 'Emergency (108)'
+                      : activeTriage.acuity === 'priority'
+                        ? 'Priority'
+                        : 'Routine'}
+                  </span>
                 </div>
-              )}
+                <p className="text-slate-600 leading-relaxed">{activeTriage.rationale}</p>
 
-              {activeTriage.prepChecklist.length > 0 && (
-                <ul className="pt-2.5 border-t border-black/[0.06] space-y-1 text-[#3A3A3C] list-disc pl-4">
-                  {activeTriage.prepChecklist.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ) : (
-            <p className="text-xs text-[#6E6E73]">
-              Updates automatically when a caller mentions symptoms during a live call.
-            </p>
-          )}
+                {activeTriage.matchingSlotId && (
+                  <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[#0F766E] font-semibold">
+                      {activeTriage.matchingSlotLabel}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={holdingSlotId === activeTriage.matchingSlotId}
+                        onClick={() => handleHoldSuggestedSlot(activeTriage.matchingSlotId!)}
+                        className="px-2.5 py-1 text-[11px] font-medium bg-slate-100 rounded-md text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                      >
+                        <Clock className="w-3 h-3" />
+                        <span>{holdingSlotId === activeTriage.matchingSlotId ? 'Holding...' : 'Hold 2m'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isSending || isStartingCall}
+                        onClick={() =>
+                          submitCallerText(
+                            `Please propose or book ${activeTriage.matchingSlotId} with ${activeTriage.recommendedDoctor}.`
+                          )
+                        }
+                        className="px-2.5 py-1 text-[11px] font-semibold bg-[#0F766E] text-white rounded-md hover:bg-[#0D655E] disabled:opacity-45 whitespace-nowrap cursor-pointer"
+                      >
+                        Propose Slot
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {activeTriage.prepChecklist.length > 0 && (
+                  <ul className="pt-2 border-t border-slate-100 space-y-1 text-slate-600 list-disc pl-4">
+                    {activeTriage.prepChecklist.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500">
+                Auto-updates when a caller mentions symptoms.
+              </p>
+            )}
+          </div>
         </div>
 
-        {/* Turn Latency Breakdown */}
-        <div className="ios-card p-5">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-bold text-[#1C1C1E]">Turn Latency Budget</h3>
-            <span className="text-xs font-mono text-[#6E6E73] tabular-nums">Target &lt; 2,000 ms</span>
-          </div>
-
-          {latestAgentTurn?.latency ? (
-            <div className="space-y-2.5 text-xs tabular-nums">
-              <div className="flex justify-between">
-                <span className="text-[#6E6E73]">Speech-to-Text (STT)</span>
-                <span className="font-mono text-[#1C1C1E]">{latestAgentTurn.latency.sttMs} ms</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#6E6E73]">Gemini Reasoning ({latestAgentTurn.modelUsed})</span>
-                <span className="font-mono text-[#1C1C1E]">{latestAgentTurn.latency.llmMs} ms</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#6E6E73]">MCP Tool &amp; DB Execution</span>
-                <span className="font-mono text-[#1C1C1E]">{latestAgentTurn.latency.toolMs} ms</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#6E6E73]">
-                  TTS First Audio {latestAgentTurn.audioCached ? '(Cached)' : '(Gemini TTS)'}
-                </span>
-                <span className="font-mono text-[#1C1C1E]">{latestAgentTurn.latency.ttsFirstByteMs} ms</span>
-              </div>
-              <div className="pt-2.5 border-t border-black/[0.06] flex justify-between font-semibold">
-                <span className="text-[#1C1C1E]">Total First-Audio Latency</span>
-                <span
-                  className={`font-mono ${
-                    latestAgentTurn.latency.totalFirstAudioMs <= 2000 ? 'text-emerald-700' : 'text-amber-700'
+        {/* Card 2: Tabbed Session Inspector (Tools | Latency | Fault Lab) */}
+        <div className="ios-card p-5 space-y-4">
+          <div className="space-y-2.5">
+            <h3 className="text-sm font-semibold text-slate-900">Session Inspector</h3>
+            <div className="ios-segmented grid grid-cols-3 gap-0.5">
+              {(
+                [
+                  { id: 'tools', label: `Tools (${allToolTraces.length})` },
+                  { id: 'latency', label: 'Latency' },
+                  { id: 'faults', label: 'Fault Lab' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setInspectorTab(tab.id)}
+                  className={`px-2 py-1.5 text-xs font-medium text-center whitespace-nowrap cursor-pointer ${
+                    inspectorTab === tab.id
+                      ? 'ios-segmented-item-active'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {latestAgentTurn.latency.totalFirstAudioMs} ms
-                </span>
-              </div>
+                  {tab.label}
+                </button>
+              ))}
             </div>
-          ) : (
-            <p className="text-xs text-[#6E6E73]">
-              Start a call and send a turn to measure live STT, LLM, MCP tool, and TTS timing.
-            </p>
-          )}
-        </div>
-
-        {/* Live MCP Tool Call Trace */}
-        <div className="ios-card p-5">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-bold text-[#1C1C1E]">Live MCP Tool Trace</h3>
-            <span className="text-xs font-mono text-[#6E6E73] tabular-nums">{allToolTraces.length} calls</span>
           </div>
 
-          {allToolTraces.length === 0 ? (
-            <p className="text-xs text-[#6E6E73]">
-              Tool calls executed through the JSON-RPC 2.0 MCP layer will appear here with committed record IDs.
-            </p>
-          ) : (
-            <div className="divide-y divide-black/[0.06] max-h-60 overflow-y-auto">
-              {[...allToolTraces].reverse().map((tc) => (
-                <div key={tc.id} className="py-2.5 first:pt-0 last:pb-0 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-semibold text-[#1C1C1E]">{tc.toolName}</span>
-                    <span
-                      className={`font-mono ${
-                        tc.status === 'success'
-                          ? 'text-emerald-700'
-                          : tc.status === 'forbidden'
-                            ? 'text-[#FF3B30]'
-                            : 'text-amber-700'
-                      }`}
-                    >
-                      {tc.status} · {tc.durationMs}ms
-                    </span>
+          {inspectorTab === 'tools' && (
+            allToolTraces.length === 0 ? (
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Verified MCP tool executions and committed record IDs appear here during a call.
+              </p>
+            ) : (
+              <div className="divide-y divide-slate-100 max-h-64 overflow-y-auto">
+                {[...allToolTraces].reverse().map((tc) => (
+                  <div key={tc.id} className="py-2.5 first:pt-0 last:pb-0 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-semibold text-slate-900">{tc.toolName}</span>
+                      <span
+                        className={`font-mono ${
+                          tc.status === 'success'
+                            ? 'text-emerald-700'
+                            : tc.status === 'forbidden'
+                              ? 'text-red-700'
+                              : 'text-amber-700'
+                        }`}
+                      >
+                        {tc.status} · {tc.durationMs}ms
+                      </span>
+                    </div>
+                    <p className="text-slate-600 mt-0.5">{tc.resultSummary}</p>
+                    {tc.committedRecordId && (
+                      <p className="font-mono text-[11px] text-[#0F766E] mt-0.5">
+                        Record: {tc.committedRecordId}
+                      </p>
+                    )}
                   </div>
-                  <p className="text-[#3A3A3C] mt-0.5">{tc.resultSummary}</p>
-                  {tc.committedRecordId && (
-                    <p className="font-mono text-[11px] text-[#0B847A] mt-0.5">
-                      Committed Record: {tc.committedRecordId}
-                    </p>
-                  )}
+                ))}
+              </div>
+            )
+          )}
+
+          {inspectorTab === 'latency' && (
+            latestAgentTurn?.latency ? (
+              <div className="space-y-2 text-xs tabular-nums">
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Speech-to-Text (STT)</span>
+                  <span className="font-mono text-slate-900">{latestAgentTurn.latency.sttMs} ms</span>
                 </div>
-              ))}
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Gemini Reasoning ({latestAgentTurn.modelUsed})</span>
+                  <span className="font-mono text-slate-900">{latestAgentTurn.latency.llmMs} ms</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">MCP Tool &amp; DB Execution</span>
+                  <span className="font-mono text-slate-900">{latestAgentTurn.latency.toolMs} ms</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">
+                    TTS First Audio {latestAgentTurn.audioCached ? '(Cached)' : '(Gemini TTS)'}
+                  </span>
+                  <span className="font-mono text-slate-900">{latestAgentTurn.latency.ttsFirstByteMs} ms</span>
+                </div>
+                <div className="pt-2.5 border-t border-slate-100 flex justify-between font-semibold">
+                  <span className="text-slate-900">Total First-Audio (Target &lt; 2,000 ms)</span>
+                  <span
+                    className={`font-mono ${
+                      latestAgentTurn.latency.totalFirstAudioMs <= 2000 ? 'text-emerald-700' : 'text-amber-700'
+                    }`}
+                  >
+                    {latestAgentTurn.latency.totalFirstAudioMs} ms
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Send a caller turn to measure live STT, Gemini LLM, MCP tool, and TTS first-audio timing.
+              </p>
+            )
+          )}
+
+          {inspectorTab === 'faults' && (
+            <div className="space-y-1.5">
+              <p className="text-xs text-slate-500 mb-2">
+                Inject deterministic backend faults to verify zero-false-confirmation behavior live.
+              </p>
+              <IosSwitch
+                checked={faults.simulateSlotContention}
+                onChange={() => handleToggleFault('simulateSlotContention')}
+                label="Simulate slot contention (T04)"
+              />
+              <IosSwitch
+                checked={faults.simulateApiTimeout}
+                onChange={() => handleToggleFault('simulateApiTimeout')}
+                label="Simulate booking timeout (T09)"
+              />
+              <IosSwitch
+                checked={faults.humanAgentUnavailable}
+                onChange={() => handleToggleFault('humanAgentUnavailable')}
+                label="Human desk unavailable (T08)"
+              />
             </div>
           )}
         </div>

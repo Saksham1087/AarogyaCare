@@ -16,9 +16,9 @@ export const IosSwitch: React.FC<IosSwitchProps> = ({
   return (
     <div className="flex items-center justify-between gap-3 py-1">
       <div className="min-w-0">
-        <span className="text-xs font-medium text-[#1C1C1E] block">{label}</span>
+        <span className="text-xs font-medium text-slate-800 block">{label}</span>
         {description && (
-          <span className="text-[11px] text-[#6E6E73] block mt-0.5">{description}</span>
+          <span className="text-[11px] text-slate-500 block mt-0.5">{description}</span>
         )}
       </div>
       <button
@@ -27,14 +27,14 @@ export const IosSwitch: React.FC<IosSwitchProps> = ({
         aria-checked={checked}
         aria-label={label}
         onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-[26px] w-[46px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          checked ? 'bg-[#0B847A]' : 'bg-[#E5E5EA]'
+        className={`relative inline-flex h-[22px] w-[40px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors duration-150 ${
+          checked ? 'bg-[#0F766E]' : 'bg-slate-200'
         }`}
       >
         <span
           aria-hidden="true"
-          className={`pointer-events-none inline-block h-[22px] w-[22px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.22),0_1px_1px_rgba(0,0,0,0.08)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            checked ? 'translate-x-[20px]' : 'translate-x-0'
+          className={`pointer-events-none inline-block h-[18px] w-[18px] rounded-full bg-white shadow-xs transition-transform duration-150 ${
+            checked ? 'translate-x-[18px]' : 'translate-x-0'
           }`}
         />
       </button>
