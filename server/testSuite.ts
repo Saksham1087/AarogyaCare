@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
-import type { CallLogRecord, TestScenarioResult, ToolCallTrace } from '../src/types';
-import { ClinicDatabase } from './db';
-import { ClinicMCPServer } from './mcp';
-import { computeTurnCost, formatVerifiedBookingConfirmation, selectModelRoute } from './metrics';
+import type { CallLogRecord, TestScenarioResult, ToolCallTrace } from '../src/types.ts';
+import { ClinicDatabase } from './db.ts';
+import { ClinicMCPServer } from './mcp.ts';
+import { computeTurnCost, formatVerifiedBookingConfirmation, selectModelRoute } from './metrics.ts';
 
 export interface ScenarioMetadata {
   id: string;

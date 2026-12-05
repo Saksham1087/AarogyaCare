@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { CallLogRecord, CostLatencyReport, TurnCostBreakdown } from '../src/types';
+import type { CallLogRecord, CostLatencyReport, TurnCostBreakdown } from '../src/types.ts';
 
 // Published reference rates (USD) used for deterministic cost accounting:
 // - STT: $0.0043 / min (streaming Deepgram / Gemini transcribe equivalent)

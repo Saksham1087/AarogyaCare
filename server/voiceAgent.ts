@@ -12,10 +12,10 @@ import type {
   ToolCallTrace,
   TranscriptTurn,
   VoiceSessionState,
-} from '../src/types';
-import { ClinicDatabase } from './db';
-import { ClinicMCPServer } from './mcp';
-import { ProviderRegistry } from './providers';
+} from '../src/types.ts';
+import { ClinicDatabase } from './db.ts';
+import { ClinicMCPServer } from './mcp.ts';
+import { ProviderRegistry } from './providers.ts';
 import {
   compressHistorySummary,
   computeTurnCost,
@@ -23,8 +23,8 @@ import {
   estimateTokens,
   percentile,
   selectModelRoute,
-} from './metrics';
-import { buildPostCallScribeSummary, shouldAutoTriageUtterance } from './triage';
+} from './metrics.ts';
+import { buildPostCallScribeSummary, shouldAutoTriageUtterance } from './triage.ts';
 
 function createAiClient() {
   return new GoogleGenAI({

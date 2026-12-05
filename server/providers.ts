@@ -1,4 +1,4 @@
-import type { ProviderConfig } from '../src/types';
+import type { ProviderConfig } from '../src/types.ts';
 
 export interface ProviderDescriptor {
   id: string;

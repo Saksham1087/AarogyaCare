@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ClinicDatabase } from './db';
-import { ClinicMCPServer } from './mcp';
-import { ProviderRegistry } from './providers';
+import { ClinicDatabase } from './db.ts';
+import { ClinicMCPServer } from './mcp.ts';
+import { ProviderRegistry } from './providers.ts';
 import {
   compressHistorySummary,
   computeCostLatencyReport,
@@ -13,10 +13,10 @@ import {
   maskPhone,
   selectModelRoute,
   verifyPin,
-} from './metrics';
-import { SimulatedCallerRunner } from './testSuite';
-import { assessClinicalSymptoms, buildPostCallScribeSummary, shouldAutoTriageUtterance } from './triage';
-import { bytesToBase64, detectSpeechActivity, downsampleBuffer, encodeWavPcm16 } from '../src/utils/audioWav';
+} from './metrics.ts';
+import { SimulatedCallerRunner } from './testSuite.ts';
+import { assessClinicalSymptoms, buildPostCallScribeSummary, shouldAutoTriageUtterance } from './triage.ts';
+import { bytesToBase64, detectSpeechActivity, downsampleBuffer, encodeWavPcm16 } from '../src/utils/audioWav.ts';
 
 test('phone masking and salted scrypt PIN verification', () => {
   assert.equal(maskPhone('9820144102'), '***-4102');

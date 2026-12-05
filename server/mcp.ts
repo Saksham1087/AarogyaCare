@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
-import type { FaultConfig, MCPToolSchema, TriageAssessment, ToolCallTrace } from '../src/types';
-import { ClinicDatabase } from './db';
-import { maskPhone } from './metrics';
-import { assessClinicalSymptoms } from './triage';
+import type { FaultConfig, MCPToolSchema, TriageAssessment, ToolCallTrace } from '../src/types.ts';
+import { ClinicDatabase } from './db.ts';
+import { maskPhone } from './metrics.ts';
+import { assessClinicalSymptoms } from './triage.ts';
 
 export interface MCPExecutionContext {
   callId: string;

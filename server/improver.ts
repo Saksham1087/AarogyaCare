@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 import { Type } from '@google/genai';
-import type { ImprovementProposal } from '../src/types';
-import { ClinicDatabase } from './db';
-import { ai } from './voiceAgent';
+import type { ImprovementProposal } from '../src/types.ts';
+import { ClinicDatabase } from './db.ts';
+import { ai } from './voiceAgent.ts';
 
 export async function analyzeTranscriptsAndDraftImprovements(
   db: ClinicDatabase

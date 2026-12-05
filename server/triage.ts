@@ -5,7 +5,7 @@ import type {
   TriageAcuity,
   TriageAssessment,
   VoiceSessionState,
-} from '../src/types';
+} from '../src/types.ts';
 
 interface SpecialtyRule {
   specialty: 'Cardiology' | 'Dermatology' | 'General Medicine';

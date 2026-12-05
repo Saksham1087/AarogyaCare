@@ -14,8 +14,8 @@ import type {
   PublicCustomer,
   SlotRecord,
   WaitlistEntry,
-} from '../src/types';
-import { hashPin, maskPhone, normalizeMultilingualText, normalizePhone, verifyPin } from './metrics';
+} from '../src/types.ts';
+import { hashPin, maskPhone, normalizeMultilingualText, normalizePhone, verifyPin } from './metrics.ts';
 
 interface IdempotencyEntry {
   key: string;
@@ -622,13 +622,25 @@ export class ClinicDatabase {
 
   private persist(snapshot: DatabaseSchema = this.data): void {
     if (!this.filePath) return;
-    const dir = path.dirname(this.filePath);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+    try {
+      const dir = path.dirname(this.filePath);
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      const tmpPath = `${this.filePath}.${process.pid}.tmp`;
+      fs.writeFileSync(tmpPath, JSON.stringify(snapshot, null, 2), 'utf-8');
+      fs.renameSync(tmpPath, this.filePath);
+    } catch {
+      const tmpFallback = path.resolve('/tmp', 'verivoice-clinic-db.json');
+      if (this.filePath !== tmpFallback) {
+        this.filePath = tmpFallback;
+        try {
+          fs.writeFileSync(tmpFallback, JSON.stringify(snapshot, null, 2), 'utf-8');
+        } catch {
+          // Keep in-memory state active even if filesystem is read-only
+        }
+      }
     }
-    const tmpPath = `${this.filePath}.${process.pid}.tmp`;
-    fs.writeFileSync(tmpPath, JSON.stringify(snapshot, null, 2), 'utf-8');
-    fs.renameSync(tmpPath, this.filePath);
   }
 
   resetSandbox(): void {

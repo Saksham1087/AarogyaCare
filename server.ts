@@ -1,15 +1,14 @@
 import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
-import { createServer as createViteServer } from 'vite';
-import { ClinicDatabase } from './server/db';
-import { ClinicMCPServer, MCP_TOOLS } from './server/mcp';
-import { computeCostLatencyReport } from './server/metrics';
-import { AVAILABLE_PROVIDERS, ProviderRegistry } from './server/providers';
-import { VoiceOrchestrator } from './server/voiceAgent';
-import { SCENARIO_CATALOG, SimulatedCallerRunner } from './server/testSuite';
-import { analyzeTranscriptsAndDraftImprovements } from './server/improver';
-import { assessClinicalSymptoms } from './server/triage';
+import { ClinicDatabase } from './server/db.ts';
+import { ClinicMCPServer, MCP_TOOLS } from './server/mcp.ts';
+import { computeCostLatencyReport } from './server/metrics.ts';
+import { AVAILABLE_PROVIDERS, ProviderRegistry } from './server/providers.ts';
+import { VoiceOrchestrator } from './server/voiceAgent.ts';
+import { SCENARIO_CATALOG, SimulatedCallerRunner } from './server/testSuite.ts';
+import { analyzeTranscriptsAndDraftImprovements } from './server/improver.ts';
+import { assessClinicalSymptoms } from './server/triage.ts';
 
 const app = express();
 app.use(express.json({ limit: '12mb' }));
@@ -464,6 +463,7 @@ async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
 
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
