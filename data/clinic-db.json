@@ -155,6 +155,237 @@
   ],
   "callLogs": [
     {
+      "id": "CALL-3952",
+      "startedAt": "2026-12-05T05:34:51.091Z",
+      "channel": "browser-webrtc",
+      "verified": false,
+      "outcome": "resolved",
+      "verifiedBackendResolution": true,
+      "falseConfirmationDetected": false,
+      "hallucinationDetected": false,
+      "bargeInCount": 0,
+      "turns": [
+        {
+          "id": "turn-69052",
+          "role": "agent",
+          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
+          "timestamp": "2026-12-05T05:34:51.091Z",
+          "modelUsed": "cached-phrase",
+          "audioCached": true,
+          "latency": {
+            "sttMs": 0,
+            "llmMs": 0,
+            "toolMs": 0,
+            "ttsFirstByteMs": 18,
+            "totalFirstAudioMs": 18
+          },
+          "cost": {
+            "sttUsd": 0,
+            "llmUsd": 0,
+            "ttsUsd": 0,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.0004,
+            "llmInputTokens": 0,
+            "llmOutputTokens": 0,
+            "tokensSavedByCompression": 0,
+            "promptCached": false,
+            "ttsChars": 156,
+            "ttsCached": true,
+            "modelUsed": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "id": "turn-18893",
+          "role": "caller",
+          "text": "What are your clinic timings on Sunday?",
+          "timestamp": "2026-12-05T05:34:51.424Z",
+          "languageDetected": "en"
+        },
+        {
+          "id": "turn-21678",
+          "role": "agent",
+          "text": "Aarogya Care Clinic is open on Sundays for morning consultations only, from 9:30 AM to 1:00 PM IST.",
+          "timestamp": "2026-12-05T05:34:52.354Z",
+          "languageDetected": "en",
+          "modelUsed": "gemini-3.1-flash-lite",
+          "audioCached": false,
+          "latency": {
+            "sttMs": 115,
+            "llmMs": 924,
+            "toolMs": 2,
+            "ttsFirstByteMs": 185,
+            "totalFirstAudioMs": 1226
+          },
+          "cost": {
+            "sttUsd": 0.000226,
+            "llmUsd": 0.000122,
+            "ttsUsd": 0.001485,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.002233,
+            "llmInputTokens": 1506,
+            "llmOutputTokens": 31,
+            "tokensSavedByCompression": 0,
+            "promptCached": true,
+            "ttsChars": 99,
+            "ttsCached": false,
+            "modelUsed": "gemini-3.1-flash-lite"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-70336",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "What are your clinic timings on Sunday?"
+              },
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Matched KB-01: Clinic Business Hours",
+              "timestamp": "2026-12-05T05:34:51.426Z"
+            }
+          ]
+        }
+      ],
+      "totalCostUsd": 0.002633,
+      "avgTurnLatencyMs": 1226,
+      "p95TurnLatencyMs": 1226,
+      "summary": "What are your clinic timings on Sunday?"
+    },
+    {
+      "id": "CALL-9876",
+      "startedAt": "2026-12-05T05:33:41.429Z",
+      "channel": "browser-webrtc",
+      "verified": false,
+      "outcome": "resolved",
+      "verifiedBackendResolution": true,
+      "falseConfirmationDetected": false,
+      "hallucinationDetected": false,
+      "bargeInCount": 0,
+      "turns": [
+        {
+          "id": "turn-26444",
+          "role": "agent",
+          "text": "Hello, thank you for calling Aarogya Care Clinic. I can help with clinic hours, booking, rescheduling, or cancelling appointments. How can I help you today?",
+          "timestamp": "2026-12-05T05:33:41.429Z",
+          "modelUsed": "cached-phrase",
+          "audioCached": true,
+          "latency": {
+            "sttMs": 0,
+            "llmMs": 0,
+            "toolMs": 0,
+            "ttsFirstByteMs": 18,
+            "totalFirstAudioMs": 18
+          },
+          "cost": {
+            "sttUsd": 0,
+            "llmUsd": 0,
+            "ttsUsd": 0,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.0004,
+            "llmInputTokens": 0,
+            "llmOutputTokens": 0,
+            "tokensSavedByCompression": 0,
+            "promptCached": false,
+            "ttsChars": 156,
+            "ttsCached": true,
+            "modelUsed": "gemini-3.1-flash-lite"
+          }
+        },
+        {
+          "id": "turn-86320",
+          "role": "caller",
+          "text": "I have had a skin rash and itching for 3 days, which doctor should I see?",
+          "timestamp": "2026-12-05T05:33:42.278Z",
+          "languageDetected": "en"
+        },
+        {
+          "id": "turn-56811",
+          "role": "agent",
+          "text": "For a skin rash and itching, you should see our dermatologist, Dr. Ananya Deshmukh. The consultation fee is INR 800, and please remember to avoid applying medicated creams right before your visit and be ready to note when the symptoms first appeared. Would you like me to check available slots for Dr. Deshmukh?",
+          "timestamp": "2026-12-05T05:33:43.544Z",
+          "languageDetected": "en",
+          "modelUsed": "gemini-3.1-flash-lite",
+          "audioCached": false,
+          "latency": {
+            "sttMs": 115,
+            "llmMs": 1257,
+            "toolMs": 6,
+            "ttsFirstByteMs": 185,
+            "totalFirstAudioMs": 1563
+          },
+          "cost": {
+            "sttUsd": 0.000516,
+            "llmUsd": 0.000198,
+            "ttsUsd": 0.004665,
+            "infraUsd": 0.0004,
+            "totalUsd": 0.005779,
+            "llmInputTokens": 2364,
+            "llmOutputTokens": 70,
+            "tokensSavedByCompression": 0,
+            "promptCached": true,
+            "ttsChars": 311,
+            "ttsCached": false,
+            "modelUsed": "gemini-3.1-flash-lite"
+          },
+          "toolCalls": [
+            {
+              "id": "tc-21936",
+              "toolName": "search_knowledge",
+              "viaMcp": true,
+              "argsMasked": {
+                "query": "I have had a skin rash and itching for 3 days, which doctor should I see?"
+              },
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Matched KB-02: Doctors and Specialties",
+              "timestamp": "2026-12-05T05:33:42.279Z"
+            },
+            {
+              "id": "tc-41272",
+              "toolName": "list_slots",
+              "viaMcp": true,
+              "argsMasked": {},
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Found 8 available slots",
+              "timestamp": "2026-12-05T05:33:42.279Z"
+            },
+            {
+              "id": "tc-33433",
+              "toolName": "triage_symptoms",
+              "viaMcp": true,
+              "argsMasked": {
+                "symptoms": "I have had a skin rash and itching for 3 days, which doctor should I see?"
+              },
+              "status": "success",
+              "durationMs": 2,
+              "resultSummary": "Triage: ROUTINE · Dermatology · SLOT-04",
+              "timestamp": "2026-12-05T05:33:42.280Z"
+            }
+          ]
+        }
+      ],
+      "totalCostUsd": 0.006179,
+      "avgTurnLatencyMs": 1563,
+      "p95TurnLatencyMs": 1563,
+      "triageBrief": {
+        "acuity": "routine",
+        "specialty": "Dermatology",
+        "recommendedDoctor": "Dr. Ananya Deshmukh",
+        "redFlagsDetected": [],
+        "rationale": "Skin / allergic symptom matched to senior Dermatology specialist.",
+        "prepChecklist": [
+          "Avoid applying medicated creams right before the exam.",
+          "Note when the rash or irritation first appeared."
+        ],
+        "matchingSlotId": "SLOT-04",
+        "matchingSlotLabel": "SLOT-04 · 2026-12-04 04:30 PM",
+        "suggestedAction": "Offer SLOT-04 (2026-12-04 at 04:30 PM with Dr. Ananya Deshmukh)",
+        "assessedAt": "2026-12-05T05:33:42.280Z"
+      },
+      "summary": "I have had a skin rash and itching for 3 days, which doctor should I see?"
+    },
+    {
       "id": "CALL-8129",
       "startedAt": "2026-12-05T05:21:52.418Z",
       "channel": "browser-webrtc",
